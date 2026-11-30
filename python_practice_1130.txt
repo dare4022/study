@@ -1,0 +1,134 @@
+##2026/11/30 파이썬 실습결과(문제의 답안x, 내 실습결과)
+#1번
+print("Q1.")
+kor = 80
+eng = 75
+mat = 55
+avg = (kor+eng+mat)/3
+print(avg)
+print(" ")
+
+#2번
+print("Q2.")
+n = 13
+print(13%2)
+print(bool(13%2))
+print(" ")
+
+#3번
+print("Q3.")
+pin = "881120-1068234"
+yyyymmdd = pin[0:6]
+num = pin[7:]
+print(yyyymmdd)
+print(num)
+print(" ")
+
+#4번
+print("Q4.")
+pin = "881120-1068234"
+print(pin[7])
+print(" ")
+
+#5번
+print("Q5.")
+s = "a:b:c:d"
+print(s.replace("a:b:c:d", "a#b#c#d"))
+print(" ")
+
+#6번
+print("Q6.")
+words = ["Life", "is", "too", "short"]
+print(" ".join(words))
+print(" ")
+
+#7번
+print("Q7.")
+a = [1,3,5,4,2]
+a.sort()
+a.reverse()
+print(a)
+print(" ")
+
+#8번
+print("Q8.")
+t = (1,2,3)
+t = t+(4,)
+print(t)
+print(" ")
+
+#9번
+print("Q9.")
+a = {}
+a['name'] = 'python'
+a[('a',)] = 'python'
+#a[[1]] = 'python' 1번 자리의 키를 변경하는 꼴이됨, 리스트처럼 숫자로 인댁싱x
+a[250] = 'python'
+print(a)
+print(" ")
+
+#10번
+print("Q10.")
+a = {'A':90, 'B':80, 'C':70}
+print(a['B'])
+print(int(bool(a.get('Z'))))
+print(" ")
+
+#11번
+print("Q11.")
+a = [1,1,1,2,2,3,3,3,4,4,5]
+b = list(set(a))
+print(b)
+print(" ")
+
+#12번
+print("Q12.")
+a = b = [1,2,3]
+a[1] = 4
+print(a)
+print(" ")
+
+#C1
+print("C1.")
+f = "ng_001.jpg"
+parts = f.split("_")
+label = parts[0]
+num = parts[1]
+print(label,num[0:3])
+print(" ")
+
+#C2
+print("C2.")
+labels = ['ng', 'ok', 'ok', 'unknown','ng','ok']
+kinds = list(set(labels))
+kinds = sorted(kinds)
+print(kinds)
+count = {'ng':(labels.count('ng')),'ok':(labels.count('ok')), 'unknown':(labels.count('unknown'))}
+print(count)
+print(" ")
+
+#C3
+print("C3.")
+f = "ng_011.jpg"
+name, ext = list(f.split("."))
+print(name, ext)
+print(ext=='jpg')
+print(" ")
+
+#C4
+print("C4.")
+line = "img_001.jpg,ok,kim"
+file, label, worker = list(line.split(","))
+print(f"{file} 은 {label} ({worker} 작업)")
+print(" ")
+
+#C5
+print("C5.")
+acc = [0.61, 0.74, 0.83, 0.88, 0.86]
+b = acc.copy()
+b.sort()
+print(b)
+best = b[-1]
+epoch = acc.index(best)
+mean = (0.61+0.74+0.83+0.88+0.86)/len(acc)
+print(best, epoch, mean)
