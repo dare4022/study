@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 첫걸음 PART 5~7 정리 — [비솔] 수업 정리</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 수업 정리 — 파이썬 첫걸음 PART 5~7 정리 (2026.12.01)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root{--bg:#0f1419;--card:#171d25;--card2:#1e2630;--line:#2b3440;--ink:#e8edf2;--body:#cfd8e1;--sub:#93a1b0;--accent:#5ccfe0;--accent2:#8fb0ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--body);font-size:17px;line-height:1.8;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  .wrap{max-width:740px;margin:0 auto}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.88rem;margin-bottom:22px}
+  .back:hover{color:var(--accent)}
+  .eyebrow{display:block;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:8px}
+  header h1{font-size:clamp(1.7rem,6vw,2.2rem);letter-spacing:-.03em;font-weight:800;line-height:1.3;margin:0;color:var(--ink)}
+  .who{margin:10px 0 0;color:var(--sub);font-size:1rem}
+  .legend{margin:14px 0 0;color:var(--sub);font-size:.85rem}
+  main h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);margin:72px 0 0;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+  h2{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);margin:56px 0 14px}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:34px 0 10px}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--sub)}
+  b,strong{color:var(--ink);font-weight:700}
+  a{color:var(--accent);text-underline-offset:3px}
+  pre{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.7;margin:14px 0}
+  code{font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:.86em;background:var(--card2);color:#a5e3ee;padding:2px 6px;border-radius:6px;word-break:break-all}
+  pre code{background:none;padding:0;color:var(--ink);font-size:.88rem;word-break:normal;white-space:pre}
+  blockquote{background:var(--card);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;margin:28px 0 8px;padding:16px 20px;color:var(--ink)}
+  .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.65}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:var(--card);color:var(--sub);font-size:.84rem;font-weight:600;white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  .tag{font-size:.9rem;color:var(--sub);line-height:1.7}
+  .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem}
+  .nav a{text-decoration:none;font-weight:600}
+  footer{margin-top:28px;color:var(--sub);font-size:.82rem}
+  @media (max-width:520px){body{font-size:16px;padding:0 16px 64px}th,td{padding:9px 11px}td:first-child{white-space:normal}}
+  body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+  .fig{margin:20px 0;padding:24px 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .fig figcaption{margin-top:16px;text-align:center;font-size:.86rem;color:var(--sub);line-height:1.6}
+  .c0{--c:#93a1b0;--cb:rgba(147,161,176,.10)} .c1{--c:#5ccfe0;--cb:rgba(92,207,224,.10)} .c2{--c:#8fb0ff;--cb:rgba(143,176,255,.10)}
+  .c3{--c:#7ddc9a;--cb:rgba(125,220,154,.10)} .c4{--c:#f2c46d;--cb:rgba(242,196,109,.10)}
+  .seg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:150px}
+  .chip code{font-size:1.02rem;font-weight:700;padding:9px 13px;border-radius:9px;color:var(--c);background:var(--cb);border:1px solid var(--c);word-break:normal;white-space:nowrap}
+  .chip span{font-size:.78rem;line-height:1.45;color:var(--sub);text-align:center}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+  .fork{display:grid;gap:10px}
+  .fork .flow{justify-content:flex-start;flex-wrap:nowrap}
+  .node{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 16px;text-align:center;min-width:104px}
+  .node b{display:block;font-size:.95rem;color:var(--ink);font-family:inherit}
+  .node small{display:block;font-size:.78rem;color:var(--sub);line-height:1.5;margin-top:2px}
+  .node small code{font-size:.74rem;background:none;padding:0;white-space:nowrap}
+  .node.hl{border-color:var(--accent);background:rgba(92,207,224,.08)}
+  .node.file{border-style:dashed}
+  .node.warn{border-color:#f2a06d}
+  .arr{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--accent);min-width:34px}
+  .arr small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .arr i{font-style:normal;font-size:1.3rem}
+  .arr.wide small{font-family:inherit;font-weight:600}
+  .rowlab{font-size:.86rem;color:var(--sub);margin-bottom:10px;text-align:center}
+  .stack{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;gap:14px;padding:13px 16px;background:var(--cb);border-left:4px solid var(--c);border-bottom:1px solid var(--line)}
+  .bar:last-child{border-bottom:0}
+  .bar b{flex:none;min-width:104px;color:var(--c);font-size:.95rem}
+  .bar span{font-size:.84rem;color:var(--sub);line-height:1.5}
+  .bar.gap{justify-content:center;border-left:4px solid transparent;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(147,161,176,.07) 8px 16px);padding:20px 16px}
+  .memwrap{display:flex;gap:12px;max-width:600px;margin:0 auto}
+  .memwrap .stack{flex:1;margin:0}
+  .addr{display:flex;flex-direction:column;justify-content:space-between;font-size:.74rem;color:var(--sub);white-space:nowrap;padding:12px 0;border-right:1px dashed var(--line);padding-right:10px}
+  .perm{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pg{border:1px solid var(--c);background:var(--cb);border-radius:12px;padding:12px 14px;text-align:center;min-width:132px}
+  .pg-h{font-size:.84rem;font-weight:700;color:var(--c);margin-bottom:10px}
+  .bits{display:flex;justify-content:center;gap:6px}
+  .bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bit code{font-size:1.05rem;font-weight:700;width:34px;padding:6px 0;text-align:center;background:var(--bg);color:var(--ink)}
+  .bit span{font-size:.78rem;color:var(--sub)}
+  .pg-sum{margin-top:10px;font-size:.84rem;color:var(--sub)}
+  .pg-sum b{font-size:1.25rem;color:var(--c);margin-left:2px}
+  .chip.wide{max-width:100%}
+  .chip.wide code{white-space:normal;word-break:break-all;text-align:center}
+  @media (max-width:520px){.fig{padding:20px 12px 14px}.bar{flex-direction:column;gap:2px}.addr{display:none}.flow,.fork .flow{flex-direction:column;flex-wrap:nowrap}.fork{grid-template-columns:1fr 1fr;align-items:start}.arr{flex-direction:row;gap:6px}.arr i{transform:rotate(90deg)}.node{min-width:150px}.fork .node{min-width:0}}
+
+  .stepn{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--accent);color:#0d1117;font-size:.74rem;font-weight:800;margin-right:6px;text-align:center}
+  .chip span b{color:var(--c);font-family:"JetBrains Mono",Consolas,monospace;font-size:.9rem}
+  .hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .hubs .pg{min-width:0}
+  .hubs .pg p{margin:0;font-size:.8rem;line-height:1.55;color:var(--sub)}
+  .rowlab code{font-size:.84rem}
+  .flow.tight{flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .tight .node{flex:1 1 0;min-width:0;padding:11px 8px}
+  .tight .node b{font-size:.86rem}
+  .tight .node small{font-size:.72rem}
+  .tight .node small code{white-space:normal}
+  .tight .arr{min-width:20px;justify-content:center}
+  .tight .arr small{font-size:.68rem}
+  .tight .stepn{margin-right:4px}
+
+  .arr.back{color:#f2a06d}
+  .node.ghost{opacity:.35}
+  .tight .arr small{white-space:normal;text-align:center;line-height:1.25}
+  .choose{display:grid;grid-template-columns:1fr auto 1.2fr;gap:10px 12px;align-items:center;max-width:640px;margin:0 auto}
+  .choose .q{font-size:.9rem;font-weight:700;color:var(--ink)}
+  .choose .a{font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+  .choose .a.yes::after{content:" →"}
+  .stack.cf{max-width:600px}
+  .stack.cf .bar b{font-family:"JetBrains Mono",Consolas,monospace;font-size:.84rem;min-width:250px}
+  @media (max-width:520px){.choose{grid-template-columns:1fr}.stack.cf .bar b{min-width:0}}
+
+  .hubs .pg p b{color:var(--ink);font-weight:700}
+  .tight .node small code{word-break:keep-all;overflow-wrap:normal}
+
+  .hubs .pg p code{font-size:.92rem;font-weight:700;background:none;color:var(--ink)}
+  .kwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .kwg .pg{min-width:0;text-align:left}
+  .kwg .pg p,.perm .pg p{margin:0;line-height:2}
+  .kwg .pg code,.perm .pg code{display:inline-block;margin:0 2px;font-size:.84rem;padding:1px 7px;border-radius:6px;background:var(--bg);color:var(--c);border:1px solid var(--line);white-space:nowrap}
+  .dots{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .dg{display:flex;gap:6px;padding:8px 10px;border:1px dashed var(--accent);border-radius:10px}
+  .dg i{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+  .dg.rest{border-color:#f2c46d}
+  .dg.rest i{background:#f2c46d}
+
+  .cells{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+  .cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cl small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.72rem;color:var(--sub);line-height:1.2}
+  .cl b{min-width:36px;height:36px;line-height:34px;padding:0 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-family:"JetBrains Mono",Consolas,monospace;font-size:.95rem;font-weight:700}
+  .cells.w .cl b{padding:0 12px;font-family:inherit;font-size:.9rem}
+  .cl.on b{border-color:var(--accent);background:var(--accent);color:#fff}
+  .cl.off b{opacity:.38}
+  .cl.stop b{border-color:#cf222e;color:#cf222e;background:rgba(207,34,46,.07)}
+  .cl.skip b{border-style:dashed;border-color:#b85300;color:#b85300;background:none;text-decoration:line-through}
+  .crow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;max-width:660px;margin:0 auto}
+  .cr-l code{display:inline-block;font-size:.84rem;font-weight:700;white-space:nowrap;background:var(--card2);color:var(--ink)}
+  .cr-l small{display:block;margin-top:3px;font-size:.76rem;color:var(--sub);line-height:1.4}
+  .crow .cells{justify-content:flex-start}
+  .perm.sm .pg p{font-size:.84rem;color:var(--sub)}
+  .fig figcaption code{white-space:nowrap}
+  .down{text-align:center;font-size:1.3rem;color:var(--accent);margin:8px 0 6px}
+  .rowlab b{color:var(--accent)}
+  .hubs .pg .cells{margin:4px 0 10px}
+  .hubs .pg .cl b{min-width:26px;height:28px;line-height:26px;font-size:.84rem}
+  .hubs .pg-h code,.pg-h code{background:none;padding:0;color:inherit;font-size:.9rem}
+  .pg p u{text-decoration:none;font-weight:700;color:#b85300}
+  .stack.ind .bar b{min-width:230px;white-space:pre}
+  .stack.ind .bar b i{font-style:normal;opacity:.45}
+  @media (max-width:520px){.crow{grid-template-columns:1fr;gap:6px}.cr-r{margin-bottom:10px}.cl b{min-width:26px;height:30px;line-height:28px;font-size:.82rem}.cells.w .cl b{padding:0 8px}.stack.ind .bar b{min-width:0}.cells{gap:3px}.crow .cl b{min-width:24px;padding:0 2px}.crow .cells.w .cl b{padding:0 8px}.hubs .pg .cells{flex-wrap:nowrap}.hubs .pg .cl b{min-width:21px;padding:0}.fork.one{grid-template-columns:1fr}.fork.one .flow{flex-direction:row;gap:6px}.fork.one .arr i{transform:none}.fork.one .node{min-width:0;padding:9px 10px}.fork.one .node b code{font-size:.78rem}}
+  .bar span code{white-space:nowrap}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+code{color:#0a6b79}
+pre code{color:var(--ink)}
+.c0{--c:#5a6675;--cb:rgba(90,102,117,.08)} .c1{--c:#0b7c8c;--cb:rgba(11,124,140,.08)} .c2{--c:#3b5bdb;--cb:rgba(59,91,219,.07)}
+.c3{--c:#1a7f37;--cb:rgba(26,127,55,.08)} .c4{--c:#8a6100;--cb:rgba(138,97,0,.09)}
+.node.hl{background:rgba(11,124,140,.07)}
+.node.warn{border-color:#d9772b}
+.arr.back{color:#b85300}
+.stepn{color:#fff}
+.dg.rest{border-color:#c28a00}
+.dg.rest i{background:#d9a514}
+/* === 끝 === */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/class/">← 강의 자료실</a><br>
+    <span class="eyebrow">[비솔] 수업 정리 · 2026.12.01</span>
+    <h1>파이썬 첫걸음 PART 5~7 정리</h1>
+    <p class="who">조건문 · 반복문 · 함수 (슬라이드 132~248쪽, 18~36강)</p>
+    <p class="legend">➕ 슬라이드에 없는 추가 내용 · ✅ Python 3.14에서 실행해 확인한 내용</p>
+  </header>
+  <main>
+<blockquote>
+💡 <b>한 줄 요약</b> — <code>if</code> 는 갈림길, <code>for</code> · <code>while</code> 은 되풀이이고, 어디까지가 한 덩어리인지는 <b>들여쓰기</b>가 정한다. 자주 쓰는 덩어리에 이름을 붙이면 함수가 되고, 함수는 재료를 받아(<b>전달값</b>) 결과를 돌려준다(<b>return</b>).
+</blockquote>
+
+
+
+<!-- ============================================================ -->
+<h1>PART 5. 조건문 (18~20강)</h1>
+
+<h2>1. if 조건문</h2>
+<p><code>if</code> 는 조건이 참일 때만 아래 코드를 실행한다(신호등: 초록불이면 건너고, 아니면 지나친다).</p>
+<pre><code>temp = 30
+if temp &gt;= 28:
+    print("에어컨을 켭니다")
+print("프로그램 끝")
+# 에어컨을 켭니다
+# 프로그램 끝        ← temp = 20 이면 이 줄만 나온다</code></pre>
+<ol>
+  <li><code>if</code> 다음에 조건을 쓴다.</li>
+  <li>줄 끝에 콜론 <code>:</code> 을 찍는다.</li>
+  <li>다음 줄부터 4칸 들여 쓴다. <b>들여 쓴 줄만 if 에 속한다.</b></li>
+</ol>
+<p class="tag">콜론을 빼먹는 것이 가장 흔한 실수. ✅ <code>if temp &gt;= 28</code> → <code>SyntaxError: expected ':'</code> — 요즘 파이썬은 무엇이 빠졌는지 말해 준다.</p>
+
+<h2>2. elif 와 else</h2>
+<p><code>elif</code> 는 "그게 아니고 이거라면", <code>else</code> 는 "전부 아니라면".</p>
+<pre><code>score = 85
+if score &gt;= 90:
+    print("A")
+elif score &gt;= 80:
+    print("B")
+elif score &gt;= 70:
+    print("C")
+else:
+    print("재시험")
+# B</code></pre>
+<figure class="fig"><div class="rowlab"><code>score = 85</code> 일 때</div><div class="flow tight"><div class="node "><b><code>if score &gt;= 90</code></b><small>거짓 ✕<br>A 는 건너뜀</small></div><div class="arr"><i>→</i></div><div class="node hl"><b><code>elif score &gt;= 80</code></b><small>참 ✓<br><b>B 출력 → 여기서 끝</b></small></div><div class="arr"><i>→</i></div><div class="node ghost"><b><code>elif score &gt;= 70</code></b><small>확인 안 함</small></div><div class="arr"><i>→</i></div><div class="node ghost"><b><code>else</code></b><small>확인 안 함</small></div></div><figcaption>위에서부터 차례로 묻다가 처음 참이 된 한 곳만 실행하고 빠져나온다.</figcaption></figure>
+
+<!--/FIG-->
+<div class="tw"><table>
+  <tr><th>구문</th><th>뜻</th><th>개수</th></tr>
+  <tr><td><code>if</code></td><td>만약 ~라면</td><td>반드시 1개, 맨 처음</td></tr>
+  <tr><td><code>elif</code></td><td>아니고 ~라면</td><td>0개 이상, 원하는 만큼</td></tr>
+  <tr><td><code>else</code></td><td>전부 아니라면</td><td>0개 또는 1개, 맨 마지막 · <b>조건을 쓰지 않는다</b></td></tr>
+</table></div>
+<ul>
+  <li><b>조건의 순서가 중요하다.</b> <code>score &gt;= 70</code> 을 맨 위에 두면 95점도 C 가 된다(✅ 실행 확인). 좁은 조건을 먼저 쓴다.</li>
+  <li>➕ <code>elif</code> 대신 <code>if</code> 를 세 번 쓰면 뜻이 달라진다. ✅ 85점에 <code>if &gt;= 90</code> / <code>if &gt;= 80</code> / <code>if &gt;= 70</code> → <code>B</code> 와 <code>C</code> 가 둘 다 나온다. <code>if</code> 는 매번 새로 묻는다.</li>
+</ul>
+
+<h2>3. if 중첩</h2>
+<p><code>if</code> 안에 <code>if</code> 를 또 넣을 수 있다. 들여쓰기가 한 단계 더 들어간다(놀이기구: 키를 통과한 사람만 보호자 동반 여부를 확인).</p>
+<pre><code>height = 125
+with_parent = True
+if height &gt;= 120:
+    if with_parent:
+        print("탑승 가능")
+    else:
+        print("보호자와 함께 오세요")
+else:
+    print("키가 더 크면 오세요")
+# 탑승 가능
+
+if height &gt;= 120 and with_parent:      # 둘 다 만족해야 하는 단순한 경우는 and 로 한 줄
+    print("탑승 가능")</code></pre>
+<p class="tag">중첩이 세 단계를 넘어가면 읽기 어렵다. <code>and</code> 나 <code>elif</code> 로 풀 수 있는지 먼저 생각한다.</p>
+
+<!-- ============================================================ -->
+<h1>PART 6. 반복문 (21~28강)</h1>
+
+<h2>4. for 반복문</h2>
+<p><code>for 변수 in 묶음:</code> — 묶음에서 하나 꺼내 변수에 담고, 들여 쓴 줄을 실행하고, 다음 것을 꺼낸다(편의점 계산대). 더 꺼낼 것이 없으면 아래 줄로 내려간다.</p>
+<pre><code>orders = ["김밥", "라면", "떡볶이"]
+for food in orders:
+    print(food, "나왔습니다")
+print("주문 끝")</code></pre>
+<div class="tw"><table>
+  <tr><th>회차</th><th>food 에 담긴 값</th><th>화면</th></tr>
+  <tr><td>1회차</td><td><code>"김밥"</code></td><td>김밥 나왔습니다</td></tr>
+  <tr><td>2회차</td><td><code>"라면"</code></td><td>라면 나왔습니다</td></tr>
+  <tr><td>3회차</td><td><code>"떡볶이"</code></td><td>떡볶이 나왔습니다</td></tr>
+  <tr><td>끝</td><td>더 꺼낼 것이 없음 → 반복 종료</td><td>주문 끝</td></tr>
+</table></div>
+<ul>
+  <li>변수 이름(<code>food</code>)은 마음대로 짓는다. 묶음은 복수형(<code>orders</code>), 꺼낸 것은 단수형(<code>order</code>)으로 지으면 읽기 편하다.</li>
+  <li>문자열도 묶음이라 한 글자씩 꺼낼 수 있다: <code>for ch in "파이썬":</code> → 파 / 이 / 썬</li>
+</ul>
+
+<h2>5. range</h2>
+<p>숫자를 줄줄이 만들어 주는 기계. "10번 반복"에 쓴다. 슬라이싱과 같은 규칙으로 <b>끝 숫자는 포함하지 않는다.</b></p>
+<figure class="fig"><div class="crow"><div class="cr-l"><code>range(5)</code><small>0 부터 5 앞까지</small></div><div class="cr-r"><div class="cells"><span class="cl on"><b>0</b></span><span class="cl on"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl on"><b>3</b></span><span class="cl on"><b>4</b></span><span class="cl stop"><b>5</b></span></div></div><div class="cr-l"><code>range(1, 6)</code><small>1 부터 6 앞까지</small></div><div class="cr-r"><div class="cells"><span class="cl off"><b>0</b></span><span class="cl on"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl on"><b>3</b></span><span class="cl on"><b>4</b></span><span class="cl on"><b>5</b></span><span class="cl stop"><b>6</b></span></div></div><div class="cr-l"><code>range(0, 10, 2)</code><small>2 씩 건너뛰며</small></div><div class="cr-r"><div class="cells"><span class="cl on"><b>0</b></span><span class="cl off"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl off"><b>3</b></span><span class="cl on"><b>4</b></span><span class="cl off"><b>5</b></span><span class="cl on"><b>6</b></span><span class="cl off"><b>7</b></span><span class="cl on"><b>8</b></span><span class="cl off"><b>9</b></span><span class="cl stop"><b>10</b></span></div></div><div class="cr-l"><code>range(5, 0, -1)</code><small>5 부터 거꾸로, 0 앞까지</small></div><div class="cr-r"><div class="cells"><span class="cl on"><b>5</b></span><span class="cl on"><b>4</b></span><span class="cl on"><b>3</b></span><span class="cl on"><b>2</b></span><span class="cl on"><b>1</b></span><span class="cl stop"><b>0</b></span></div></div></div><figcaption>청록 칸이 만들어지는 숫자. 끝 숫자(빨간 칸)는 포함하지 않는다 — 슬라이싱과 같은 규칙.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>for i in range(3):
+    print(i, "번째 반복")      # 0 번째 반복 / 1 번째 반복 / 2 번째 반복
+
+print(list(range(1, 6)))      # [1, 2, 3, 4, 5]   ← 눈으로 보려면 list( ) 로 감싼다</code></pre>
+<ul>
+  <li>1부터 10까지는 <code>range(1, 11)</code>.</li>
+  <li>반복 횟수만 필요하고 숫자는 안 쓸 때도 <code>for i in range(10):</code> 이 표준.</li>
+</ul>
+
+<h2>6. for 활용 — 단골 패턴 세 가지</h2>
+<pre><code># ① 합계 구하기 — 빈 그릇을 먼저 만들고, 돌면서 채운다
+prices = [4500, 5000, 6000]
+total = 0
+for p in prices:
+    total += p
+print(f"합계: {total:,}원")           # 합계: 15,500원
+
+# ② 번호 붙이기 — enumerate( ) 가 순번을 같이 꺼내 준다
+runners = ["지호", "수아", "민준"]
+for rank, name in enumerate(runners, 1):
+    print(f"{rank}등 {name}")          # 1등 지호 / 2등 수아 / 3등 민준
+
+# ③ 딕셔너리 돌기 — items( ) 로 key 와 value 를 한 쌍씩
+menu = {"라떼": 5500, "스무디": 6000}
+for name, price in menu.items():
+    print(name, price)                 # 라떼 5500 / 스무디 6000</code></pre>
+<ul>
+  <li>합계는 <code>sum(prices)</code> 한 줄로도 된다. 하지만 "빈 그릇 → 반복 → 채우기" 흐름은 어디에나 쓰인다.</li>
+  <li>②, ③ 의 <code>rank, name</code> 은 PART 4 튜플의 "한 번에 나눠 담기"다. ✅ <code>list(enumerate(runners))</code> → <code>[(0, '지호'), (1, '수아'), (2, '민준')]</code> — 시작 번호를 안 주면 0 부터.</li>
+</ul>
+
+<h2>7. while 반복문</h2>
+<p><code>while</code> 은 조건이 참인 <b>동안</b> 계속 반복한다(알람의 '다시 알림'). <code>for</code> 는 횟수가 정해져 있을 때, <code>while</code> 은 언제 끝날지 모를 때 쓴다.</p>
+<pre><code>count = 3
+while count &gt; 0:
+    print(count)
+    count -= 1
+print("발사!")</code></pre>
+<div class="tw"><table>
+  <tr><th>바퀴</th><th>count</th><th>count &gt; 0 ?</th><th>화면</th><th>그다음</th></tr>
+  <tr><td>1</td><td>3</td><td>True</td><td>3</td><td><code>count -= 1</code> → 2 · 다시 조건으로</td></tr>
+  <tr><td>2</td><td>2</td><td>True</td><td>2</td><td><code>count -= 1</code> → 1 · 다시 조건으로</td></tr>
+  <tr><td>3</td><td>1</td><td>True</td><td>1</td><td><code>count -= 1</code> → 0 · 다시 조건으로</td></tr>
+  <tr><td>4</td><td>0</td><td>False</td><td>발사!</td><td>반복을 빠져나와 아래 줄 실행</td></tr>
+</table></div>
+<ul>
+  <li><code>count -= 1</code> 을 빼먹으면 조건이 영원히 참이라 끝없이 돈다(<b>무한 루프</b>). 터미널을 클릭하고 <code>Ctrl + C</code> 로 멈춘다.</li>
+  <li><code>while</code> 을 쓸 때는 "이 반복이 언제 끝나지?"를 먼저 정하고 시작한다.</li>
+</ul>
+
+<h2>8. break 와 continue</h2>
+<figure class="fig"><div class="crow"><div class="cr-l"><code>break</code><small>3 에서 반복문을 완전히 끝냄</small></div><div class="cr-r"><div class="cells"><span class="cl on"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl stop"><b>3</b></span><span class="cl off"><b>4</b></span><span class="cl off"><b>5</b></span></div></div><div class="cr-l"><code>continue</code><small>3 한 번만 건너뛰고 계속</small></div><div class="cr-r"><div class="cells"><span class="cl on"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl skip"><b>3</b></span><span class="cl on"><b>4</b></span><span class="cl on"><b>5</b></span></div></div></div><figcaption><code>break</code> 는 노래방을 나가는 것, <code>continue</code> 는 그 곡만 넘기는 것.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>drawers = ["양말", "영수증", "열쇠", "건전지"]
+for item in drawers:
+    print(item, "확인")
+    if item == "열쇠":
+        print("찾았다!")
+        break
+# 양말 확인 / 영수증 확인 / 열쇠 확인 / 찾았다!      ← '건전지' 서랍은 열지 않았다
+
+menus = ["김밥", "품절", "라면", "품절", "우동"]
+for m in menus:
+    if m == "품절":
+        continue
+    print(m, "주문 가능")
+# 김밥 주문 가능 / 라면 주문 가능 / 우동 주문 가능</code></pre>
+<p class="tag"><code>while True:</code> 로 일부러 무한 반복을 만들고 원하는 순간 <code>break</code> 로 나오는 방식도 자주 쓴다(메뉴 프로그램의 "종료를 고를 때까지 계속").</p>
+
+<h2>9. 들여쓰기</h2>
+<p>파이썬에서 들여쓰기는 꾸밈이 아니라 <b>문법</b>이다. 어디까지가 한 덩어리인지를 정한다. 같은 코드라도 들여쓰기에 따라 결과가 달라진다.</p>
+<figure class="fig"><div class="stack cf ind"><div class="bar c2"><b>for i in range(3):</b><span>콜론 <code>:</code> 으로 끝났다 → 다음 줄부터 들여 쓴다</span></div><div class="bar c1"><b><i>····</i>print("반복")</b><span>for 에 속한 한 덩어리 · 3번 실행</span></div><div class="bar c1"><b><i>····</i>print("안쪽")</b><span>깊이가 같으니 같은 덩어리 · 3번 실행</span></div><div class="bar c0"><b>print("바깥쪽")</b><span>들여쓰기 밖 · 반복이 끝난 뒤 1번</span></div></div><figcaption>점 네 개는 빈칸 4개다. 마지막 줄을 들여 쓰면 "바깥쪽"도 3번 나온다.</figcaption></figure>
+
+<!--/FIG-->
+<ol>
+  <li>콜론 <code>:</code> 으로 끝난 줄(<code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>class</code>)의 다음 줄은 반드시 들여 쓴다.</li>
+  <li>한 번에 빈칸 4개. 편집기에서 Tab 한 번이면 된다.</li>
+  <li>같은 덩어리는 들여쓰기 깊이가 같아야 한다.</li>
+</ol>
+<ul>
+  <li><code>IndentationError</code> 가 나오면 들여쓰기 문제. 줄 맨 앞의 빈칸 개수가 위아래와 맞는지 본다.</li>
+  <li>여러 줄을 선택하고 Tab 을 누르면 한꺼번에 들어가고, Shift + Tab 을 누르면 한꺼번에 나온다.</li>
+</ul>
+
+<h2>10. 리스트 컴프리헨션</h2>
+<p>리스트를 만드는 <code>for</code> 문을 한 줄로 줄여 쓰는 방법.</p>
+<pre><code>prices = [1000, 2000, 3000]
+
+sale = []                              # 지금까지 배운 방법 — 빈 그릇 → 반복 → 채우기
+for p in prices:
+    sale.append(p * 0.9)
+
+sale = [p * 0.9 for p in prices]       # 같은 일을 한 줄로
+print(sale)                            # [900.0, 1800.0, 2700.0]
+
+nums = [1, 2, 3, 4, 5, 6]
+evens = [n for n in nums if n % 2 == 0]    # 뒤에 if 를 붙이면 조건에 맞는 것만
+print(evens)                               # [2, 4, 6]</code></pre>
+<figure class="fig"><div class="seg"><div class="chip c0"><code>[</code><span>리스트를<br>만든다</span></div><div class="chip c1"><code>n</code><span>③ 이 값을<br>담아라</span></div><div class="chip c2"><code>for n in nums</code><span>① nums 에서<br>하나씩 꺼내서</span></div><div class="chip c4"><code>if n % 2 == 0</code><span>② 조건에<br>맞는 것만</span></div><div class="chip c0"><code>]</code><span></span></div></div><figcaption>쓰는 순서와 읽는 순서가 다르다. <code>for</code> 부터 읽고 맨 앞의 값을 마지막에 읽는다. <code>if</code> 는 없어도 된다.</figcaption></figure>
+
+<!--/FIG-->
+<p class="tag">처음에는 낯설어도 괜찮다. 일반 for 문으로 먼저 쓰고, 익숙해지면 한 줄로 바꾼다. 남의 코드를 읽을 수만 있어도 충분하다.</p>
+
+<!-- ============================================================ -->
+<h1>PART 7. 함수 (29~36강)</h1>
+
+<h2>11. 함수 — 만들기와 부르기</h2>
+<p>코드 묶음에 이름을 붙인 것(자판기: 안에서 무슨 일이 일어나는지 몰라도 버튼만 누르면 된다). <code>print( )</code>, <code>len( )</code> 도 누군가 미리 만들어 둔 함수다.</p>
+<figure class="fig"><div class="flow tight"><div class="node "><b><span class="stepn">1</span>def greet():</b><small>이름과 할 일을<br>기억만 한다<br>화면에는 아무것도 없다</small></div><div class="arr"><i>→</i></div><div class="node hl"><b><span class="stepn">2</span>greet()</b><small>함수 안으로 들어가<br>들여 쓴 줄을 실행</small></div><div class="arr"><i>→</i></div><div class="node "><b><span class="stepn">3</span>돌아온다</b><small>부른 자리의<br>다음 줄로</small></div><div class="arr"><i>→</i></div><div class="node hl"><b><span class="stepn">4</span>greet()</b><small>또 부르면<br>같은 일을 또 한다</small></div></div><figcaption><code>def</code> 는 만들기, <code>이름()</code> 은 부르기. 불러야 움직인다.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>def greet():                     # def 로 만들고 (정의)
+    print("어서 오세요")
+    print("주문 도와드릴게요")
+
+greet()                          # 이름에 괄호를 붙여 부른다 (호출)
+greet()                          # 몇 번이든 부를 수 있다</code></pre>
+<ul>
+  <li>함수는 만들기만 해서는 실행되지 않는다. 불러야 움직인다.</li>
+  <li>부르기 전에 먼저 만들어져 있어야 한다. ✅ <code>def</code> 보다 위에서 부르면 <code>NameError: name 'hi' is not defined</code></li>
+  <li>같은 코드를 두 번 복사해 붙이고 있다면 함수로 만들 때다. 고칠 일이 생겨도 한 곳만 고치면 된다.</li>
+</ul>
+
+<h2>12. 전달값</h2>
+<p>함수에 재료를 넘겨줄 수 있다. 괄호 안에 넣어 주는 값이 전달값이다. 여러 개는 쉼표로 구분하고, <b>넣은 순서대로</b> 짝지어진다.</p>
+<pre><code>def greet(name):
+    print(f"{name}님, 어서 오세요")
+
+greet("하늘")        # 하늘님, 어서 오세요
+greet("바다")        # 바다님, 어서 오세요
+
+def order(menu, count):
+    print(f"{menu} {count}잔 주문")
+
+order("라떼", 2)     # 라떼 2잔 주문</code></pre>
+<ul>
+  <li>개수를 맞춰야 한다. ✅ <code>order("라떼")</code> → <code>TypeError: order() missing 1 required positional argument: 'count'</code></li>
+  <li>만들 때 괄호 안에 적는 이름(<code>menu</code>)이 <b>매개변수</b>, 부를 때 넣는 실제 값(<code>"라떼"</code>)이 <b>인자</b>. 용어보다 흐름이 먼저다.</li>
+</ul>
+
+<h2>13. 반환값 (return)</h2>
+<p><code>return</code> 은 함수가 만든 결과를 부른 곳으로 돌려준다(자판기가 음료를 안에서 혼자 마시면 소용없다).</p>
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(3, 4)
+print(result)               # 7
+print(add(10, 20) * 2)      # 60   ← 돌려받은 값으로 계산을 이어 간다</code></pre>
+<figure class="fig"><div class="perm sm"><div class="pg c0"><div class="pg-h">print — 보여 주기만</div><p><code>r = show_sum(3, 4)</code><br>화면에 7 을 찍고 끝<br>r 은 <code>None</code></p></div><div class="pg c1"><div class="pg-h">return — 돌려주기</div><p><code>r = add(3, 4)</code><br>화면에는 아무것도 없다<br>r 은 <code>7</code> — 계산에 다시 쓴다</p></div></div><figcaption><code>print</code> 로 끝낸 함수의 결과에 <code>* 2</code> 를 하면 <code>TypeError</code> (None 은 곱할 수 없다).</figcaption></figure>
+
+<!--/FIG-->
+<ul>
+  <li><code>return</code> 을 만나면 함수는 <b>그 자리에서 끝난다.</b> 아래 줄은 실행되지 않는다.</li>
+  <li>값을 여러 개 돌려줄 수 있다. 튜플로 묶여 나온다: <code>return min(nums), max(nums)</code> → <code>low, high = min_max([3, 9, 1])</code> → <code>1 9</code></li>
+  <li><code>return</code> 이 없는 함수의 결과를 변수에 담으면 <code>None</code> 이 들어간다.</li>
+</ul>
+
+<h2>14. 기본값 · 키워드값 · 가변 인자</h2>
+<div class="tw"><table>
+  <tr><th>이름</th><th>코드</th><th>뜻</th><th>지켜야 할 것 (✅ 어기면 나는 에러)</th></tr>
+  <tr><td>기본값</td><td><code>def order(menu, size="톨"):</code></td><td>안 넣었을 때 쓸 값을 미리 정해 둔다</td><td>기본값이 있는 것은 뒤쪽에. <code>def order(size="톨", menu):</code> → <code>SyntaxError: parameter without a default follows parameter with a default</code></td></tr>
+  <tr><td>키워드값</td><td><code>order(ice="조금", menu="라떼", size="벤티")</code></td><td>부를 때 이름을 붙이면 순서가 달라도 된다</td><td>이름 없는 값이 앞에. <code>order(menu="라떼", "톨", "많이")</code> → <code>SyntaxError: positional argument follows keyword argument</code></td></tr>
+  <tr><td>가변 인자</td><td><code>def total(*prices):</code></td><td>값을 몇 개든 받는다. 튜플 하나로 묶여 들어온다</td><td>일반 매개변수 뒤에 하나만. <code>def f(*a, *b):</code> → <code>SyntaxError: * argument may appear only once</code></td></tr>
+</table></div>
+<pre><code>def order(menu, size="톨"):
+    print(f"{menu} {size} 사이즈")
+order("라떼")              # 라떼 톨 사이즈
+order("라떼", "벤티")       # 라떼 벤티 사이즈
+
+def total(*prices):
+    print(prices)          # (1000, 2000)   ← 튜플
+    return sum(prices)
+print(total(1000, 2000))   # 3000
+
+def party(host, *guests):
+    print("주최:", host)
+    for g in guests:
+        print("손님:", g)
+party("하늘", "바다", "구름")   # 주최: 하늘 / 손님: 바다 / 손님: 구름</code></pre>
+<ul>
+  <li>대부분 같은 값을 쓰고 가끔만 바꾸는 옵션에 기본값을 준다.</li>
+  <li>값이 3개를 넘으면 이름을 붙이는 습관을 들인다. 읽는 사람도 <code>ice="조금"</code> 을 보면 뜻을 바로 안다.</li>
+  <li><code>print(1, 2, 3, 4)</code> 가 값을 몇 개든 받는 것도 가변 인자 덕분이다.</li>
+</ul>
+
+<h2>15. 지역 변수와 전역 변수</h2>
+<p>함수 안에서 만든 변수는 함수 안에서만 살아 있다(집 안의 리모컨 = 지역, 동네 공원 벤치 = 전역).</p>
+<pre><code>shop = "본점"                 # 전역 변수: 어디서나 읽을 수 있음
+
+def work():
+    memo = "재고 확인"         # 지역 변수: 함수 안에서만 존재
+    print(shop, memo)
+
+work()                        # 본점 재고 확인
+print(memo)                   # NameError: name 'memo' is not defined</code></pre>
+<ul>
+  <li>함수 안에서 밖은 볼 수 있다 ✓ · 함수 밖에서 안은 볼 수 없다 ✕ · 함수가 끝나면 지역 변수는 사라진다.</li>
+  <li>함수 안에서 전역 변수의 값을 바꾸려면 <code>global</code> 로 알려야 한다. 하지만 되도록 쓰지 않는다. 여기저기서 값을 바꾸면 어디서 바뀌었는지 찾기 어렵다.</li>
+  <li><b>재료는 전달값으로 받고, 결과는 return 으로 돌려주는 함수가 좋은 함수다.</b></li>
+</ul>
+<pre><code>stock = 10
+
+def sell(now, count):
+    return now - count
+
+stock = sell(stock, 3)
+print(stock)                  # 7</code></pre>
+
+<h2>16. 이름을 찾는 순서</h2>
+<p>파이썬은 이름을 <b>지역 → 전역 → 내장</b> 순서로 찾는다. 먼저 찾은 곳에서 멈춘다(볼펜: 내 책상 → 사무실 공용 서랍 → 회사 비품실). 이름이 사는 공간을 <b>네임스페이스</b>라고 한다.</p>
+<figure class="fig"><div class="stack"><div class="bar c1"><b>① 지역</b><span>함수 안에서 만든 이름 — <code>name</code> · 여기 있으면 여기서 멈춘다</span></div><div class="bar c2"><b>② 전역</b><span>파일 맨 바깥에서 만든 이름 — <code>unit</code></span></div><div class="bar c3"><b>③ 내장</b><span>파이썬이 처음부터 갖고 있는 이름 — <code>print</code> <code>len</code> <code>int</code></span></div><div class="bar c0"><b>세 곳에 없으면</b><span><code>NameError</code></span></div></div><figcaption>위에서 아래로만 찾는다. 전역에 <code>list</code> 라는 변수를 만들면 ③ 의 진짜 <code>list</code> 까지 내려가지 못한다.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>name = "전역 하늘"
+unit = "글자"
+
+def show():
+    name = "지역 바다"
+    print(name)                # 지역 바다     지역에 같은 이름이 있으면 그것을 먼저 쓴다
+    print(len(name), unit)     # 5 글자        unit 은 전역에서, len 은 내장에서 찾는다
+
+show()
+print(name)                    # 전역 하늘     함수 밖에서는 전역의 name — 바뀌지 않았다</code></pre>
+<ul>
+  <li>세 곳에 모두 없으면 <code>NameError</code>.</li>
+  <li>내장 이름과 같은 변수를 만들면 내장 기능이 가려진다. <code>list = [1, 2]</code> 뒤로 <code>list("abc")</code> 는 ✅ <code>TypeError: 'list' object is not callable</code>. <code>list</code>, <code>str</code>, <code>sum</code>, <code>max</code>, <code>id</code> 같은 이름은 변수로 쓰지 않는다 — 어제 정리의 "예약어보다 더 위험한 것"이 바로 이 원리다(전역이 내장보다 먼저 찾아진다).</li>
+  <li>➕ ✅ 가려 버렸으면 <code>del list</code> 로 내 변수를 지우면 내장 <code>list</code> 가 다시 보인다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>17. 예약어 35개 중 어디까지 왔나 ➕</h2>
+<p>예약어 35개 가운데 오늘 10개를 더 배웠다. ✅ <code>keyword.iskeyword()</code> 로 18개 모두 확인.</p>
+<figure class="fig"><div class="kwg"><div class="pg c3"><div class="pg-h">11.30 · 값 · 논리 · 삭제 · 8개</div><p><code>True</code> <code>False</code> <code>None</code> <code>and</code> <code>or</code> <code>not</code> <code>in</code> <code>del</code></p></div><div class="pg c1"><div class="pg-h">12.01 · 조건 · 3개</div><p><code>if</code> <code>elif</code> <code>else</code></p></div><div class="pg c1"><div class="pg-h">12.01 · 반복 · 4개</div><p><code>for</code> <code>while</code> <code>break</code> <code>continue</code></p></div><div class="pg c1"><div class="pg-h">12.01 · 함수 · 3개</div><p><code>def</code> <code>return</code> <code>global</code></p></div><div class="pg c2"><div class="pg-h">남은 것 · PART 8~11 · 12개</div><p><code>with</code> <code>class</code> <code>pass</code> <code>try</code> <code>except</code> <code>finally</code> <code>raise</code> <code>import</code> <code>from</code> <code>as</code> <code>nonlocal</code> <code>yield</code></p></div><div class="pg c0"><div class="pg-h">슬라이드에 없음 · 5개</div><p><code>is</code> <code>lambda</code> <code>assert</code> <code>async</code> <code>await</code></p></div></div><figcaption>초록 8개(11.30) + 청록 10개(12.01) = 지금까지 18개. 파랑 12개가 남았고, 회색 5개는 슬라이드에 없다. 합쳐서 35개.</figcaption></figure>
+
+<!--/FIG-->
+
+<!-- ============================================================ -->
+<h2>18. 퀴즈 Q18~Q36 정답</h2>
+<p>슬라이드 퀴즈 19문제입니다. 정답을 가리고 다시 풀어 보고, 틀린 것은 직접 실행해 보세요.</p>
+<div class="tw"><table>
+  <tr><th>#</th><th>문제</th><th>정답</th><th>이유 한 줄</th></tr>
+  <tr><td>Q18</td><td><code>money = 3000</code>, <code>if money &gt;= 5000:</code> 택시 / 출발</td><td>③ 출발</td><td>조건이 거짓이라 들여 쓴 줄만 건너뛴다</td></tr>
+  <tr><td>Q19</td><td><code>age = 15</code>, 8 · 14 · 20 미만 차례로</td><td>② 청소년</td><td>20 미만에서 처음 참. 한 곳만 실행</td></tr>
+  <tr><td>Q20</td><td>놀이기구에서 <code>height = 125</code>, <code>with_parent = False</code></td><td>② 보호자와 함께 오세요</td><td>키는 통과 → 안쪽 else</td></tr>
+  <tr><td>Q21</td><td><code>for n in [10, 20, 30, 40]:</code> 의 print 횟수</td><td>③ 4번</td><td>값이 4개</td></tr>
+  <tr><td>Q22</td><td><code>range(2, 8, 2)</code></td><td>② 2, 4, 6</td><td>끝 숫자 8 은 포함하지 않는다</td></tr>
+  <tr><td>Q23</td><td><code>range(1, 5)</code> 를 total 에 더하기</td><td>② 10</td><td>1 + 2 + 3 + 4</td></tr>
+  <tr><td>Q24</td><td><code>n = 0</code>, <code>while n &lt; 3:</code> 의 "안녕" 횟수</td><td>② 3번</td><td>n 이 0, 1, 2 일 때</td></tr>
+  <tr><td>Q25</td><td><code>range(1, 10)</code> 에서 <code>n == 4</code> 면 break, 그 뒤 print</td><td>① 1 2 3</td><td>4 는 print 하기도 전에 탈출</td></tr>
+  <tr><td>Q26</td><td><code>range(1, 6)</code> 에서 짝수면 continue</td><td>② 1 3 5</td><td>짝수만 건너뛴다</td></tr>
+  <tr><td>Q27</td><td>for 밖에 있는 <code>print("끝")</code> 의 횟수</td><td>② 1번</td><td>들여쓰기 밖 → 반복이 끝난 뒤 한 번</td></tr>
+  <tr><td>Q28</td><td><code>[n * 2 for n in [1, 2, 3]]</code></td><td>② <code>[2, 4, 6]</code></td><td>하나씩 꺼내 2 를 곱해 담는다</td></tr>
+  <tr><td>Q29</td><td><code>def hello():</code> 만 만들고 <code>print("시작")</code></td><td>③ 시작</td><td>부르지 않았으니 "안녕" 은 안 나온다</td></tr>
+  <tr><td>Q30</td><td><code>def show(a, b): print(b, a)</code> / <code>show("커피", "뜨거운")</code></td><td>② 뜨거운 커피</td><td>순서대로 짝지어지고, b 를 먼저 출력</td></tr>
+  <tr><td>Q31</td><td><code>return n * 2</code> 아래에 <code>print("계산 끝")</code></td><td>① 10</td><td>return 을 만나면 함수가 바로 끝난다</td></tr>
+  <tr><td>Q32</td><td><code>def power(n, times=2)</code> / <code>power(3), power(2, 3)</code></td><td>① 9 8</td><td>기본값 2 → 3², 그리고 2³</td></tr>
+  <tr><td>Q33</td><td><code>info(name, age)</code> 를 부르는 방법으로 잘못된 것</td><td>④ <code>info(name="하늘", 20)</code></td><td>이름 붙인 값 뒤에 이름 없는 값은 못 쓴다 (SyntaxError)</td></tr>
+  <tr><td>Q34</td><td><code>def count(*items): return len(items)</code> / <code>count("a", "b", "c")</code></td><td>② 3</td><td>세 값이 튜플 하나로 묶인다</td></tr>
+  <tr><td>Q35</td><td>함수 안의 <code>secret</code> 을 밖에서 print</td><td>④ NameError</td><td>지역 변수는 밖에서 못 찾는다</td></tr>
+  <tr><td>Q36</td><td><code>x = 1</code> / 함수 안 <code>x = 2</code>, print / 밖에서 print</td><td>③ 2 다음에 1</td><td>지역에서 만든 x 는 전역의 x 를 바꾸지 않는다</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2>19. 🔍 슬라이드 바로잡기</h2>
+
+
+
+<p>슬라이드에서 틀렸거나 지금 환경과 다른 부분을 모았습니다. 슬라이드와 이 표가 다르면 이 표를 기준으로 보세요.</p>
+<div class="tw"><table>
+  <tr><th>#</th><th>슬라이드</th><th>바로잡기</th></tr>
+  <tr><td>B-1</td><td>172쪽: 무한 루프는 "터미널을 클릭하고 Ctrl + C"</td><td>터미널에서 실행했을 때의 방법이다. 주피터·VS Code 노트북에서는 셀 옆의 <b>■ 중지 버튼</b>(Interrupt)을 누른다</td></tr>
+  <tr><td>B-2</td><td>136 · 189쪽: "다음 줄부터 4칸", "한 번에 빈칸 4개"</td><td>4칸은 문법이 아니라 <b>관례</b>(PEP 8)다. ✅ 2칸으로 들여 써도 실행된다. 문법이 요구하는 것은 "같은 덩어리는 깊이가 같을 것"뿐이다. 그래도 4칸으로 통일한다. ✅ 탭과 빈칸을 섞으면 <code>TabError: inconsistent use of tabs and spaces in indentation</code></td></tr>
+  <tr><td>B-3</td><td>189쪽: <code>IndentationError</code></td><td>✅ 세 가지 모양으로 나온다 — 안 들여 씀: <code>expected an indented block after 'if' statement</code> · 너무 들여 씀: <code>unexpected indent</code> · 깊이가 어긋남: <code>unindent does not match any outer indentation level</code></td></tr>
+  <tr><td>B-4</td><td>194쪽: <code>**"p 를 prices 에서 하나씩 꺼내서, p * 0.9 를 담아라"**</code></td><td>슬라이드 오타. 굵게 표시하려던 별표 <code>**</code> 가 글자 그대로 보인다. 파이썬 문법이 아니다(거듭제곱 <code>**</code> 와 헷갈리지 말 것)</td></tr>
+  <tr><td>B-5</td><td>231쪽: "가변 인자는 일반 매개변수 뒤에 하나만 둡니다"</td><td>✅ 하나만은 맞다. "뒤에"는 권장이다. <code>def f(*a, b):</code> 도 만들어지는데, 이때 <code>b</code> 는 <code>f(1, 2, b=3)</code> 처럼 이름을 붙여야만 넘길 수 있다(✅ <code>f(1, 2, 3)</code> → <code>TypeError: missing 1 required keyword-only argument</code>)</td></tr>
+  <tr><td>B-6</td><td>238쪽: "함수 안에서 전역 변수의 값을 바꾸려면 global 로 알려야 합니다"</td><td>✅ 맞다. 알리지 않으면 어떻게 되는지가 없다. 함수 안에서 <code>stock -= count</code> → <code>UnboundLocalError: cannot access local variable 'stock' where it is not associated with a value</code>. 함수 안에서 <code>stock = 0</code> 은 에러 없이 <b>새 지역 변수</b>를 만들 뿐이라 전역은 그대로 10 이다. 반대로 리스트에 <code>cart.append(x)</code> 를 하는 것은 대입이 아니어서 global 없이도 전역 리스트가 바뀐다</td></tr>
+  <tr><td>B-7</td><td>243쪽: 네임스페이스 "세 곳이 있습니다"</td><td>함수 안에 함수를 만들면 <b>바깥 함수</b>의 공간이 하나 더 낀다(지역 → 바깥 함수 → 전역 → 내장). ✅ 안쪽 함수에서 바깥 함수의 변수를 읽을 수 있다. PART 11 클로저에서 나온다</td></tr>
+  <tr><td>B-8</td><td>132~248쪽 예제 · 퀴즈 정답 전체</td><td>✅ Python 3.14.4 에서 모든 예제의 출력과 퀴즈 Q18~Q36 정답 19개가 슬라이드와 같다</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2>20. ➕ 더 알아보기 (슬라이드에 없음)</h2>
+<div class="tw"><table>
+  <tr><th>주제</th><th>✅ 실행 결과</th><th>왜 알아 둘까</th></tr>
+  <tr><td>한 줄 if (조건부 표현식)</td><td><code>result = "합격" if score &gt;= 60 else "불합격"</code> → <code>합격</code></td><td>값 하나를 고를 때. 컴프리헨션 안에서도 자주 보인다</td></tr>
+  <tr><td>빈 묶음은 False</td><td><code>cart = []</code> 일 때 <code>if cart:</code> 는 거짓, <code>if not cart:</code> 는 참</td><td>어제 불리안의 "비었으면 False"가 if 와 만나는 곳. <code>len(cart) == 0</code> 대신 이렇게 쓴다</td></tr>
+  <tr><td><code>zip</code> — 두 묶음을 나란히</td><td><code>for a, b in zip([1, 2], ["x", "y"]):</code> → <code>1 x</code> / <code>2 y</code></td><td>이미지 목록과 라벨 목록을 짝지어 돌 때</td></tr>
+  <tr><td>break 는 가장 안쪽 반복만 나간다</td><td>이중 for 안쪽에서 break → 바깥 for 는 계속 돈다 (✅ <code>0 0</code> / <code>1 0</code> / <code>2 0</code>)</td><td>이중 반복에서 "왜 안 멈추지?"의 원인</td></tr>
+  <tr><td><code>**kwargs</code></td><td><code>def g(**kw): print(kw)</code> / <code>g(x=1, y=2)</code> → <code>{'x': 1, 'y': 2}</code></td><td><code>*</code> 하나는 튜플, <code>**</code> 둘은 딕셔너리로 받는다. 라이브러리 설명서에 늘 나온다</td></tr>
+  <tr><td>함수 설명서 (docstring)</td><td>함수 첫 줄에 <code>"""두 수를 더해 돌려준다."""</code> → <code>add.__doc__</code> 로 나온다</td><td>어제 "따옴표 세 개는 주석이 아니다"의 쓰임새. <code>help(add)</code> 와 편집기 말풍선에 뜬다</td></tr>
+  <tr><td>리스트를 기본값으로 두면 안 된다</td><td><code>def add_item(x, box=[]):</code> 를 두 번 부르면 <code>[1]</code>, <code>[1, 2]</code></td><td>기본값은 한 번만 만들어져 계속 쌓인다. 기본값은 <code>None</code> 으로 두고 안에서 <code>[]</code> 를 만든다</td></tr>
+</table></div>
+  </main>
+  <div class="nav"><a href="/class/bisol/py-2/">← 이전: 파이썬 첫걸음 PART 3~4 정리</a><span></span></div>
+  <footer>© AllThatAI · 이석창</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 첫걸음 PART 3~4 정리 — [비솔] 수업 정리</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 수업 정리 — 파이썬 첫걸음 PART 3~4 정리 (2026.11.30)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root{--bg:#0f1419;--card:#171d25;--card2:#1e2630;--line:#2b3440;--ink:#e8edf2;--body:#cfd8e1;--sub:#93a1b0;--accent:#5ccfe0;--accent2:#8fb0ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--body);font-size:17px;line-height:1.8;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  .wrap{max-width:740px;margin:0 auto}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.88rem;margin-bottom:22px}
+  .back:hover{color:var(--accent)}
+  .eyebrow{display:block;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:8px}
+  header h1{font-size:clamp(1.7rem,6vw,2.2rem);letter-spacing:-.03em;font-weight:800;line-height:1.3;margin:0;color:var(--ink)}
+  .who{margin:10px 0 0;color:var(--sub);font-size:1rem}
+  .legend{margin:14px 0 0;color:var(--sub);font-size:.85rem}
+  main h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);margin:72px 0 0;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+  h2{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);margin:56px 0 14px}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:34px 0 10px}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--sub)}
+  b,strong{color:var(--ink);font-weight:700}
+  a{color:var(--accent);text-underline-offset:3px}
+  pre{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.7;margin:14px 0}
+  code{font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:.86em;background:var(--card2);color:#a5e3ee;padding:2px 6px;border-radius:6px;word-break:break-all}
+  pre code{background:none;padding:0;color:var(--ink);font-size:.88rem;word-break:normal;white-space:pre}
+  blockquote{background:var(--card);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;margin:28px 0 8px;padding:16px 20px;color:var(--ink)}
+  .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.65}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:var(--card);color:var(--sub);font-size:.84rem;font-weight:600;white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  .tag{font-size:.9rem;color:var(--sub);line-height:1.7}
+  .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem}
+  .nav a{text-decoration:none;font-weight:600}
+  footer{margin-top:28px;color:var(--sub);font-size:.82rem}
+  @media (max-width:520px){body{font-size:16px;padding:0 16px 64px}th,td{padding:9px 11px}td:first-child{white-space:normal}}
+  body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+  .fig{margin:20px 0;padding:24px 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .fig figcaption{margin-top:16px;text-align:center;font-size:.86rem;color:var(--sub);line-height:1.6}
+  .c0{--c:#93a1b0;--cb:rgba(147,161,176,.10)} .c1{--c:#5ccfe0;--cb:rgba(92,207,224,.10)} .c2{--c:#8fb0ff;--cb:rgba(143,176,255,.10)}
+  .c3{--c:#7ddc9a;--cb:rgba(125,220,154,.10)} .c4{--c:#f2c46d;--cb:rgba(242,196,109,.10)}
+  .seg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:150px}
+  .chip code{font-size:1.02rem;font-weight:700;padding:9px 13px;border-radius:9px;color:var(--c);background:var(--cb);border:1px solid var(--c);word-break:normal;white-space:nowrap}
+  .chip span{font-size:.78rem;line-height:1.45;color:var(--sub);text-align:center}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+  .fork{display:grid;gap:10px}
+  .fork .flow{justify-content:flex-start;flex-wrap:nowrap}
+  .node{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 16px;text-align:center;min-width:104px}
+  .node b{display:block;font-size:.95rem;color:var(--ink);font-family:inherit}
+  .node small{display:block;font-size:.78rem;color:var(--sub);line-height:1.5;margin-top:2px}
+  .node small code{font-size:.74rem;background:none;padding:0;white-space:nowrap}
+  .node.hl{border-color:var(--accent);background:rgba(92,207,224,.08)}
+  .node.file{border-style:dashed}
+  .node.warn{border-color:#f2a06d}
+  .arr{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--accent);min-width:34px}
+  .arr small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .arr i{font-style:normal;font-size:1.3rem}
+  .arr.wide small{font-family:inherit;font-weight:600}
+  .rowlab{font-size:.86rem;color:var(--sub);margin-bottom:10px;text-align:center}
+  .stack{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;gap:14px;padding:13px 16px;background:var(--cb);border-left:4px solid var(--c);border-bottom:1px solid var(--line)}
+  .bar:last-child{border-bottom:0}
+  .bar b{flex:none;min-width:104px;color:var(--c);font-size:.95rem}
+  .bar span{font-size:.84rem;color:var(--sub);line-height:1.5}
+  .bar.gap{justify-content:center;border-left:4px solid transparent;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(147,161,176,.07) 8px 16px);padding:20px 16px}
+  .memwrap{display:flex;gap:12px;max-width:600px;margin:0 auto}
+  .memwrap .stack{flex:1;margin:0}
+  .addr{display:flex;flex-direction:column;justify-content:space-between;font-size:.74rem;color:var(--sub);white-space:nowrap;padding:12px 0;border-right:1px dashed var(--line);padding-right:10px}
+  .perm{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pg{border:1px solid var(--c);background:var(--cb);border-radius:12px;padding:12px 14px;text-align:center;min-width:132px}
+  .pg-h{font-size:.84rem;font-weight:700;color:var(--c);margin-bottom:10px}
+  .bits{display:flex;justify-content:center;gap:6px}
+  .bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bit code{font-size:1.05rem;font-weight:700;width:34px;padding:6px 0;text-align:center;background:var(--bg);color:var(--ink)}
+  .bit span{font-size:.78rem;color:var(--sub)}
+  .pg-sum{margin-top:10px;font-size:.84rem;color:var(--sub)}
+  .pg-sum b{font-size:1.25rem;color:var(--c);margin-left:2px}
+  .chip.wide{max-width:100%}
+  .chip.wide code{white-space:normal;word-break:break-all;text-align:center}
+  @media (max-width:520px){.fig{padding:20px 12px 14px}.bar{flex-direction:column;gap:2px}.addr{display:none}.flow,.fork .flow{flex-direction:column;flex-wrap:nowrap}.fork{grid-template-columns:1fr 1fr;align-items:start}.arr{flex-direction:row;gap:6px}.arr i{transform:rotate(90deg)}.node{min-width:150px}.fork .node{min-width:0}}
+
+  .stepn{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--accent);color:#0d1117;font-size:.74rem;font-weight:800;margin-right:6px;text-align:center}
+  .chip span b{color:var(--c);font-family:"JetBrains Mono",Consolas,monospace;font-size:.9rem}
+  .hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .hubs .pg{min-width:0}
+  .hubs .pg p{margin:0;font-size:.8rem;line-height:1.55;color:var(--sub)}
+  .rowlab code{font-size:.84rem}
+  .flow.tight{flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .tight .node{flex:1 1 0;min-width:0;padding:11px 8px}
+  .tight .node b{font-size:.86rem}
+  .tight .node small{font-size:.72rem}
+  .tight .node small code{white-space:normal}
+  .tight .arr{min-width:20px;justify-content:center}
+  .tight .arr small{font-size:.68rem}
+  .tight .stepn{margin-right:4px}
+
+  .arr.back{color:#f2a06d}
+  .node.ghost{opacity:.35}
+  .tight .arr small{white-space:normal;text-align:center;line-height:1.25}
+  .choose{display:grid;grid-template-columns:1fr auto 1.2fr;gap:10px 12px;align-items:center;max-width:640px;margin:0 auto}
+  .choose .q{font-size:.9rem;font-weight:700;color:var(--ink)}
+  .choose .a{font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+  .choose .a.yes::after{content:" →"}
+  .stack.cf{max-width:600px}
+  .stack.cf .bar b{font-family:"JetBrains Mono",Consolas,monospace;font-size:.84rem;min-width:250px}
+  @media (max-width:520px){.choose{grid-template-columns:1fr}.stack.cf .bar b{min-width:0}}
+
+  .hubs .pg p b{color:var(--ink);font-weight:700}
+  .tight .node small code{word-break:keep-all;overflow-wrap:normal}
+
+  .hubs .pg p code{font-size:.92rem;font-weight:700;background:none;color:var(--ink)}
+  .kwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .kwg .pg{min-width:0;text-align:left}
+  .kwg .pg p,.perm .pg p{margin:0;line-height:2}
+  .kwg .pg code,.perm .pg code{display:inline-block;margin:0 2px;font-size:.84rem;padding:1px 7px;border-radius:6px;background:var(--bg);color:var(--c);border:1px solid var(--line);white-space:nowrap}
+  .dots{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .dg{display:flex;gap:6px;padding:8px 10px;border:1px dashed var(--accent);border-radius:10px}
+  .dg i{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+  .dg.rest{border-color:#f2c46d}
+  .dg.rest i{background:#f2c46d}
+
+  .cells{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+  .cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cl small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.72rem;color:var(--sub);line-height:1.2}
+  .cl b{min-width:36px;height:36px;line-height:34px;padding:0 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-family:"JetBrains Mono",Consolas,monospace;font-size:.95rem;font-weight:700}
+  .cells.w .cl b{padding:0 12px;font-family:inherit;font-size:.9rem}
+  .cl.on b{border-color:var(--accent);background:var(--accent);color:#fff}
+  .cl.off b{opacity:.38}
+  .cl.stop b{border-color:#cf222e;color:#cf222e;background:rgba(207,34,46,.07)}
+  .cl.skip b{border-style:dashed;border-color:#b85300;color:#b85300;background:none;text-decoration:line-through}
+  .crow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;max-width:660px;margin:0 auto}
+  .cr-l code{display:inline-block;font-size:.84rem;font-weight:700;white-space:nowrap;background:var(--card2);color:var(--ink)}
+  .cr-l small{display:block;margin-top:3px;font-size:.76rem;color:var(--sub);line-height:1.4}
+  .crow .cells{justify-content:flex-start}
+  .perm.sm .pg p{font-size:.84rem;color:var(--sub)}
+  .fig figcaption code{white-space:nowrap}
+  .down{text-align:center;font-size:1.3rem;color:var(--accent);margin:8px 0 6px}
+  .rowlab b{color:var(--accent)}
+  .hubs .pg .cells{margin:4px 0 10px}
+  .hubs .pg .cl b{min-width:26px;height:28px;line-height:26px;font-size:.84rem}
+  .hubs .pg-h code,.pg-h code{background:none;padding:0;color:inherit;font-size:.9rem}
+  .pg p u{text-decoration:none;font-weight:700;color:#b85300}
+  .stack.ind .bar b{min-width:230px;white-space:pre}
+  .stack.ind .bar b i{font-style:normal;opacity:.45}
+  @media (max-width:520px){.crow{grid-template-columns:1fr;gap:6px}.cr-r{margin-bottom:10px}.cl b{min-width:26px;height:30px;line-height:28px;font-size:.82rem}.cells.w .cl b{padding:0 8px}.stack.ind .bar b{min-width:0}.cells{gap:3px}.crow .cl b{min-width:24px;padding:0 2px}.crow .cells.w .cl b{padding:0 8px}.hubs .pg .cells{flex-wrap:nowrap}.hubs .pg .cl b{min-width:21px;padding:0}.fork.one{grid-template-columns:1fr}.fork.one .flow{flex-direction:row;gap:6px}.fork.one .arr i{transform:none}.fork.one .node{min-width:0;padding:9px 10px}.fork.one .node b code{font-size:.78rem}}
+  .bar span code{white-space:nowrap}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+code{color:#0a6b79}
+pre code{color:var(--ink)}
+.c0{--c:#5a6675;--cb:rgba(90,102,117,.08)} .c1{--c:#0b7c8c;--cb:rgba(11,124,140,.08)} .c2{--c:#3b5bdb;--cb:rgba(59,91,219,.07)}
+.c3{--c:#1a7f37;--cb:rgba(26,127,55,.08)} .c4{--c:#8a6100;--cb:rgba(138,97,0,.09)}
+.node.hl{background:rgba(11,124,140,.07)}
+.node.warn{border-color:#d9772b}
+.arr.back{color:#b85300}
+.stepn{color:#fff}
+.dg.rest{border-color:#c28a00}
+.dg.rest i{background:#d9a514}
+/* === 끝 === */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/class/">← 강의 자료실</a><br>
+    <span class="eyebrow">[비솔] 수업 정리 · 2026.11.30</span>
+    <h1>파이썬 첫걸음 PART 3~4 정리</h1>
+    <p class="who">문자열 · 자료 묶음 (슬라이드 52~131쪽, 08~17강)</p>
+    <p class="legend">➕ 슬라이드에 없는 추가 내용 · ✅ Python 3.14에서 실행해 확인한 내용</p>
+  </header>
+  <main>
+<blockquote>
+💡 <b>한 줄 요약</b> — 글자와 묶음은 <b>번호(0부터)</b>나 <b>이름표(key)</b>로 꺼낸다. 슬라이싱의 끝 번호는 포함하지 않는다. 묶음은 네 가지 — 순서대로 담는 리스트, 못 고치는 튜플, 중복 없는 세트, 이름으로 찾는 딕셔너리.
+</blockquote>
+
+
+
+<!-- ============================================================ -->
+<h1>PART 3. 문자열 (08~12강)</h1>
+
+<h2>1. 인덱스와 슬라이싱</h2>
+<p>글자마다 번호가 있다. 번호는 <b>0부터</b> 센다. 한 자리를 고르면 인덱스, 구간을 고르면 슬라이싱(영화관 좌석: "3번 자리"와 "2번부터 5번까지").</p>
+<figure class="fig"><div class="rowlab"><code>seat = "ABCDEF"</code> — 위는 앞에서 세는 번호, 아래는 뒤에서 세는 번호</div><div class="cells"><span class="cl "><small>0</small><b>A</b><small>-6</small></span><span class="cl "><small>1</small><b>B</b><small>-5</small></span><span class="cl "><small>2</small><b>C</b><small>-4</small></span><span class="cl "><small>3</small><b>D</b><small>-3</small></span><span class="cl "><small>4</small><b>E</b><small>-2</small></span><span class="cl "><small>5</small><b>F</b><small>-1</small></span></div><div class="rowlab" style="margin-top:22px"><code>seat[1:4]</code> → <b>BCD</b> — 1번에서 시작해 4번 앞에서 멈춘다</div><div class="cells"><span class="cl off"><small>0</small><b>A</b></span><span class="cl on"><small>1</small><b>B</b></span><span class="cl on"><small>2</small><b>C</b></span><span class="cl on"><small>3</small><b>D</b></span><span class="cl stop"><small>4</small><b>E</b></span><span class="cl off"><small>5</small><b>F</b></span></div><figcaption>끝 번호(빨간 칸)는 포함하지 않는다. 마지막 글자는 길이를 세지 말고 <code>seat[-1]</code>.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>seat = "ABCDEF"
+print(seat[0])      # A       첫 글자
+print(seat[-1])     # F       마지막 글자 — 길이를 세지 않아도 된다
+print(seat[1:4])    # BCD     1번부터 4번 "직전"까지
+print(seat[:3])     # ABC     처음부터 2번까지
+print(seat[3:])     # DEF     3번부터 끝까지
+print(seat[:])      # ABCDEF  전부</code></pre>
+<ul>
+  <li>슬라이싱은 <code>[시작:끝]</code>. <b>끝 번호는 포함하지 않는다.</b> 그래서 <code>seat[1:4]</code> 의 글자 수는 4 - 1 = 3 개.</li>
+  <li>여섯 글자의 마지막 번호는 6 이 아니라 5. ✅ <code>seat[6]</code> → <code>IndexError: string index out of range</code></li>
+</ul>
+
+<h2>2. 문자열 다루기</h2>
+<pre><code>drink = "아이스" + "라떼"     # + 는 이어 붙이기
+print(drink)                # 아이스라떼
+print("ㅋ" * 5)              # ㅋㅋㅋㅋㅋ   * 는 반복
+print(len(drink))           # 5          len( ) 은 글자 수 (빈칸도 한 글자)
+
+order = "라떼"
+order += " 한 잔"            # order = order + " 한 잔" 을 줄여 쓴 것
+print(order)                # 라떼 한 잔
+
+point = 100
+point += 50                 # 150
+point -= 30                 # 120
+point *= 2                  # 240   숫자에도 똑같이 쓴다
+
+memo = """우유 사기
+빨래 돌리기"""                # 따옴표 세 개 — 줄바꿈이 그대로 들어간다</code></pre>
+<ul>
+  <li><code>"3" + "4"</code> 는 7 이 아니라 <code>"34"</code>. 문자열끼리의 <code>+</code> 는 계산이 아니다.</li>
+  <li>✅ 글자와 숫자는 더할 수 없다: <code>"3" + 4</code> → <code>TypeError: can only concatenate str (not "int") to str</code></li>
+  <li><code>print("=" * 20)</code> 한 줄이면 구분선이 그려진다.</li>
+</ul>
+
+<h2>3. 문자열 메소드</h2>
+<p>문자열 뒤에 점(<code>.</code>)을 찍으면 쓸 수 있는 전용 기능. 쓰는 법은 <code>문자열.기능( )</code>.</p>
+<div class="tw"><table>
+  <tr><th>메소드</th><th>하는 일</th><th>✅ 예 → 결과</th></tr>
+  <tr><td><code>lower()</code> · <code>upper()</code></td><td>전부 소문자 · 전부 대문자</td><td><code>"i love PYTHON".upper()</code> → <code>I LOVE PYTHON</code></td></tr>
+  <tr><td><code>capitalize()</code> · <code>title()</code></td><td>문장 첫 글자만 · 단어마다 첫 글자를 대문자로 (나머지는 소문자가 된다 → 12장 B-2)</td><td><code>I love python</code> · <code>I Love Python</code></td></tr>
+  <tr><td><code>swapcase()</code></td><td>대문자와 소문자를 서로 바꿈</td><td><code>I LOVE python</code></td></tr>
+  <tr><td><code>startswith()</code> · <code>endswith()</code></td><td>~로 시작하는지 · ~로 끝나는지</td><td><code>"report_final.pdf".endswith(".pdf")</code> → <code>True</code></td></tr>
+  <tr><td><code>find()</code></td><td>몇 번째에 있는지 (없으면 <code>-1</code>)</td><td><code>"report_final.pdf".find("final")</code> → <code>7</code></td></tr>
+  <tr><td><code>replace(a, b)</code></td><td>a 를 b 로 바꿈 (나오는 곳 전부)</td><td><code>"report_final.pdf".replace("final", "v2")</code> → <code>report_v2.pdf</code></td></tr>
+  <tr><td><code>strip()</code></td><td>앞뒤의 빈칸(또는 지정한 글자) 제거</td><td><code>" hello ".strip()</code> → <code>hello</code></td></tr>
+  <tr><td><code>split()</code></td><td>기준 글자로 잘라 리스트로</td><td><code>"사과,배,감".split(",")</code> → <code>['사과', '배', '감']</code></td></tr>
+  <tr><td><code>count()</code></td><td>몇 번 나오는지</td><td><code>"banana".count("a")</code> → <code>3</code></td></tr>
+  <tr><td><code>center(폭, 글자)</code></td><td>가운데 정렬하고 양옆을 채움</td><td><code>"제목".center(10, "=")</code> → <code>====제목====</code></td></tr>
+</table></div>
+<ul>
+  <li><b>메소드는 원래 문자열을 바꾸지 않고 새 문자열을 돌려준다.</b> 바뀐 값을 쓰려면 <code>t = t.lower()</code> 처럼 다시 담는다.</li>
+  <li>이어 붙여 쓸 수 있다: <code>" Kim@Email.com ".strip().lower()</code> → ✅ <code>kim@email.com</code></li>
+  <li>외울 필요 없다. 편집기에서 문자열 변수 뒤에 점만 찍으면 목록이 뜬다.</li>
+</ul>
+
+<h2>4. 문자열 포맷 (f-string)</h2>
+<p><code>+</code> 로 이어 붙이면 따옴표와 더하기가 뒤엉키고 숫자는 <code>str()</code> 로 바꿔야 한다. 따옴표 앞에 <code>f</code> 를 붙이고 변수를 <code>{ }</code> 로 감싸면 끝.</p>
+<figure class="fig"><div class="seg"><div class="chip c4"><code>f"</code><span>f 를 붙인다</span></div><div class="chip c1"><code>{name}</code><span>name 의 값<br><b>하늘</b></span></div><div class="chip c0"><code>님의 점수는 </code><span>글자 그대로</span></div><div class="chip c2"><code>{score}</code><span>score 의 값<br><b>95</b></span></div><div class="chip c0"><code>점입니다"</code><span>글자 그대로</span></div></div><div class="down">↓</div><div class="flow"><div class="node hl"><b>하늘님의 점수는 95점입니다</b></div></div><figcaption>중괄호 자리에 변수의 값이 들어간다. 숫자를 <code>str()</code> 로 바꿀 필요도 없다.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>name = "하늘"
+score = 95
+print(name + "님의 점수는 " + str(score) + "점입니다")   # 옛 방식
+print(f"{name}님의 점수는 {score}점입니다")              # f-string — 결과는 같다
+
+price = 1500000
+print(f"가격: {price:,}원")            # 가격: 1,500,000원    천 단위 쉼표
+print(f"반값: {price / 2:,.0f}원")     # 반값: 750,000원      { } 안에서 계산도 된다
+print(f"평균: {score / 3:.2f}")        # 평균: 31.67          소수점 둘째 자리까지</code></pre>
+<ul>
+  <li><code>f</code> 를 빼먹으면 <code>{name}</code> 이 글자 그대로 나오고, <code>{ }</code> 를 빼먹으면 변수 이름이 글자로 나온다(✅ <code>f"name님"</code> → <code>name님</code>).</li>
+  <li>옛 코드의 format 방식은 읽을 줄만 알면 된다: <code>"{}님의 점수는 {}점".format(name, score)</code>, <code>"{1}점을 받은 {0}님".format(name, score)</code></li>
+  <li><code>print(name, score)</code> 처럼 쉼표로 나열하면 사이에 빈칸이 자동으로 들어간다 → <code>하늘 95</code></li>
+</ul>
+
+<h2>5. 탈출 문자</h2>
+<p>문자열 안에 따옴표를 쓰면 파이썬이 "여기서 문자열이 끝났구나" 하고 착각한다. <code>\</code>(역슬래시)를 앞에 붙이면 특별한 뜻을 가진 글자가 된다.</p>
+<div class="tw"><table>
+  <tr><th>탈출 문자</th><th>뜻</th><th>✅ 예 → 결과</th></tr>
+  <tr><td><code>\"</code> · <code>\'</code></td><td>큰따옴표 · 작은따옴표 글자</td><td><code>print("그가 \"안녕\" 하고 말했다")</code> → <code>그가 "안녕" 하고 말했다</code></td></tr>
+  <tr><td><code>\\</code></td><td>역슬래시 글자</td><td><code>print("C:\\Users\\me")</code> → <code>C:\Users\me</code></td></tr>
+  <tr><td><code>\n</code></td><td>줄바꿈 (new line)</td><td><code>print("첫 줄\n둘째 줄")</code> → 두 줄로 나온다</td></tr>
+  <tr><td><code>\t</code></td><td>탭 간격 (tab)</td><td><code>print("이름\t점수")</code></td></tr>
+</table></div>
+<ul>
+  <li>더 쉬운 방법: 안에 큰따옴표를 쓰려면 바깥을 작은따옴표로 감싼다 → <code>'그가 "안녕" 하고 말했다'</code></li>
+  <li>한글 키보드에서 <code>\</code> 는 ₩ 키. 화면에 ₩ 로 보여도 같은 글자다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h1>PART 4. 자료 묶음 (13~17강)</h1>
+
+<h2>6. 리스트</h2>
+<p>값 여러 개를 <b>순서대로</b> 담는 장바구니. 대괄호 <code>[ ]</code> 안에 쉼표로 나열한다. 넣고, 빼고, 바꿀 수 있다.</p>
+<figure class="fig"><div class="crow"><div class="cr-l"><code>cart = ["우유", "계란", "빵"]</code><small>0번 · 1번 · 2번 순서대로</small></div><div class="cr-r"><div class="cells w"><span class="cl "><small>0</small><b>우유</b></span><span class="cl "><small>1</small><b>계란</b></span><span class="cl "><small>2</small><b>빵</b></span></div></div><div class="cr-l"><code>cart[1] = "두부"</code><small>1번 칸만 교체</small></div><div class="cr-r"><div class="cells w"><span class="cl "><small>0</small><b>우유</b></span><span class="cl on"><small>1</small><b>두부</b></span><span class="cl "><small>2</small><b>빵</b></span></div></div><div class="cr-l"><code>cart.append("사과")</code><small>맨 뒤에 한 칸 추가</small></div><div class="cr-r"><div class="cells w"><span class="cl "><small>0</small><b>우유</b></span><span class="cl "><small>1</small><b>두부</b></span><span class="cl "><small>2</small><b>빵</b></span><span class="cl on"><small>3</small><b>사과</b></span></div></div><div class="cr-l"><code>cart.remove("우유")</code><small>우유가 빠지고 번호가 앞으로 당겨짐</small></div><div class="cr-r"><div class="cells w"><span class="cl "><small>0</small><b>두부</b></span><span class="cl "><small>1</small><b>빵</b></span><span class="cl "><small>2</small><b>사과</b></span></div></div></div><figcaption>한 줄 실행할 때마다 cart 안의 모습. 청록 칸이 방금 바뀐 곳이다.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>cart = ["우유", "계란", "빵"]
+print(cart[0])          # 우유              인덱스: 문자열과 똑같이 0 부터
+print(cart[0:2])        # ['우유', '계란']   슬라이싱도 똑같이
+print(len(cart))        # 3
+print("계란" in cart)    # True
+
+cart.extend(["라면", "김치"])   # 다른 리스트를 이어 붙임
+nums = [3, 1, 2]
+nums.sort()
+print(nums)             # [1, 2, 3]</code></pre>
+<div class="tw"><table>
+  <tr><th>메소드</th><th>하는 일</th><th>✅ 확인</th></tr>
+  <tr><td><code>append(값)</code></td><td>맨 뒤에 추가 (값 하나)</td><td><code>[1, 2].append([3, 4])</code> 를 하면 <code>[1, 2, [3, 4]]</code> — 길이 3</td></tr>
+  <tr><td><code>extend(리스트)</code></td><td>리스트를 통째로 이어 붙임</td><td><code>[1, 2, 3, 4]</code> — 길이 4</td></tr>
+  <tr><td><code>insert(위치, 값)</code></td><td>원하는 위치에 추가</td><td><code>[3, 1, 2]</code> 에 <code>insert(1, 9)</code> → <code>[3, 9, 1, 2]</code></td></tr>
+  <tr><td><code>remove(값)</code></td><td>그 값을 삭제 (처음 만난 하나만)</td><td><code>[1, 2, 1]</code> 에 <code>remove(1)</code> → <code>[2, 1]</code></td></tr>
+  <tr><td><code>pop()</code></td><td>맨 뒤 값을 꺼내며 삭제</td><td><code>[3, 9, 1, 2].pop()</code> → <code>2</code> 가 나오고 <code>[3, 9, 1]</code> 이 남는다</td></tr>
+  <tr><td><code>sort()</code> · <code>reverse()</code></td><td>정렬 · 순서 뒤집기</td><td></td></tr>
+  <tr><td><code>count(값)</code> · <code>index(값)</code></td><td>몇 개 있는지 · 어디 있는지</td><td><code>[1, 2, 2, 3].count(2)</code> → <code>2</code>, <code>.index(2)</code> → <code>1</code></td></tr>
+  <tr><td><code>clear()</code></td><td>전부 비우기</td><td><code>[]</code></td></tr>
+</table></div>
+<ul>
+  <li>숫자·문자·불리안을 섞어 담을 수 있고, 같은 값이 여러 번 들어가도 된다. 빈 리스트는 <code>[]</code>.</li>
+</ul>
+<blockquote>
+⚠️ <b>문자열 메소드와 반대다</b> ➕ — 문자열 메소드는 새 값을 <b>돌려주고</b>, 리스트 메소드는 <b>그 자리에서 바꾸고 아무것도 돌려주지 않는다</b>.
+<figure class="fig"><div class="perm sm"><div class="pg c1"><div class="pg-h">문자열 메소드 — 새 값을 돌려준다</div><p><code>t = t.upper()</code><br>다시 담아야 바뀐다<br>원래 문자열은 그대로</p></div><div class="pg c4"><div class="pg-h">리스트 메소드 — 그 자리에서 바꾼다</div><p><code>nums.sort()</code><br>담지 않는다<br><code>nums = nums.sort()</code> 는 None</p></div></div><figcaption><code>append</code> · <code>extend</code> · <code>insert</code> · <code>remove</code> · <code>sort</code> · <code>reverse</code> · <code>clear</code> 모두 돌려주는 값이 없다. 값을 돌려주는 것은 <code>pop</code> · <code>count</code> · <code>index</code>.</figcaption></figure>
+
+<!--/FIG-->
+✅ <code>x = nums.sort()</code> 뒤 <code>print(x)</code> → <code>None</code>. 원본을 두고 정렬된 새 리스트가 필요하면 <code>sorted(nums)</code>.
+</blockquote>
+
+<h2>7. 튜플</h2>
+<p><b>수정할 수 없는 리스트</b>(코팅한 메모). 소괄호 <code>( )</code> 를 쓴다. 읽는 방법(인덱스·슬라이싱·len)은 리스트와 똑같다.</p>
+<pre><code>days = ("월", "화", "수")
+print(days[0])       # 월
+print(days[1:])      # ('화', '수')
+days[0] = "일"       # TypeError: 'tuple' object does not support item assignment
+days.append("목")    # AttributeError: 'tuple' object has no attribute 'append'
+
+name, age = ("하늘", 20)    # 튜플의 특기 — 여러 변수에 한 번에 나눠 담기
+a, b = 1, 2
+a, b = b, a                # 두 값 맞바꾸기
+print(a, b)                # 2 1</code></pre>
+<ul>
+  <li>요일, 좌표, 생년월일처럼 바뀌면 안 되는 값은 튜플로 둔다.</li>
+  <li>값이 하나뿐인 튜플은 <code>(1,)</code> 처럼 쉼표를 꼭 붙인다. ✅ <code>type((1))</code> → <code>int</code>, <code>type((1,))</code> → <code>tuple</code></li>
+  <li>✅ 개수가 안 맞으면: <code>a, b = (1, 2, 3)</code> → <code>ValueError: too many values to unpack (expected 2, got 3)</code></li>
+</ul>
+
+<h2>8. 세트</h2>
+<p><b>중복이 없고 순서도 없는</b> 묶음(출석부: 손을 세 번 들어도 출석은 한 번). 중괄호 <code>{ }</code> 를 쓴다.</p>
+<pre><code>nums = {1, 3, 3, 5, 5, 5}
+print(nums)          # {1, 3, 5}
+print(len(nums))     # 3</code></pre>
+<figure class="fig"><div class="rowlab"><code>a = {1, 2, 3}</code> · <code>b = {3, 4, 5}</code></div><div class="hubs"><div class="pg c1"><div class="pg-h"><code>a &amp; b</code> · 교집합</div><div class="cells"><span class="cl off"><b>1</b></span><span class="cl off"><b>2</b></span><span class="cl on"><b>3</b></span><span class="cl off"><b>4</b></span><span class="cl off"><b>5</b></span></div><p>둘 다 있는 것<br><b>{3}</b></p></div><div class="pg c1"><div class="pg-h"><code>a | b</code> · 합집합</div><div class="cells"><span class="cl on"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl on"><b>3</b></span><span class="cl on"><b>4</b></span><span class="cl on"><b>5</b></span></div><p>전부 모으기<br><b>{1, 2, 3, 4, 5}</b></p></div><div class="pg c1"><div class="pg-h"><code>a - b</code> · 차집합</div><div class="cells"><span class="cl on"><b>1</b></span><span class="cl on"><b>2</b></span><span class="cl off"><b>3</b></span><span class="cl off"><b>4</b></span><span class="cl off"><b>5</b></span></div><p>a 에만 있는 것<br><b>{1, 2}</b></p></div></div><figcaption>수학의 집합 그대로다. 순서를 바꾼 <code>b - a</code> 는 <code>{4, 5}</code>.</figcaption></figure>
+
+<!--/FIG-->
+<ul>
+  <li>추가는 <code>a.add(4)</code>, 삭제는 <code>a.remove(1)</code>.</li>
+  <li>순서가 없어서 인덱스를 쓸 수 없다. ✅ <code>nums[0]</code> → <code>TypeError: 'set' object is not subscriptable</code>. 출력 순서도 넣은 순서와 다를 수 있다.</li>
+  <li><b>빈 세트는 <code>{ }</code> 가 아니라 <code>set()</code>.</b> ✅ <code>type({})</code> → <code>dict</code></li>
+  <li>세트끼리 <code>+</code> 는 쓸 수 없다. ✅ <code>TypeError: unsupported operand type(s) for +: 'set' and 'set'</code></li>
+  <li>"두 반 모두 신청한 사람", "어제는 왔는데 오늘은 안 온 사람" 같은 문제를 한 줄로 푼다.</li>
+</ul>
+
+<h2>9. 딕셔너리</h2>
+<p><b>이름표(key)로 값(value)을 찾는</b> 묶음(휴대폰 연락처). 리스트가 "몇 번째?"로 찾는다면 딕셔너리는 "이름이 뭐야?"로 찾는다. 중괄호 안에 <code>key: value</code> 쌍을 적는다.</p>
+<figure class="fig"><div class="rowlab"><code>menu = {"아메리카노": 4500, "라떼": 5000}</code></div><div class="fork one"><div class="flow"><div class="node "><b><code>menu["라떼"]</code></b><small>라떼 이름표가 있다</small></div><div class="arr"><i>→</i></div><div class="node hl"><b><code>5000</code></b></div></div><div class="flow"><div class="node "><b><code>menu.get("스무디")</code></b><small>없는 이름표</small></div><div class="arr"><i>→</i></div><div class="node "><b><code>None</code></b><small>에러 없이 None</small></div></div><div class="flow"><div class="node "><b><code>menu["스무디"]</code></b><small>없는 이름표</small></div><div class="arr"><i>→</i></div><div class="node warn"><b>KeyError</b><small>대괄호로 찾으면 에러</small></div></div></div><figcaption>번호가 아니라 이름표로 값을 찾는다. 있을지 없을지 모르면 <code>get( )</code>.</figcaption></figure>
+
+<!--/FIG-->
+<pre><code>menu = {"아메리카노": 4500, "라떼": 5000}
+print(menu["라떼"])          # 5000
+print(menu.get("스무디"))     # None
+print("라떼" in menu)        # True   ← in 은 key 를 본다
+
+menu["스무디"] = 6000         # 없는 key 면 추가
+menu["라떼"] = 5500           # 있는 key 면 수정
+del menu["아메리카노"]         # 삭제
+print(menu)                  # {'라떼': 5500, '스무디': 6000}
+
+print(list(menu.keys()))     # ['라떼', '스무디']
+print(list(menu.values()))   # [5500, 6000]
+print(list(menu.items()))    # [('라떼', 5500), ('스무디', 6000)]</code></pre>
+<ul>
+  <li>있을지 없을지 모르면 <code>get( )</code>. 없으면 <code>None</code> 을 돌려준다.</li>
+  <li>key 는 중복될 수 없다. 같은 key 에 다시 넣으면 값이 덮어써진다.</li>
+</ul>
+
+<h2>10. 네 그릇 비교와 변환</h2>
+<figure class="fig"><div class="hubs"><div class="pg c1"><div class="pg-h">리스트 <code>[1, 2]</code></div><p>순서 있음 · 중복 가능<br>수정 가능 · 번호로 찾음<br><b>순서대로 모으고 자주 바꿀 때</b></p></div><div class="pg c2"><div class="pg-h">튜플 <code>(1, 2)</code></div><p>순서 있음 · 중복 가능<br>수정 <u>불가</u> · 번호로 찾음<br><b>바뀌면 안 될 때</b></p></div><div class="pg c3"><div class="pg-h">세트 <code>{1, 2}</code></div><p>순서 <u>없음</u> · 중복 <u>불가</u><br>수정 가능 · 찾는 번호 없음<br><b>중복 제거 · 두 묶음 비교</b></p></div><div class="pg c4"><div class="pg-h">딕셔너리 <code>{"a": 1}</code></div><p>순서 있음 · key 중복 <u>불가</u><br>수정 가능 · key 로 찾음<br><b>이름으로 값을 찾을 때</b></p></div></div><figcaption>괄호 모양으로 구별한다. <code>{ }</code> 는 세트와 딕셔너리가 같이 쓰는데, <code>key: value</code> 쌍이 있으면 딕셔너리다.</figcaption></figure>
+
+<!--/FIG-->
+<ul>
+  <li>순서대로 모으고 자주 바꾼다 → <b>리스트</b> · 바뀌면 안 된다 → <b>튜플</b> · 중복을 없애거나 두 묶음을 비교한다 → <b>세트</b> · 이름으로 값을 찾는다 → <b>딕셔너리</b></li>
+  <li><code>list( )</code>, <code>tuple( )</code>, <code>set( )</code> 으로 서로 바꾼다. 가장 자주 쓰는 것은 중복 제거.</li>
+</ul>
+<pre><code>visits = [1, 1, 2, 3, 3]
+unique = list(set(visits))    # 세트로 바꿔 중복 제거 → 다시 리스트로
+print(unique)                 # [1, 2, 3]
+print(tuple(visits))          # (1, 1, 2, 3, 3)</code></pre>
+<p class="tag">세트를 거치면 순서가 달라질 수 있다. 순서가 중요하면 <code>sorted( )</code> 로 다시 정렬한다. ✅ <code>sorted(set([3, 1, 3, 2]))</code> → <code>[1, 2, 3]</code></p>
+
+<!-- ============================================================ -->
+<h2>11. 퀴즈 Q8~Q17 정답</h2>
+<p>슬라이드 퀴즈 10문제입니다. 정답을 가리고 다시 풀어 보고, 틀린 것은 직접 실행해 보세요.</p>
+<!--ANS-->
+<div class="tw"><table>
+  <tr><th>#</th><th>문제</th><th>정답</th><th>이유 한 줄</th></tr>
+  <tr><td>Q8</td><td><code>fruit = "banana"</code> 일 때 <code>fruit[1:3]</code></td><td>③ an</td><td>1번(a)부터 3번 직전인 2번(n)까지</td></tr>
+  <tr><td>Q9</td><td><code>len("파이썬 최고")</code></td><td>② 6</td><td>빈칸도 한 글자</td></tr>
+  <tr><td>Q10</td><td><code>" Kim@Email.com "</code> 을 앞뒤 빈칸 없이 소문자로</td><td>① <code>s.strip().lower()</code></td><td>메소드는 이어 붙여 쓸 수 있다. ② 는 <code>split()</code> 이 리스트를 돌려줘서 <code>AttributeError</code></td></tr>
+  <tr><td>Q11</td><td><code>봄에는 꽃</code> 이 출력되지 <b>않는</b> 것</td><td>③ <code>print(f"a에는 b")</code></td><td>중괄호가 없으면 글자 a, b 가 그대로 → <code>a에는 b</code></td></tr>
+  <tr><td>Q12</td><td><code>print("가\n나")</code></td><td>④ 두 줄</td><td><code>\n</code> 은 줄바꿈</td></tr>
+  <tr><td>Q13</td><td><code>["민수", "지영"]</code> 에 <code>append("현우")</code>, <code>team[0] = "서연"</code></td><td>② <code>['서연', '지영', '현우']</code></td><td>맨 뒤에 붙고, 0번이 바뀐다</td></tr>
+  <tr><td>Q14</td><td>리스트와 튜플의 가장 큰 차이</td><td>③ 추가·수정·삭제 불가</td><td>인덱스·슬라이싱·len 은 똑같이 쓴다</td></tr>
+  <tr><td>Q15</td><td>두 사람이 함께 듣는 과목</td><td>② <code>a &amp; b</code></td><td>교집합 → <code>{'영어'}</code>. ④ <code>a + b</code> 는 TypeError</td></tr>
+  <tr><td>Q16</td><td><code>stock["사과"] = 10</code>, <code>stock["감"] = 1</code> 뒤 <code>len(stock)</code></td><td>② 3</td><td>사과는 값만 바뀌고, 감은 새로 추가</td></tr>
+  <tr><td>Q17</td><td>"아이디로 등급을 바로 찾아야" 할 때</td><td>④ 딕셔너리</td><td>이름(key)으로 값을 찾는다</td></tr>
+</table></div>
+<!--/ANS-->
+
+<!-- ============================================================ -->
+<h2>12. 🔍 슬라이드 바로잡기</h2>
+
+
+
+<p>슬라이드에서 틀렸거나 지금 환경과 다른 부분을 모았습니다. 슬라이드와 이 표가 다르면 이 표를 기준으로 보세요.</p>
+<div class="tw"><table>
+  <tr><th>#</th><th>슬라이드</th><th>바로잡기</th></tr>
+  <tr><td>B-1</td><td>58쪽: <code>seat[6]</code> 은 IndexError</td><td>✅ 맞다. 다만 <b>슬라이싱은 범위를 넘어도 에러가 나지 않는다</b>: <code>seat[2:100]</code> → <code>CDEF</code>, <code>seat[6:]</code> → <code>''</code>(빈 문자열). 에러가 없어서 오히려 버그를 놓치기 쉽다</td></tr>
+  <tr><td>B-2</td><td>72쪽: <code>capitalize()</code> "문장 첫 글자만", <code>title()</code> "단어마다 첫 글자를 대문자로"</td><td>나머지 글자를 <b>소문자로 바꾸는 것</b>이 빠졌다. ✅ <code>"i love PYTHON".capitalize()</code> → <code>I love python</code> (PYTHON 이 소문자가 됐다). 예제 출력에는 보이지만 표에는 없다</td></tr>
+  <tr><td>B-3</td><td>73쪽: "메소드는 원래 문자열을 바꾸지 않고 새 문자열을 돌려줍니다"</td><td>✅ 문자열은 맞다. 그런데 96~97쪽의 리스트 메소드는 <b>정반대</b>(그 자리에서 바꾸고 <code>None</code> 을 돌려준다)인데 슬라이드에 이 대비가 없다. <code>nums = nums.sort()</code> 로 리스트를 날리는 실수가 여기서 나온다 (6장)</td></tr>
+  <tr><td>B-4</td><td>86쪽: <code>SyntaxError: invalid syntax</code></td><td>✅ 3.14 에서는 <code>SyntaxError: invalid syntax. Is this intended to be part of the string?</code> 로 뒤에 힌트가 붙는다. 화면이 슬라이드와 달라도 같은 에러다</td></tr>
+  <tr><td>B-5</td><td>87쪽: <code>"C:\\Users\\me"</code></td><td>✅ 맞다. 역슬래시를 하나만 쓰면 어떻게 되는지가 없다: <code>"C:\Users\me"</code> → <code>SyntaxError: (unicode error) … truncated \UXXXXXXXX escape</code>, <code>"C:\new\table"</code> 은 에러 없이 <code>\n</code> · <code>\t</code> 로 바뀌어 깨진다. 윈도우 경로는 <code>r"C:\Users\me"</code> (13장)</td></tr>
+  <tr><td>B-6</td><td>126쪽: 딕셔너리 "순서 있음"</td><td>✅ 맞다(넣은 순서 유지). Python 3.7 부터 보장된 것이라 옛 자료에는 "순서 없음"으로 적혀 있다. 순서가 있어도 번호(<code>menu[0]</code>)로는 못 찾는다</td></tr>
+  <tr><td>B-7</td><td>128쪽: <code>list(set(visits))</code> → <code>[1, 2, 3]</code></td><td>✅ 이 예제는 그렇게 나온다. 하지만 129쪽 주의대로 순서는 보장되지 않는다. 문자열 세트는 실행할 때마다 순서가 달라질 수 있다. 넣은 순서를 지키며 중복만 없애려면 <code>list(dict.fromkeys(리스트))</code> (✅ <code>['b', 'a', 'b', 'c']</code> → <code>['b', 'a', 'c']</code>)</td></tr>
+  <tr><td>B-8</td><td>52~131쪽 예제 · 퀴즈 정답 전체</td><td>✅ Python 3.14.4 에서 모든 예제의 출력과 퀴즈 Q8~Q17 정답 10개가 슬라이드와 같다 (B-4 의 에러 문구만 다름)</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2>13. ➕ 더 알아보기 (슬라이드에 없음)</h2>
+<div class="tw"><table>
+  <tr><th>주제</th><th>✅ 실행 결과</th><th>왜 알아 둘까</th></tr>
+  <tr><td>슬라이싱의 세 번째 칸 <code>[시작:끝:간격]</code></td><td><code>"ABCDEF"[::2]</code> → <code>ACE</code>, <code>[::-1]</code> → <code>FEDCBA</code>, <code>[-3:]</code> → <code>DEF</code></td><td><code>range(시작, 끝, 간격)</code> 과 같은 모양. 이미지 배열을 뒤집거나 건너뛰며 고를 때 그대로 쓴다</td></tr>
+  <tr><td>raw 문자열 <code>r"…"</code></td><td><code>r"C:\Users\new\table"</code> → <code>C:\Users\new\table</code></td><td>따옴표 앞에 r 을 붙이면 <code>\</code> 를 그냥 글자로 본다. 윈도우 이미지 경로를 적을 때 필수 (또는 <code>/</code> 로 쓴다)</td></tr>
+  <tr><td><code>split</code> 의 짝 <code>join</code></td><td><code>"-".join(["a", "b", "c"])</code> → <code>a-b-c</code></td><td>리스트를 다시 한 줄 글자로. CSV 한 줄을 만들 때 쓴다</td></tr>
+  <tr><td>문자열은 수정할 수 없다</td><td><code>seat[0] = "Z"</code> → <code>TypeError: 'str' object does not support item assignment</code></td><td>튜플과 같은 성질. 그래서 메소드가 늘 새 문자열을 돌려준다</td></tr>
+  <tr><td>f-string 모양 더</td><td><code>f"{0.9137:.1%}"</code> → <code>91.4%</code>, <code>f"{95:05d}"</code> → <code>00095</code>, <code>f"{score=}"</code> → <code>score=95</code></td><td>정확도 출력, 파일 번호 맞추기(<code>img_00095.jpg</code>), 값 확인용 디버깅</td></tr>
+  <tr><td><code>b = a</code> 는 복사가 아니다</td><td><code>a = [1, 2]</code>, <code>b = a</code>, <code>b.append(3)</code> → <code>a</code> 도 <code>[1, 2, 3]</code></td><td>이름표가 하나 더 붙을 뿐 리스트는 하나다. 따로 쓰려면 <code>c = a[:]</code></td></tr>
+  <tr><td><code>get</code> 의 두 번째 값</td><td><code>menu.get("스무디", 0)</code> → <code>0</code></td><td>없을 때 None 대신 쓸 값. 개수 세기에서 <code>count.get(label, 0) + 1</code> 로 쓴다</td></tr>
+  <tr><td>세트의 안전한 삭제</td><td><code>a.remove(9)</code> → <code>KeyError: 9</code>, <code>a.discard(9)</code> → 에러 없음</td><td>없을 수도 있는 값을 지울 때</td></tr>
+</table></div>
+  </main>
+  <div class="nav"><a href="/class/bisol/py-1/">← 이전: 파이썬 첫걸음 PART 1~2 정리</a><a href="/class/bisol/py-3/">다음: 파이썬 첫걸음 PART 5~7 정리 →</a></div>
+  <footer>© AllThatAI · 이석창</footer>
+</div>
+</body>
+</html>
