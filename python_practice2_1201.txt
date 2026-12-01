@@ -1,0 +1,155 @@
+#1번
+print("Q1.")
+print("결과: shirt. 이유: 3번째 조건에서 참값이 되어서")
+print(" ")
+#2번
+print("Q2.")
+score = 85
+if score >=90:
+    print("A")
+elif score >=80:
+    print("B")
+elif score >= 70:
+    print("C")
+else:
+    print("F")
+print(" ")
+#3번
+print("Q3.")
+money = 2000
+card = True
+if money >=3000 or card:
+    print("택시를 타고 가라")
+else:
+    print("걸어가라")
+
+pocket = ['paper', 'cellphone']
+if 'money' not in pocket:
+    print("주머니에 돈이 없다")
+print(" ")
+#4번
+print("Q4.")
+result = 0
+i = 1
+while i <= 1000:
+    if i % 3 ==0:
+        result += i
+    i += 1
+print(result)
+print(" ")
+#5번
+print("Q5.")
+i = 0
+while True:
+    i += 1
+    if i > 5:
+        break
+    print("*"*i)
+print(" ")
+#6번
+print("Q6.")
+a = 0
+while a < 10:
+    a += 1
+    if a % 2 ==0:
+        continue
+    print(a)
+print(" ")
+#7번
+print("Q7.")
+for i in range(1,101):
+    print(i)
+print(" ")
+#8번
+print("Q8.")
+A = [70, 60, 55, 75, 95, 90, 80, 80, 85, 100]
+total = 0
+for score in A:
+    total += score
+average = total / len(A)
+print(average)
+print(" ")
+#9번
+print("Q9.")
+marks = [90, 25, 67, 45, 80]
+number = 0
+for mark in marks:
+    number += 1
+    if mark >=60:
+        print(f"{number}번 학생은 합격입니다.")
+    else:
+        print(f"{number}번 학생은 불합격입니다.")
+print(" ")
+#10번
+print("Q10.")
+for i in range(1,10):
+    print(f"2 x {i} = {2*i}")
+print(" ")
+#11번
+print("Q11.")
+a = [(1, 3), (2, 4), (3, 5)]
+for (first, last) in a:
+    print(first+last)
+print(" ")
+#12번
+print("Q12.")
+numbers = [1, 2, 3, 4, 5]
+result = [2*n for n in numbers if n % 2 ==1]
+print(result)
+print(" ")
+#C1
+print("C1.")
+labels = ['ng', 'ok', 'ok', 'unknown', 'ng', 'ok']
+count = {}
+for lab in labels:
+    if lab in count:
+        count[lab] += 1
+    else:
+        count[lab] = 1
+print(count)
+print(" ")
+#c2
+print("C2.")
+files = ["ng_001.jpg", "ok_002.jpg", "ng_003.png", "ok_004.jpg", "unknown_005.jpg"]
+ng_files = [ng_files for ng_files in files if "ng" in ng_files]
+print(ng_files)
+print(len(ng_files), "장")
+print(" ")
+#c3
+print("C3.")
+files = ["ng_001.jpg", "ok_002.jpg", "ng_003.png", "ok_004.jpg", "unknown_005.jpg"]
+jpg = 0
+for f in files:
+    if "jpg" not in f:
+        print("jpg 아님:", f)
+        continue
+    jpg += 1
+print("jpg", jpg, "장")
+print(" ")
+#c4
+print("C4.")
+lines = ["img_001.jpg,ok,kim", "img_002.jpg,ng,lee", "img_003.jpg,ok,kim", "img_004.jpg,ng,kim"]
+kim = 0
+ng = []
+for line in lines:
+    file, label, worker = line.split(",")
+    if worker == "kim":
+        kim += 1
+    if label == "ng":
+        ng.append(file)
+print("kim 작업", kim, "장")
+print("ng:", ng)
+print(" ")
+#C5
+print("C5.")
+acc = [0.61, 0.74, 0.83, 0.88, 0.86, 0.90]
+best = 0
+best_epoch = 0
+for i in range(len(acc)):
+    epoch = i + 1
+    if acc[i] < best:
+        print(f"epoch {epoch}: 떨어짐 → 멈춤")
+        break
+    best = acc[i]
+    best_epoch = epoch
+print(best, best_epoch)
