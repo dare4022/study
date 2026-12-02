@@ -1,0 +1,189 @@
+#1번
+print("Q1.")
+def is_odd(number):
+    if number % 2 ==1:
+        return True
+    else:
+        return False
+
+print(is_odd(3))
+print(is_odd(4))
+print(" ")
+#2번
+print("Q2.")
+print("3줄 모두 7로 나옴")
+#3번
+print("Q3.")
+def avg_numbers(*args):
+    result = 0
+    for i in args:
+        result += i
+    return result / len(args)
+
+print(avg_numbers(1, 2))
+print(avg_numbers(1, 2, 3, 4, 5))
+print(" ")
+#4번
+print("Q4.")
+def price(menu, count=1, discount=0):
+    prices = {"라떼": 5000, "스무디": 6000}
+    return prices[menu] * count - discount
+
+print(price("라떼"))
+print(price("라떼", 3, ))
+print(price("스무디", 1, 500))
+print(" ")
+#5번
+print("Q5.")
+def min_max(nums):
+    low = nums[0]
+    high = nums[0]
+    for n in nums:
+        if n < low:
+            low = n
+        if n > high:
+            high = n
+    return(low, high)
+
+low, high = min_max([70, 95, 55, 80])
+print(low, high)
+print(" ")
+#6번
+print("Q6.")
+print("결과 - 100, 150 / 안과 밖의 total은 별개")
+print(" ")
+#7번
+print("Q7.")
+input1 = input("첫 번째 숫자를 입력하세요: ")
+input2 = input("두 번째 숫자를 입력하세요: ")
+total = int(input1)+int(input2)
+print(f"두 수의 합은 {total}입니다.")
+print(" ")
+#8번
+print("Q8.")
+print("3번. 공백있음. 나머지 공백없음/체크필요")
+print(" ")
+#9번
+print("Q9.")
+f1 = open("test.txt", "w", encoding="utf8")
+f1.write("Life is too short")
+f1.close()
+f2 = open("test.txt", "r", encoding="utf8")
+print(f2.read())
+f2.close()
+print(" ")
+#10번
+print("Q10.")
+user_input = input("저장할 내용을 입력하세요: ")
+f = open("diary.txt", "a", encoding="utf8")
+f.write(user_input)
+f.write("\n")
+f.close()
+
+f = open("diary.txt", "r", encoding="utf8")
+print(f.read())
+f.close()
+print(" ")
+#11번
+print("Q11.")
+f = open("test.txt", "w", encoding="utf8")
+f.write("Life is too short\nyou need java\n")
+f.close()
+
+f = open("test.txt", "r", encoding="utf8")
+body = f.read()
+f.close()
+
+body = body.replace("java","python")
+
+f = open("test.txt", "w", encoding="utf8")
+f.write(body)
+f.close()
+
+f = open("test.txt", "r", encoding="utf8")
+print(f.read())
+f.close()
+print(" ")
+#12번
+print("Q12.")
+with open("memo.txt", "w", encoding="utf8") as f:
+    f.write("우유 사기\n빨래 돌리기\n운동 가기\n")
+
+number = 0
+with open("memo.txt", "r", encoding="utf8") as f:
+    for line in f:
+        number += 1
+        print(number, line.strip())
+print(" ")
+#c1
+print("C1.")
+def parse_name(name):
+    label, rest = name.split("_")
+    number = rest.split(".")[0]
+    return label, number
+
+label, number = parse_name("ng_003.png")
+print(label, number)
+for f in ["ok_001.jpg", "unknown_005.jpg"]:
+    print(parse_name(f))
+print(" ")
+#c2
+print("C2.")
+def count_labels(labels):
+    count = {}
+    for lab in labels:
+        if lab in count:
+            count[lab] += 1
+        else:
+            count[lab] = 1
+    return(count)
+
+train = ['ng', 'ok', 'ok', 'unknown', 'ng', 'ok']
+test = ['ok', 'ok', 'ng']
+print(count_labels(train))
+print(count_labels(test))
+print(" ")
+#c3
+print("C3.")
+rows = [("img_001.jpg", "ok"), ("img_002.jpg", "ng"), ("img_003.jpg", "ok")]
+with open("labels.csv", "w", encoding="utf8") as f:
+    f.write("file,label\n")
+    for name, label in rows:
+        f.write(f"{name},{label}\n")
+
+with open("labels.csv", "r", encoding="utf8") as f:
+    print(f.read())
+print(" ")
+#c4
+print("C4.")
+with open("labels.csv", "w", encoding="utf8") as f:
+    f.write("file,label\nimg_001.jpg,ok\nimg_002.jpg,ng\nimg_003.jpg,ok\nimg_004.jpg,ng\n")
+
+ng = []
+with open("labels.csv", "r", encoding="utf8") as f:
+    for line in f:
+        name, label = line.strip() .split(",")
+        if label == "ng":
+            ng.append(name)
+
+with open("ng_list.txt", "w", encoding="utf8") as f:
+    for name in ng:
+        f.write(name + "\n")
+print(len(ng), "장 저장:", ng)
+print(" ")
+#c5
+print("C5.")
+def write_log(epoch, acc, path="train.log"):
+    with open(path, "a", encoding="utf8") as f:
+        f.write(f"epoch {epoch}: {acc * 100:.1f}%\n")
+
+with open("train.log", "w", encoding="utf8") as f:
+    f.write("학습 시작\n")
+
+accs = [0.61, 0.74, 0.83]
+for i in range(len(accs)):
+    write_log(i + 1, accs[i])
+
+with open("train.log", "r", encoding="utf8") as f:
+    for line in f:
+        print(line.strip())
