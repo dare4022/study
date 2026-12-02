@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 실습 3 · 함수 · 입출력 · 파일 12문제 — [비솔] 실습</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 파이썬 실습 3 — 함수 · return · *args · input · 파일 읽고 쓰기 · with">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c232c;--line:#2a323d;--ink:#e6edf3;--sub:#9aa7b4;--accent:#4fc0d0;--accent2:#7c9cff;--ok:#7ddc9a;--warn:#f2a06d;--gold:#f2c46d;--radius:16px;--mono:"JetBrains Mono",Consolas,"D2Coding",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Pretendard Variable","Pretendard",-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;padding:0 16px 80px}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--accent)}
+header{padding:44px 0 18px}
+.back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.86rem;margin-bottom:14px}
+.back:hover{color:var(--accent)}
+.eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.14em;color:var(--accent);border:1px solid rgba(79,192,208,.35);background:rgba(79,192,208,.08);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+h1{font-size:clamp(1.45rem,5vw,1.95rem);letter-spacing:-.02em;font-weight:800;line-height:1.3;margin:0}
+.lede{color:var(--sub);margin:8px 0 0;font-size:.98rem}
+/* 진행 막대 */
+.bar{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 -16px 18px}
+.bar .in{max-width:860px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:14px}
+.prog{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px;transition:width .3s}
+.pnum{font-size:.84rem;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pnum b{color:var(--ink)}
+.allbtn{font:inherit;font-size:.78rem;color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer}
+.allbtn:hover{color:var(--ink);border-color:var(--sub)}
+/* 안내 */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.how b{display:block;font-size:.88rem;margin-bottom:2px}
+.how span{font-size:.82rem;color:var(--sub);line-height:1.55;display:block}
+.how span b{display:inline;font-size:inherit;margin:0}
+.fig .cap code,.how code,.note code{font-family:var(--mono);font-size:.82em;background:var(--card2);color:#ffb86b;padding:1px 5px;border-radius:5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+.toc a{text-decoration:none;font-size:.82rem;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+.toc a:hover{color:var(--ink);border-color:var(--sub)}
+.toc a.done{color:var(--ok);border-color:rgba(125,220,154,.45)}
+.toc a.done::before{content:"✓";font-weight:800}
+/* 묶음 제목 */
+.grp{display:flex;align-items:baseline;gap:10px;margin:40px 0 12px}
+.grp h2{font-size:1.15rem;margin:0}
+.grp span{font-size:.84rem;color:var(--sub)}
+/* 문제 카드 */
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 16px;margin:12px 0;transition:border-color .2s}
+.q.done{border-color:rgba(125,220,154,.45)}
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font-family:var(--mono);font-weight:700;font-size:.88rem;color:var(--bg);background:var(--accent);border-radius:8px;padding:2px 8px}
+.q.done .qn{background:var(--ok)}
+.tag{font-size:.74rem;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.chk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--sub);cursor:pointer;user-select:none}
+.chk input{width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+.q p{margin:4px 0 10px;font-size:.98rem}
+.warnbox code,.ref .t,.q p code,.ans p code,.ans li code,td code{font-family:var(--mono);font-size:.84em;background:var(--card2);color:#ffb86b;padding:1px 5px;border-radius:5px}
+.lab{font-size:.74rem;letter-spacing:.06em;color:var(--sub);margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between}
+pre{position:relative;margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.6;font-family:var(--mono);font-size:.88rem;color:var(--ink)}
+pre.out{background:transparent;border-style:dashed;color:var(--ok)}
+pre .c{color:#6b7b8c}
+.copy{font:inherit;font-size:.72rem;color:var(--sub);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+details{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+details summary{cursor:pointer;list-style:none;padding:8px 12px;font-size:.86rem;font-weight:600;color:var(--sub);display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";transition:transform .15s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{color:var(--ink);border-bottom:1px solid var(--line)}
+details.hint summary{color:var(--gold)}
+details.ans summary{color:var(--accent)}
+.dbody{padding:12px 14px}
+.dbody p,.dbody li{font-size:.92rem;margin:6px 0}
+.dbody ul{padding-left:20px;margin:6px 0}
+.warnbox{border-left:3px solid var(--warn);background:rgba(242,160,109,.08);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.88rem;margin:10px 0 0}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--card);color:var(--sub);font-weight:600}
+td.y{color:var(--ok);font-weight:700}
+td.n{color:var(--warn);font-weight:700}
+/* 그림 공통 */
+.fig{margin:12px 0 4px;padding:18px 14px 14px;background:#0b0f14;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.fig .cap{text-align:center;font-size:.82rem;color:var(--sub);margin-top:12px;line-height:1.55}
+.row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.box{font-family:var(--mono);font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.box.hi{border-color:var(--accent);background:rgba(79,192,208,.1);color:var(--accent)}
+.box.ok{border-color:var(--ok);background:rgba(125,220,154,.08);color:var(--ok)}
+.box.no{border-color:var(--warn);background:rgba(242,160,109,.08);color:var(--warn)}
+.box.gold{border-color:var(--gold);background:rgba(242,196,109,.08);color:var(--gold)}
+.ar{color:var(--accent);font-size:1.15rem;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ar small{font-family:var(--mono);font-size:.72rem;font-weight:700;white-space:nowrap}
+/* 인덱스 자 */
+.ruler{display:inline-grid;grid-auto-flow:column;gap:3px;margin:0 auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cell .pi,.cell .ni{font-family:var(--mono);font-size:.66rem;color:var(--sub)}
+.cell .ni{color:#6b7b8c}
+.cell .ch{font-family:var(--mono);font-weight:700;font-size:1rem;width:30px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--card2);border:1px solid var(--line)}
+.cell.a .ch{background:rgba(79,192,208,.14);border-color:var(--accent);color:var(--accent)}
+.cell.b .ch{background:rgba(124,156,255,.14);border-color:var(--accent2);color:var(--accent2)}
+.cell.g .ch{background:rgba(242,196,109,.16);border-color:var(--gold);color:var(--gold)}
+.cell.x .ch{opacity:.5}
+.brk{display:flex;justify-content:center;gap:18px;margin-top:12px;flex-wrap:wrap}
+.brk span{font-family:var(--mono);font-size:.82rem;padding:3px 10px;border-radius:7px}
+.brk .a{color:var(--accent);background:rgba(79,192,208,.1)}
+.brk .b{color:var(--accent2);background:rgba(124,156,255,.1)}
+.brk .g{color:var(--gold);background:rgba(242,196,109,.1)}
+/* 참조 그림 */
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref .side{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.ref .t{font-size:.84rem;font-weight:700;margin-bottom:10px}
+.names{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.objs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mem{display:grid;grid-template-columns:auto 50px auto;align-items:center;justify-content:center;gap:0 6px}
+.mem svg{width:50px;height:100%;display:block}
+.lst{display:inline-flex;border:1px solid var(--accent2);border-radius:8px;overflow:hidden}
+.lst span{font-family:var(--mono);font-weight:700;padding:6px 10px;border-right:1px solid var(--line)}
+.lst span:last-child{border-right:0}
+.lst span.chg{background:rgba(242,196,109,.18);color:var(--gold)}
+/* 도전 */
+.ch-h{margin:52px 0 6px;padding:16px 18px;border-radius:var(--radius);border:1px solid rgba(124,156,255,.4);background:linear-gradient(135deg,rgba(124,156,255,.12),rgba(79,192,208,.06))}
+.ch-h h2{margin:0;font-size:1.2rem}
+.ch-h p{margin:4px 0 0;color:var(--sub);font-size:.9rem}
+.q.c .qn{background:var(--accent2)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.84rem;padding:7px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media (max-width:640px){.how{grid-template-columns:1fr}.ref{grid-template-columns:1fr}.cell .ch{width:22px;height:30px;font-size:.84rem}.q{padding:16px 14px 12px}}
+body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+pre{background:#f3f5f8;color:var(--ink)}
+pre.out{background:#fff;color:#116329}
+pre .c{color:#6a7786}
+.fig{background:#fafbfc}
+.bar{background:rgba(245,247,250,.94)}
+.fig .cap code,.how code,.note code,.note-in code,.warnbox code,.ref .t,.q p code,.ans p code,.ans li code,td code,.dbody code{color:#a8480a}
+.cell .ni{color:#8793a1}
+.qn{color:#fff}
+.toast{background:#1b2129;color:#fff}
+.ch-h{background:linear-gradient(135deg,rgba(59,91,219,.09),rgba(11,124,140,.05));border-color:rgba(59,91,219,.35)}
+/* === 끝 === */
+pre,code,.box,.ar small{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.note-in{border-left:3px solid var(--gold);background:rgba(242,196,109,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.9rem;margin:0 0 18px}
+.note-in b{color:var(--gold)}
+.note-in code{font-family:var(--mono);font-size:.82em;background:var(--card2);color:#a8480a;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="/class/">← 강의 자료실</a><br>
+  <span class="eyebrow">[비솔] 파이썬 실습 3 · 2026.12.02</span>
+  <h1>함수 · 입출력 · 파일 12문제 + 현장 데이터 도전 5문제</h1>
+  <p class="lede">def · return · 기본값 · *args · input · print · open · with. 『점프 투 파이썬』 4장 연습문제 7개를 고쳐 다듬고 5개를 더했습니다. 도전 문제에서는 실습 2의 불량 검사 코드를 함수로 묶고, 결과를 파일로 남깁니다.</p>
+</header>
+
+<div class="bar"><div class="in">
+  <div class="prog"><i id="pbar"></i></div>
+  <span class="pnum"><b id="pdone">0</b> / <span id="ptot">17</span> 완료</span>
+  <button class="allbtn" id="reset" type="button">초기화</button>
+</div></div>
+
+<div class="how">
+  <div><b>① 어디서 푸나</b><span>Google Colab 새 노트북, 또는 VS Code에서 <code>practice3.py</code>. 문제마다 셀 하나.</span></div>
+  <div><b>② 어떻게 푸나</b><span>시작 코드를 복사해 붙이고 빈칸 <code>____</code> 을 채운다. 기대 출력과 같으면 성공.</span></div>
+  <div><b>③ 막히면</b><span>💡 힌트를 펼쳐 본다. 정답과 해설은 수업 뒤에 이 페이지에 공개한다. 풀었으면 오른쪽 위 <b>완료</b>에 체크.</span></div>
+</div>
+
+<div class="note-in"><b>파일 문제를 풀 때</b> — 만든 파일은 Colab 에서는 왼쪽 📁(파일) 아이콘, VS Code 에서는 탐색기에서 열어 볼 수 있다. 한글이 깨지지 않게 <code>open</code> 에는 항상 <code>encoding="utf8"</code> 을 붙인다. <code>input()</code> 은 실행하면 입력 칸이 뜨고, Enter 를 눌러야 다음 줄로 넘어간다.</div>
+
+<nav class="toc" id="toc"></nav>
+
+<!-- ===================== 함수 ===================== -->
+<div class="grp"><h2>🥤 함수</h2><span>Q1 · Q2 · Q3 · Q4 · Q5 · Q6</span></div>
+
+<section class="q" id="q1" data-t="Q1 홀수 판별">
+  <div class="qh"><span class="qn">Q1</span><span class="tag">def · return</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>주어진 자연수가 홀수면 <code>True</code>, 짝수면 <code>False</code> 를 돌려주는 함수 <code>is_odd</code> 를 완성하라.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def is_odd(number):
+    if ____:
+        return True
+    else:
+        return False
+
+print(is_odd(3))
+print(is_odd(4))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">True
+False</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>2로 나눈 나머지가 1 이면 홀수(실습 1 의 <code>%</code>).</p></div></details>
+</section>
+
+<section class="q" id="q2" data-t="Q2 print 와 return">
+  <div class="qh"><span class="qn">Q2</span><span class="tag">결과 예측 · None</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>실행하기 <b>전에</b> 결과 세 줄을 먼저 적어 보라. 두 함수는 한 단어만 다르다.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def add_print(a, b):
+    print(a + b)
+
+def add_return(a, b):
+    return a + b
+
+x = add_print(3, 4)
+y = add_return(3, 4)
+print(x)
+print(y)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">(직접 예상해 적어 보기)</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p><code>print</code> 는 화면에 보여 주기만 하고, <code>return</code> 은 값을 돌려준다. 돌려주는 것이 없는 함수의 결과를 변수에 담으면 무엇이 들어갈까?</p></div></details>
+</section>
+
+<section class="q" id="q3" data-t="Q3 평균 *args">
+  <div class="qh"><span class="qn">Q3</span><span class="tag">*args · for</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>입력으로 들어오는 모든 수의 <b>평균</b>을 돌려주는 함수를 완성하라. 몇 개가 들어올지는 정해져 있지 않다.</p>
+  <div class="fig"><div class="row">
+    <span class="box">avg_numbers(1, 2, 3, 4, 5)</span><span class="ar"><small>* 가 묶는다</small>→</span><span class="box hi">args = (1, 2, 3, 4, 5)</span><span class="ar"><small>for 로 더함</small>→</span><span class="box">15</span><span class="ar"><small>÷ 개수</small>→</span><span class="box gold">3.0</span>
+  </div><div class="cap">매개변수 앞에 <code>*</code> 를 붙이면 넘어온 값들이 튜플 하나로 묶여 들어온다.</div></div>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def avg_numbers(____):
+    result = 0
+    for i in args:
+        result += i
+    return ____
+
+print(avg_numbers(1, 2))
+print(avg_numbers(1, 2, 3, 4, 5))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">1.5
+3.0</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>for 문이 <code>args</code> 를 돌고 있다. 그 이름 앞에 별표 하나. 평균은 합 ÷ 개수, 튜플의 개수는 <code>len( )</code>.</p></div></details>
+</section>
+
+<section class="q" id="q4" data-t="Q4 기본값 · 키워드값">
+  <div class="qh"><span class="qn">Q4</span><span class="tag">기본값 · 키워드값</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>price</code> 함수는 메뉴, 잔 수, 할인액을 받아 값을 돌려준다. 함수는 고치지 말고, <b>부르는 쪽</b> 빈칸만 채워 기대 출력이 나오게 하라. 둘째 줄은 라떼 3잔, 셋째 줄은 스무디 1잔에 500원 할인이다.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def price(menu, count=1, discount=0):
+    prices = {"라떼": 5000, "스무디": 6000}
+    return prices[menu] * count - discount
+
+print(price("라떼"))
+print(price("라떼", ____))
+print(price("스무디", ____))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">5000
+15000
+5500</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>셋째 줄에서 그냥 <code>500</code> 을 넣으면 둘째 자리인 <code>count</code> 로 들어간다. 가운데를 건너뛰고 싶으면 <b>이름을 붙여</b> 넘긴다.</p></div></details>
+</section>
+
+<section class="q" id="q5" data-t="Q5 두 값 돌려주기">
+  <div class="qh"><span class="qn">Q5</span><span class="tag">return 두 개 · 튜플</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>점수 리스트를 받아 <b>가장 낮은 점수와 가장 높은 점수</b>를 한 번에 돌려주는 함수를 완성하라. <code>min</code> · <code>max</code> 를 쓰지 않고 for 로 직접 찾는다.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def min_max(nums):
+    low = nums[0]
+    high = nums[0]
+    for n in nums:
+        if n &lt; low:
+            low = n
+        if ____:
+            high = n
+    return ____
+
+low, high = min_max([70, 95, 55, 80])
+print(low, high)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">55 95</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>위의 <code>low</code> 를 고치는 if 와 대칭이다. 값을 두 개 돌려줄 때는 쉼표로 나열한다.</p></div></details>
+</section>
+
+<section class="q" id="q6" data-t="Q6 지역 · 전역">
+  <div class="qh"><span class="qn">Q6</span><span class="tag">결과 예측 · 지역 변수</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>실행하기 <b>전에</b> 결과 두 줄을 먼저 적어 보라. 함수 안에서 <code>total</code> 을 바꿨는데, 밖의 <code>total</code> 도 바뀔까?</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>total = 100
+
+def add_bonus(total):
+    total = total + 50
+    return total
+
+result = add_bonus(total)
+print(total)
+print(result)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">(직접 예상해 적어 보기)</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>매개변수 <code>total</code> 은 함수 안에서만 사는 지역 변수다. 밖의 <code>total</code> 과 이름만 같다.</p></div></details>
+</section>
+
+<!-- ===================== 입출력 ===================== -->
+<div class="grp"><h2>⌨️ 사용자 입출력</h2><span>Q7 · Q8</span></div>
+
+<section class="q" id="q7" data-t="Q7 input 더하기">
+  <div class="qh"><span class="qn">Q7</span><span class="tag">input · int</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>두 숫자를 입력받아 더하는 프로그램이다. 그런데 <code>total = input1 + input2</code> 라고 썼더니 3 과 6 을 넣었을 때 9 가 아니라 <b>36</b> 이 나왔다. 9 가 나오게 빈칸을 채워라.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>input1 = input("첫 번째 숫자를 입력하세요: ")
+input2 = input("두 번째 숫자를 입력하세요: ")
+total = ____
+print(f"두 수의 합은 {total}입니다.")</pre>
+  <div class="lab">기대 출력 (3 과 6 을 입력했을 때)</div>
+<pre class="out">첫 번째 숫자를 입력하세요: 3
+두 번째 숫자를 입력하세요: 6
+두 수의 합은 9입니다.</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p><code>input( )</code> 으로 받은 값은 언제나 문자열이다. <code>"3" + "6"</code> 은 이어 붙이기라서 <code>"36"</code>. 숫자로 바꾸는 함수는?</p></div></details>
+</section>
+
+<section class="q" id="q8" data-t="Q8 print 네 가지">
+  <div class="qh"><span class="qn">Q8</span><span class="tag">결과 예측 · print</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>네 줄 가운데 출력이 <b>다른 것 하나</b>는 몇 번째 줄일까? 먼저 고르고 나서 실행해 확인하라.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>print("you" "need" "python")
+print("you" + "need" + "python")
+print("you", "need", "python")
+print("".join(["you", "need", "python"]))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">(직접 예상해 적어 보기)</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>print 에 값을 <b>쉼표로</b> 나열하면 사이에 무엇이 들어가는지 떠올려 보라.</p></div></details>
+</section>
+
+<!-- ===================== 파일 ===================== -->
+<div class="grp"><h2>💾 파일 읽고 쓰기</h2><span>Q9 · Q10 · Q11 · Q12</span></div>
+
+<div class="fig"><div class="row">
+  <span class="box no">"w" 쓰기<br>원래 내용을 지우고 새로 씀</span>
+  <span class="box ok">"a" 이어 쓰기<br>원래 내용 뒤에 덧붙임</span>
+  <span class="box hi">"r" 읽기<br>읽기만 · 파일이 없으면 에러</span>
+</div><div class="cap"><code>open("파일이름", 모드, encoding="utf8")</code> — 열기 → 쓰기/읽기 → 닫기. 아래 네 문제는 이 세 모드를 고르는 문제다.</div></div>
+
+<section class="q" id="q9" data-t="Q9 close">
+  <div class="qh"><span class="qn">Q9</span><span class="tag">open · write · close</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>파일에 <code>Life is too short</code> 를 저장한 뒤 다시 읽어 출력하는 프로그램이다. 빈칸 줄을 지우고 실행하면 <b>아무것도 나오지 않는다</b>. 문장이 나오게 한 줄을 채워라.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>f1 = open("test.txt", "w", encoding="utf8")
+f1.write("Life is too short")
+____
+f2 = open("test.txt", "r", encoding="utf8")
+print(f2.read())
+f2.close()</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">Life is too short</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>문서 작업과 같다. 열기 → 쓰기 → <b>?</b>. 쓴 내용은 이 단계를 거쳐야 파일에 확실히 들어간다.</p></div></details>
+</section>
+
+<section class="q" id="q10" data-t="Q10 이어 쓰기">
+  <div class="qh"><span class="qn">Q10</span><span class="tag">input · "a" 모드</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>사용자가 입력한 내용을 <code>diary.txt</code> 에 저장한다. 프로그램을 <b>다시 실행해도 예전 내용이 남고</b>, 새 내용은 다음 줄에 추가되어야 한다. 두 번 실행해서 확인하라.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>user_input = input("저장할 내용을 입력하세요: ")
+f = open("diary.txt", ____, encoding="utf8")
+f.write(user_input)
+f.write(____)
+f.close()
+
+f = open("diary.txt", "r", encoding="utf8")
+print(f.read())
+f.close()</pre>
+  <div class="lab">기대 출력 (두 번째 실행 · 첫 번째에 "안녕", 두 번째에 "파이썬" 입력)</div>
+<pre class="out">저장할 내용을 입력하세요: 파이썬
+안녕
+파이썬</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>append 의 첫 글자. 그리고 <code>write</code> 는 <code>print</code> 와 달리 줄을 바꿔 주지 않는다. 줄바꿈 글자를 직접 넣는다.</p></div></details>
+</section>
+
+<section class="q" id="q11" data-t="Q11 파일 내용 바꾸기">
+  <div class="qh"><span class="qn">Q11</span><span class="tag">read · replace · "w"</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>test.txt</code> 에 두 줄이 들어 있다. 내용 중 <code>java</code> 를 <code>python</code> 으로 바꿔서 <b>같은 파일에 다시 저장</b>하라. 첫 세 줄은 연습용 파일을 만드는 부분이다.</p>
+  <div class="fig"><div class="row">
+    <span class="box hi">① "r" 로 열어<br>전부 읽기</span><span class="ar">→</span><span class="box gold">② 글자 바꾸기<br>(변수 안에서)</span><span class="ar">→</span><span class="box ok">③ "w" 로 열어<br>통째로 다시 쓰기</span>
+  </div><div class="cap">파일 가운데만 고치는 기능은 없다. 읽어서 → 고쳐서 → 다시 쓴다.</div></div>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>f = open("test.txt", "w", encoding="utf8")
+f.write("Life is too short\nyou need java\n")
+f.close()
+
+f = open("test.txt", "r", encoding="utf8")
+body = ____
+f.close()
+
+body = ____
+
+f = open("test.txt", ____, encoding="utf8")
+f.write(body)
+f.close()
+
+f = open("test.txt", "r", encoding="utf8")
+print(f.read())
+f.close()</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">Life is too short
+you need python</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>파일 전체를 문자열 하나로 읽는 것은 <code>f.read()</code>. 문자열에서 글자를 바꾸는 메소드는 실습 1 에서 썼다. 문자열 메소드는 새 값을 돌려주니 다시 담아야 한다.</p></div></details>
+</section>
+
+<section class="q" id="q12" data-t="Q12 with · 한 줄씩">
+  <div class="qh"><span class="qn">Q12</span><span class="tag">with · for line · strip</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>memo.txt</code> 를 <code>with</code> 로 열어 한 줄씩 읽고, 줄 번호를 붙여 출력하라. 첫 두 줄은 연습용 파일을 만드는 부분이다.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>with open("memo.txt", "w", encoding="utf8") as f:
+    f.write("우유 사기\n빨래 돌리기\n운동 가기\n")
+
+number = 0
+with open("memo.txt", ____, encoding="utf8") as f:
+    for line in f:
+        number += 1
+        print(number, ____)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">1 우유 사기
+2 빨래 돌리기
+3 운동 가기</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>파일을 for 문에 넣으면 한 줄씩 꺼내 준다. 그런데 꺼낸 줄 끝에는 줄바꿈 <code>\n</code> 이 붙어 있다. 앞뒤 빈칸과 줄바꿈을 떼는 메소드는?</p></div></details>
+</section>
+
+<!-- ===================== 도전 ===================== -->
+<div class="ch-h">
+  <h2>🏭 도전 · 현장 데이터 버전</h2>
+  <p>실습 2 에서 for · if 로 풀었던 불량 검사 데이터(ok · ng · unknown) 코드를, 이번엔 <b>함수로 묶어 다시 쓰고 결과를 파일로 남긴다</b>. 실제 프로젝트의 라벨 파일(labels.csv)과 학습 로그(train.log)가 이렇게 만들어진다.</p>
+</div>
+
+<section class="q c" id="c1" data-t="C1 파일 이름 풀기">
+  <div class="qh"><span class="qn">C1</span><span class="tag">def · split · return 두 개</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>파일 이름 <code>"ng_003.png"</code> 에서 라벨 <code>ng</code> 와 번호 <code>003</code> 을 꺼내 돌려주는 함수 <code>parse_name</code> 을 완성하라.</p>
+  <div class="fig"><div class="row">
+    <span class="box">"ng_003.png"</span><span class="ar"><small>split("_")</small>→</span><span class="box hi">"ng"</span><span class="box">"003.png"</span><span class="ar"><small>split(".")[0]</small>→</span><span class="box gold">"003"</span>
+  </div><div class="cap">두 번 자른다. 먼저 <code>_</code> 에서, 그다음 뒤 조각을 <code>.</code> 에서.</div></div>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def parse_name(name):
+    label, rest = name.split("_")
+    number = ____
+    return ____
+
+label, number = parse_name("ng_003.png")
+print(label, number)
+for f in ["ok_001.jpg", "unknown_005.jpg"]:
+    print(parse_name(f))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">ng 003
+('ok', '001')
+('unknown', '005')</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p><code>rest</code> 에는 <code>"003.png"</code> 가 들어 있다. 점에서 자른 첫 조각이 번호다.</p></div></details>
+</section>
+
+<section class="q c" id="c2" data-t="C2 라벨 세기 함수">
+  <div class="qh"><span class="qn">C2</span><span class="tag">def · 딕셔너리 · 재사용</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>실습 2 C1 의 라벨 세기 코드를 함수 <code>count_labels</code> 로 묶었다. 그런데 한 줄이 빠져서 결과가 <code>None</code> 으로 나온다. 빠진 줄을 채우고, 같은 함수로 <code>test</code> 도 세어라.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def count_labels(labels):
+    count = {}
+    for lab in labels:
+        if lab in count:
+            count[lab] += 1
+        else:
+            count[lab] = 1
+    ____
+
+train = ['ng', 'ok', 'ok', 'unknown', 'ng', 'ok']
+test = ['ok', 'ok', 'ng']
+print(count_labels(train))
+print(____)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">{'ng': 2, 'ok': 3, 'unknown': 1}
+{'ok': 2, 'ng': 1}</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p><code>count</code> 는 함수 안에서만 사는 지역 변수다. 밖에서 쓰려면 함수가 그것을 <b>돌려줘야</b> 한다.</p></div></details>
+</section>
+
+<section class="q c" id="c3" data-t="C3 labels.csv 만들기">
+  <div class="qh"><span class="qn">C3</span><span class="tag">with · "w" · for · f-string</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>검사 결과를 <code>labels.csv</code> 로 저장하라. 첫 줄은 제목 줄 <code>file,label</code>, 그 아래로 한 장에 한 줄씩 쓴다.</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>rows = [("img_001.jpg", "ok"), ("img_002.jpg", "ng"), ("img_003.jpg", "ok")]
+with open("labels.csv", ____, encoding="utf8") as f:
+    f.write("file,label\n")
+    for name, label in rows:
+        f.write(____)
+
+with open("labels.csv", "r", encoding="utf8") as f:
+    print(f.read())</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">file,label
+img_001.jpg,ok
+img_002.jpg,ng
+img_003.jpg,ok</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>새로 만드는 파일이다. 한 줄의 모양은 <code>이름,라벨</code> 뒤에 줄바꿈. f-string 안에 <code>\n</code> 을 그대로 쓸 수 있다.</p></div></details>
+</section>
+
+<section class="q c" id="c4" data-t="C4 ng 만 골라 저장">
+  <div class="qh"><span class="qn">C4</span><span class="tag">파일 읽기 · strip · split</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>labels.csv</code> 를 한 줄씩 읽어 라벨이 <code>ng</code> 인 파일 이름만 <code>ng_list.txt</code> 에 저장하라. 리눅스의 <code>grep ng labels.csv | cut -d, -f1 &gt; ng_list.txt</code> 를 파이썬으로 하는 것이다. 첫 두 줄은 연습용 파일을 만드는 부분이다.</p>
+  <div class="fig"><div class="row">
+    <span class="box">"img_002.jpg,ng\n"</span><span class="ar"><small>strip()</small>→</span><span class="box hi">"img_002.jpg,ng"</span><span class="ar"><small>split(",")</small>→</span><span class="box">"img_002.jpg"</span><span class="box ok">"ng"</span>
+  </div><div class="cap">파일에서 꺼낸 줄 끝에는 <code>\n</code> 이 붙어 있다. 떼지 않고 자르면 라벨이 <code>"ng\n"</code> 이 된다.</div></div>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>with open("labels.csv", "w", encoding="utf8") as f:
+    f.write("file,label\nimg_001.jpg,ok\nimg_002.jpg,ng\nimg_003.jpg,ok\nimg_004.jpg,ng\n")
+
+ng = []
+with open("labels.csv", "r", encoding="utf8") as f:
+    for line in f:
+        name, label = ____
+        if label == "ng":
+            ng.append(name)
+
+with open("ng_list.txt", "w", encoding="utf8") as f:
+    for name in ng:
+        f.write(name + "\n")
+print(len(ng), "장 저장:", ng)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">2 장 저장: ['img_002.jpg', 'img_004.jpg']</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>메소드 두 개를 이어 붙인다. 먼저 줄 끝의 줄바꿈을 떼고, 그다음 쉼표에서 자른다.</p></div></details>
+</section>
+
+<section class="q c" id="c5" data-t="C5 학습 로그">
+  <div class="qh"><span class="qn">C5</span><span class="tag">def · 기본값 · "a" 모드</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>epoch 가 끝날 때마다 정확도를 <code>train.log</code> 에 <b>한 줄씩 덧붙이는</b> 함수 <code>write_log</code> 를 완성하라. 파일 이름은 넘기지 않으면 <code>train.log</code> 를 쓴다(기본값).</p>
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>def write_log(epoch, acc, path="train.log"):
+    with open(path, ____, encoding="utf8") as f:
+        f.write(f"epoch {epoch}: {acc * 100:.1f}%\n")
+
+with open("train.log", "w", encoding="utf8") as f:
+    f.write("학습 시작\n")
+
+accs = [0.61, 0.74, 0.83]
+for i in range(len(accs)):
+    write_log(i + 1, accs[i])
+
+with open("train.log", "r", encoding="utf8") as f:
+    for line in f:
+        print(line.strip())</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">학습 시작
+epoch 1: 61.0%
+epoch 2: 74.0%
+epoch 3: 83.0%</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>함수가 불릴 때마다 파일을 새로 연다. 앞에서 쓴 줄이 지워지지 않으려면 어떤 모드여야 할까?</p></div></details>
+</section>
+
+<footer>원문제: 『점프 투 파이썬』 4장 연습문제(Q1 · Q3 · Q7 · Q8 · Q9 · Q10 · Q11, 기대 출력과 인코딩을 붙임) · 모든 시작 코드는 Python 3.14에서 실행해 확인 · © AllThatAI · 이석창</footer>
+</div>
+<div class="toast" id="toast">복사했습니다</div>
+<script>
+(function(){
+  // 복사
+  var toast = document.getElementById("toast");
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pre = b.parentNode.nextElementSibling;
+      var t = pre.textContent;
+      var done = function(){ toast.style.opacity = 1; setTimeout(function(){ toast.style.opacity = 0; }, 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){});
+      else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+    });
+  });
+  // 진행 상황 (이 브라우저에만 저장)
+  var KEY = "bisol-py3", st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  var qs = document.querySelectorAll("section.q"), toc = document.getElementById("toc");
+  document.getElementById("ptot").textContent = qs.length;
+  toc.innerHTML = Array.prototype.map.call(qs, function(q){ return '<a href="#' + q.id + '" data-id="' + q.id + '">' + q.dataset.t + '</a>'; }).join("");
+  function paint(){
+    var n = 0;
+    qs.forEach(function(q){
+      var on = !!st[q.id]; if (on) n++;
+      q.classList.toggle("done", on); q.querySelector(".chk input").checked = on;
+      toc.querySelector('[data-id="' + q.id + '"]').classList.toggle("done", on);
+    });
+    document.getElementById("pdone").textContent = n;
+    document.getElementById("pbar").style.width = (n / qs.length * 100) + "%";
+  }
+  qs.forEach(function(q){
+    q.querySelector(".chk input").addEventListener("change", function(e){
+      st[q.id] = e.target.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) {} paint();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!confirm("완료 체크를 모두 지울까요?")) return;
+    st = {}; try { localStorage.removeItem(KEY); } catch (x) {} paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
