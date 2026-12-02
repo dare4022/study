@@ -1,0 +1,242 @@
+#1
+print("Q1.")
+class Calculator:
+    def __init__(self):
+        self.value = 0
+
+    def add(self, val):
+        self.value += val
+
+cal = Calculator()
+cal.add(3)
+cal.add(4)
+print(cal.value)
+print(" ")
+#2
+print("Q2.")
+print("15 / 1 /0")
+print(" ")
+#3
+print("Q3.")
+class Calculator:
+    def __init__(self):
+        self.value = 0
+
+    def add(self, val):
+        self.value += val
+
+class UpgradeCalculator(Calculator):
+    def minus(self, val):
+        self.value -= val
+
+cal = UpgradeCalculator()
+cal.add(10)
+cal.minus(7)
+print(cal.value)
+print(" ")
+#4
+print("Q4.")
+class Calculator:
+    def __init__(self):
+        self.value = 0
+
+    def add(self, val):
+        self.value += val
+
+class MaxLimitCalculator(Calculator):
+    def add(self, val):
+        super???.add(val)
+        if self.value > 100:
+            ____
+
+cal = MaxLimitCalculator()
+cal.add(50)
+cal.add(60)
+print(cal.value)
+print(" ")
+#5
+print("Q5.")
+class Team:
+    def __init__(self, name, members):
+        self.name = name
+        self.members = members
+
+    def __str__(self):
+        return f"{self.name}팀({len(self.members)}명)"
+
+    def __len__(self):
+        return len(self.members)
+
+team = Team("비전", ["하늘", "바다", "구름"])
+print(team)
+print(len(team))
+print(" ")
+#6
+print("Q6.")
+class Cat:
+    def __init__(self, name):
+        self.name = name
+
+    def intro(self):
+        print(f"나는 {self.name}")
+
+nabi = Cat("나비")
+nabi.intro()
+print(" ")
+#7번
+print("Q7.")
+def to_int(text):
+    try :
+        return int(text)
+    except ValueError:
+        return 0
+
+for t in ["3", "삼", "10", ""]:
+    print(to_int(t))
+print(" ")
+#8
+print("Q8.")
+print("2\n나눗셈 성공\n끝\n0으로는 못 나눔\n끝")
+print(" ")
+#9
+print("Q9.")
+def set_score(score):
+    if score < 0 or score > 100:
+        raise ValueError("점수는 0~100 사이")
+    print(f"{score}점 저장")
+
+for s in [85, 120, 40]:
+    try:
+        set_score(s)
+    except ValueError as e:
+        print("저장 실패:", e)
+print(" ")
+#10
+print("Q10.")
+import math
+from random import randint
+
+print(math.ceil(17 / 3))
+print(math.floor(17 / 3))
+print(round(17 / 3, 4))
+
+dice = randint(1, 6)
+print(dice >= 1 and dice <= 6)
+print(" ")
+#11
+print("Q11.")
+import random
+
+lotto = []
+while len(lotto) < 6:
+    n = random.randint(1, 45)
+    if n not in lotto:
+        lotto.append(n)
+
+lotto.sort()
+print(lotto)
+print(len(lotto), len(set(lotto)))
+print(" ")
+#12
+print("Q12.")
+print("1.main에서\nmain:main\ntool:main\n6\n2.tool에서\ntool:main\n시험:10")
+print(" ")
+#c1
+print("C1.")
+class ImageInfo:
+    def __init__(self, filename):
+        self.filename = filename
+        label, rest = filename.split("_")
+        self.label = label
+        self.number = rest.split(".")[0]
+
+    def is_ng(self):
+        return "ng" in self.label
+
+img = ImageInfo("ng_003.png")
+print(img.label, img.number, img.is_ng())
+for name in ["ok_001.jpg", "ng_007.jpg"]:
+    info = ImageInfo(name)
+    print(info.filename, info.is_ng())
+print(" ")
+#c2
+print("C2.")
+class Dataset:
+    def __init__(self, files):
+        self.files = files
+
+    def __len__(self):
+        return len(self.files)
+
+    def count(self, label):
+        n = 0
+        for f in self.files:
+            if f.split("_")[0] == label:
+                n += 1
+        return n
+
+    def __str__(self):
+        return f"Dataset({len(self)}장 · ok {self.count('ok')} · ng {self.count('ng')})"
+
+data = Dataset(["ok_001.jpg", "ng_002.jpg", "ok_003.jpg", "ok_004.jpg"])
+print(len(data))
+print(data.count("ng"))
+print(data)
+print(" ")
+#c3
+print("C3")
+class Inspector:
+    def __init__(self, name):
+        self.name = name
+
+    def judge(self, score):
+        if score >= 0.5:
+            return "ng"
+        return "ok"
+
+class StrictInspector(Inspector):
+    def __init__(self, name, limit):
+        super(Inspector).__init__(name) ????
+        self.limit = limit
+
+    def judge(self, score):
+        if score >= self.limit:
+            return "ng"
+        return "ok"
+
+inspectors = [Inspector("기본"), StrictInspector("엄격", 0.3)]
+for ins in inspectors:
+    print(ins.name, ins.judge(0.4))
+print(" ")
+#c4
+print("C4.")
+with open("labels.csv", "w", encoding="utf8") as f:
+    f.write("img_001.jpg,ok\nimg_002.jpg\nimg_003.jpg,ng\n\nimg_005.jpg,ok,확인필요\n")
+
+good = 0
+bad = 0
+with open("labels.csv", "r", encoding="utf8") as f:
+    for line in f:
+        try:
+            name, label = line.strip().split(",")
+            good += 1
+        except:
+            bad += 1
+
+print(f"정상 {good}줄 · 깨진 줄 {bad}줄")
+print(" ")
+#c5
+print("C5.")
+class LabelError(Exception):
+    pass
+
+def check_label(label):
+    if label not in ["ok", "ng"]:
+        raise LabelError(f"모르는 라벨: {label}")
+    return label
+
+for lab in ["ok", "NG", "ng", "unknown"]:
+    try:
+        print(check_label(lab), "통과")
+    except LabelError as e:
+        print(e)
