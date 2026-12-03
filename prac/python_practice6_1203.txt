@@ -1,0 +1,145 @@
+#1
+print("Q1.")
+import re
+
+text = "apple pie, pineapple, Apple"
+print(re.findall(r"apple", text))
+
+p = re.compile(r"apple")
+print(p.findall(text))
+print(p.findall("no fruit here"))
+print(" ")
+#2
+print("Q2.")
+import re
+
+def find_price(text):
+    m = re.search(r"\d+원", text)
+    if m:
+        return m.group()
+    return "금액 없음"
+
+print(find_price("커피 4500원, 케이크 6000원"))
+print(find_price("오늘은 무료입니다"))
+print(" ")
+#3
+print("Q3.")
+import re
+
+text = "I like apple and banana and cherry"
+print(re.findall(r"apple|banana", text))
+print(" ")
+#4
+print("Q4.")
+import re
+
+text = "regular"
+print(re.findall(r"[a,e,i,o,u]", text))
+print(re.findall(r"[^a,e,i,o,u]", text))
+print(" ")
+#5
+print("Q5.")
+import re
+
+text = "Python3.14 파이썬 Rocks"
+print(re.findall(r"[a-z]+", text))
+print(re.findall(r"[0-9]+", text))
+print(re.findall(r"[가-힣]+", text))
+print(" ")
+#6
+print("Q6.")
+import re
+
+text = "a1 _%"
+print(re.findall(r"\d", text))
+print(re.findall(r"\D", text))
+print(re.findall(r"\W", text))
+print(re.findall(r"\S", text))
+print(" ")
+#7
+print("Q7.")
+import re
+
+text = "cat c@t cut cant c.t"
+print(re.findall(r"c+.t", text))
+print(re.findall(r"c\.t", text)) 
+print(" ")
+#8
+print("Q8.")
+import re
+
+text = "Apple APPLE apple aPPle"
+print(re.findall(r"apple", text))
+print(re.findall(r"(?i)apple", text))
+print(" ")
+#9
+print("Q9.")
+import re
+
+for s in ["python is fun", "I like python", "python"]:
+    print(bool(re.search(r"^python", s)), bool(re.search(r"python$", s)))
+print(' ')
+#10
+print("Q10.")
+import re
+
+text = "ct cat caat caaat"
+print(re.findall(r"ca*t", text))
+print(re.findall(r"ca+t", text))
+print(re.findall(r"ca?t", text))
+print(" ")
+#11
+print("Q11.")
+import re
+
+text = "1 12 102 8948 754 77 1234567 222"
+print(re.findall(r"\d{3}", text))
+print(re.findall(r"\d{3,5}", text))
+print(re.findall(r"\d{7,}", text))
+print(" ")
+#12
+print("Q12.")
+import re
+
+text = "<html><head><title>제목</title></head></html>"
+print(re.findall(r"<.*>", text)) #탐욕기법
+print(re.findall(r"<.*?>", text)) #0개이상+있어도되고 없어도됨 = 가장짧게??
+print(" ")
+#13
+print("Q13.")
+import re
+
+text = "catatatat!"
+print(re.search(r"cat+", text).group())
+print(re.search(r"c(at)+", text).group())
+print(" ")
+#14
+print("Q14.")
+import re
+
+people = ["하늘 010-1234-5678", "바다 02-345-6789"]
+for text in people:
+    m = re.search(r"(\w+) (\d+)-(\d+)-(\d+)", text)
+    print(m.group(1), m.group(4))
+print(" ")
+#15
+print("Q15.") 
+import re
+
+text = "bye bye hello hi hi"
+print(re.findall(r"(\w+) \1", text))#(\w+)과\1 사이 한칸 띄어쓰기
+print(" ")
+#16
+print("Q16.")
+import re
+
+text = "하늘 010-1234-5678, 바다 010-9876-5432"
+print(re.sub(r"(\d{3})-\d{4}-(\d{4})", r"\1-****-\2", text))
+print(" ")
+#17
+print("Q17.")
+import re
+
+text = "tomato potato"
+print(re.findall(r"(tom|pot)ato", text))
+print(re.findall(r"(?:tom|pot)ato", text)) #?: ????
