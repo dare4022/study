@@ -1,0 +1,142 @@
+#1
+print("Q1.")
+def GuGu(dan):
+    result = []
+    i = 1
+    while i < 10:
+        result.append(i*dan)
+        i += 1
+    return result
+
+print(GuGu(2))
+print(" ")
+#2
+print("Q2.")
+def gugu(dan):
+    return [dan*i for i in range(1,10)]
+
+print(gugu(2))
+print(gugu(9)[-1], len(gugu(9)))
+print(" ")
+#3
+print("Q3.")
+result = 0
+for n in range(1, 1000):
+    if n % 3 ==0 or n%5==0:
+        result += n
+print(result)
+print(" ")
+#4
+print("Q4.")
+print("right-3의배수 또는 5의 배수이면 참이되어 더함. wrong-2번째조건에서 참이되어 3번째조건까지 안감. 3의배수만 더함")
+print("60 , 45")
+print(" ")
+#5 . 상단 조건 그림 참조
+print("Q5.")
+print("1,2,3,4") # 1,2,3,4??
+print("2번줄")
+print(" ")
+#6.  5번과 이어지는 문제. 상단 조건 그림 참조
+print("Q6.")
+def get_total_page(m, n):
+    if m%n==0:
+        return m // n
+    else:
+        return m // n +1
+
+for m in [5, 15, 25, 30]:
+    print(m, get_total_page(m, 10))
+print(" ")
+#7번
+print("Q7.")
+def memo(option, text=""):
+    if option == "-a":
+        with open("memo.txt", "a", encoding="utf8") as f:
+            f.write(text + "\n")
+    elif option == "-v":
+        with open("memo.txt", "r", encoding="utf8") as f:
+            print(f.read())
+
+with open("memo.txt", "w", encoding="utf8") as f:
+    f.write("")
+
+memo("-a", "Life is too short")
+memo("-a", "You need python")
+memo("-v")
+print(" ")
+#8
+print("Q8.")
+def view(path):
+    try:
+        with open(path, "r", encoding="utf8") as f:
+            print(f.read().strip())
+    except:
+        print("메모가 없습니다:", path)
+
+with open("memo.txt", "w", encoding="utf8") as f:
+    f.write("Life is too short\n")
+
+view("memo.txt")
+view("nothing.txt")
+print(" ")
+#9
+print("Q9.")
+def tab_to_4(src, dst):
+    with open(src, "r", encoding="utf8") as f:
+        body = f.read()
+    body = body.replace("\t", " " * 4)
+    with open(dst, 'w', encoding="utf8") as f:
+        f.write(body)
+
+with open("a.txt", "w", encoding="utf8") as f:
+    f.write("Life\tis\ttoo\tshort\n")
+
+tab_to_4("a.txt", "b.txt")
+with open("b.txt", "r", encoding="utf8") as f:
+    print(f.read().strip())
+print(" ")
+#10
+print("Q10.")
+import os
+
+os.makedirs("proj/sub", exist_ok=True)
+for name in ["proj/a.py", "proj/b.txt", "proj/sub/c.py", "proj/sub/d.md"]:
+    with open(name, "w", encoding="utf8") as f:
+        f.write("")
+
+found = []
+for name in os.listdir("proj"):
+    if name.endswith(".py"):
+        found.append(name)
+print(sorted(found))
+print(" ")
+#11
+print('Q11.')
+import os
+
+os.makedirs("proj/sub", exist_ok=True)
+for name in ["proj/a.py", "proj/b.txt", "proj/sub/c.py", "proj/sub/d.md"]:
+    with open(name, "w", encoding="utf8") as f:
+        f.write("")
+
+found = []
+for path, dirs, files in os.walk("proj"):
+    for name in files:
+        if name.endswith(".py"):
+            found.append(name)
+print(sorted(found))
+print(" ")
+#12
+print("Q12.")
+def sum_multiples(limit, *nums):
+    total = 0
+    for n in range(1, limit):
+        for k in nums:
+            if n % k == 0:
+                total += n
+                break
+    return total
+
+print(sum_multiples(10, 3, 5))
+print(sum_multiples(1000, 3, 5))
+print(sum_multiples(16, 3, 5, 15))
