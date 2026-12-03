@@ -45,9 +45,9 @@ class Calculator:
 
 class MaxLimitCalculator(Calculator):
     def add(self, val):
-        super???.add(val)
+        super().add(val)
         if self.value > 100:
-            ____
+            self.value = 100
 
 cal = MaxLimitCalculator()
 cal.add(50)
@@ -196,7 +196,7 @@ class Inspector:
 
 class StrictInspector(Inspector):
     def __init__(self, name, limit):
-        super(Inspector).__init__(name) ????
+        super().__init__(name)
         self.limit = limit
 
     def judge(self, score):
