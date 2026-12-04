@@ -1,0 +1,171 @@
+#5
+##ver.1(+속도측정)
+import time
+def fib(n):
+    result = []
+    a,b = 0,1
+    for i in range(n):
+        result.append(a)
+        a, b = b , a+b
+    return result
+c = time.time()  #꼭 함수 작동전에!! 시간 체크        
+print(fib(10))
+print(time.time()-c)  #함수 작동 후 현재시간-작동 직전 시간
+
+##ver.2(재귀함수 활용)
+def fib_k(k):
+    if k<2:
+        return k
+    return fib_k(k-1)+fib_k(k-2)
+
+def fib2(n):
+    return [fib_k(i) for i in range(n)]
+
+print(fib2(4))
+
+#6
+data = input("점수를 입력하세요: ")
+
+total = 0
+nums = data.split(' ')
+
+for x in nums:
+    total +=int(x)
+
+print(total/len(nums))
+
+#7
+dan = int(input("구구단을 출력할 숫자를 입력하세요(2~9): "))
+
+for i in range(9,0,-1):
+    print(dan * i, end = ' ')
+
+#8
+with open("abc.txt", "w", encoding="utf8") as f:
+    f.write("life is too short\nyou need python\n")
+
+with open("abc.txt", "r", encoding="utf8") as f:
+    body = f.read()
+    body = body.upper()
+
+with open("abc.txt", "w", encoding="utf8") as f:
+    f.write(body)
+
+with open("abc.txt", "r", encoding="utf8") as f:
+    print(f.read())
+
+#9
+with open("sample.txt", "w", encoding="utf8") as f:
+    f.write("70\n60\n55\n75\n95\n90\n80\n")
+
+nums = []
+with open("sample.txt", "r", encoding="utf8") as f:
+    for line in f:
+        nums.append(int(line))
+diff = max(nums) - min(nums)
+
+with open("result.txt","w",encoding="utf8") as f:
+    f.write(str(diff))  #text파일에 쓸땐 정수는 안됨. 문자열이여야함
+
+with open("result.txt","r",encoding="utf8") as f:
+    print(f.read())
+
+#10
+class Stats:
+    def __init__(self, nums):
+        self.nums = nums
+
+    def max(self):
+        return max(self.nums)
+
+    def min(self):
+        return min(self.nums)
+
+    def range(self):
+        return self.max() - self.min()
+    
+s1 = Stats([3, 9, 1, 7])
+s2 = Stats([20, 50, 40])
+print(s1.max(), s1.min(), s1.range())
+print(s2.max(), s2.min(), s2.range())
+
+#11
+A
+3
+mymod
+
+#12
+12
+
+#13
+def mark(s):
+    result = s[0]
+    for i in range(1,len(s)):
+        gap = abs(int(s[i]) - int(s[i-1])) #이 부분이 중요
+        if gap == 0:
+            result += "="
+        elif gap == 1:
+            result += "~"
+        result += s[i]
+    return result
+
+print(mark("1123559"))
+print(mark("9087"))
+
+#14
+def unzip(s):
+    result = ""
+    for i in range(0,len(s),2):
+        result += s[i] * int(s[i+1])
+    return result
+
+print(unzip("a3b2c6a1"))
+print(unzip("x1y1z2"))
+
+#15
+def unique(s):
+    return len(s) == len(set(s))
+
+print(unique("python"), unique("hello"), unique("0123456789"), unique("2026"))
+
+#16
+dic = {"1": "A", "5": "E", "8": "H", "9": "I", "12": "L", "14": "N", "15": "O", "16": "P", "20": "T", "25": "Y"}
+
+def decode(code):
+    words=[]
+    for word in code.split("  "):
+        text = ""
+        for c in word.split(" "):
+            text += dic[c]
+        words.append(text)
+    return " ".join(words)
+
+print(decode("8 5 12 12 15  16 25 20 8 15 14"))
+print(decode("15 14 5  12 9 14 5"))
+
+#17
+a..b
+a....b
+
+#18
+9
+
+#19
+import re
+
+data = """park 010-9999-9998
+kim 010-9909-7789
+lee 010-8789-7768"""
+
+print(re.sub(r"\d{3}-\d{4}-\d{4}",r"\1-####-\2",data))
+#마지막 라인 재확인 및 수정 필요.
+#20
+import re
+
+mails = ["park@naver.com", "kim@daum.net",
+         "lee@myhome.co.kr", "choi@company.org",
+         "han@com.kr"]
+
+for mail in mails:
+    if re.search(r"\.(com|net)$",mail):
+        print(mail)
