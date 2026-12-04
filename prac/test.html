@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 코딩면허시험 · 20문항 — [비솔]</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 파이썬 코딩면허시험 — 20문항 100점 · 영역별 진단">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c232c;--line:#2a323d;--ink:#e6edf3;--sub:#9aa7b4;--accent:#4fc0d0;--accent2:#7c9cff;--ok:#7ddc9a;--warn:#f2a06d;--gold:#f2c46d;--radius:16px;--mono:"JetBrains Mono",Consolas,"D2Coding",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Pretendard Variable","Pretendard",-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;padding:0 16px 80px}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--accent)}
+header{padding:44px 0 18px}
+.back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.86rem;margin-bottom:14px}
+.back:hover{color:var(--accent)}
+.eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.14em;color:var(--accent);border:1px solid rgba(79,192,208,.35);background:rgba(79,192,208,.08);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+h1{font-size:clamp(1.45rem,5vw,1.95rem);letter-spacing:-.02em;font-weight:800;line-height:1.3;margin:0}
+.lede{color:var(--sub);margin:8px 0 0;font-size:.98rem}
+/* 진행 막대 */
+.bar{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 -16px 18px}
+.bar .in{max-width:860px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:14px}
+.prog{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px;transition:width .3s}
+.pnum{font-size:.84rem;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pnum b{color:var(--ink)}
+.allbtn{font:inherit;font-size:.78rem;color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer}
+.allbtn:hover{color:var(--ink);border-color:var(--sub)}
+/* 안내 */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.how b{display:block;font-size:.88rem;margin-bottom:2px}
+.how span{font-size:.82rem;color:var(--sub);line-height:1.55;display:block}
+.how span b{display:inline;font-size:inherit;margin:0}
+.fig .cap code,.how code,.note code{font-family:var(--mono);font-size:.82em;background:var(--card2);color:#ffb86b;padding:1px 5px;border-radius:5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+.toc a{text-decoration:none;font-size:.82rem;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+.toc a:hover{color:var(--ink);border-color:var(--sub)}
+.toc a.done{color:var(--ok);border-color:rgba(125,220,154,.45)}
+.toc a.done::before{content:"✓";font-weight:800}
+/* 묶음 제목 */
+.grp{display:flex;align-items:baseline;gap:10px;margin:40px 0 12px}
+.grp h2{font-size:1.15rem;margin:0}
+.grp span{font-size:.84rem;color:var(--sub)}
+/* 문제 카드 */
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 16px;margin:12px 0;transition:border-color .2s}
+.q.done{border-color:rgba(125,220,154,.45)}
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font-family:var(--mono);font-weight:700;font-size:.88rem;color:var(--bg);background:var(--accent);border-radius:8px;padding:2px 8px}
+.q.done .qn{background:var(--ok)}
+.tag{font-size:.74rem;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.chk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--sub);cursor:pointer;user-select:none}
+.chk input{width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+.q p{margin:4px 0 10px;font-size:.98rem}
+.warnbox code,.ref .t,.q p code,.ans p code,.ans li code,td code{font-family:var(--mono);font-size:.84em;background:var(--card2);color:#ffb86b;padding:1px 5px;border-radius:5px}
+.lab{font-size:.74rem;letter-spacing:.06em;color:var(--sub);margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between}
+pre{position:relative;margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.6;font-family:var(--mono);font-size:.88rem;color:var(--ink)}
+pre.out{background:transparent;border-style:dashed;color:var(--ok)}
+pre .c{color:#6b7b8c}
+.copy{font:inherit;font-size:.72rem;color:var(--sub);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+details{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+details summary{cursor:pointer;list-style:none;padding:8px 12px;font-size:.86rem;font-weight:600;color:var(--sub);display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";transition:transform .15s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{color:var(--ink);border-bottom:1px solid var(--line)}
+details.hint summary{color:var(--gold)}
+details.ans summary{color:var(--accent)}
+.dbody{padding:12px 14px}
+.dbody p,.dbody li{font-size:.92rem;margin:6px 0}
+.dbody ul{padding-left:20px;margin:6px 0}
+.warnbox{border-left:3px solid var(--warn);background:rgba(242,160,109,.08);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.88rem;margin:10px 0 0}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--card);color:var(--sub);font-weight:600}
+td.y{color:var(--ok);font-weight:700}
+td.n{color:var(--warn);font-weight:700}
+/* 그림 공통 */
+.fig{margin:12px 0 4px;padding:18px 14px 14px;background:#0b0f14;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.fig .cap{text-align:center;font-size:.82rem;color:var(--sub);margin-top:12px;line-height:1.55}
+.row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.box{font-family:var(--mono);font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.box.hi{border-color:var(--accent);background:rgba(79,192,208,.1);color:var(--accent)}
+.box.ok{border-color:var(--ok);background:rgba(125,220,154,.08);color:var(--ok)}
+.box.no{border-color:var(--warn);background:rgba(242,160,109,.08);color:var(--warn)}
+.box.gold{border-color:var(--gold);background:rgba(242,196,109,.08);color:var(--gold)}
+.ar{color:var(--accent);font-size:1.15rem;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ar small{font-family:var(--mono);font-size:.72rem;font-weight:700;white-space:nowrap}
+/* 인덱스 자 */
+.ruler{display:inline-grid;grid-auto-flow:column;gap:3px;margin:0 auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cell .pi,.cell .ni{font-family:var(--mono);font-size:.66rem;color:var(--sub)}
+.cell .ni{color:#6b7b8c}
+.cell .ch{font-family:var(--mono);font-weight:700;font-size:1rem;width:30px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--card2);border:1px solid var(--line)}
+.cell.a .ch{background:rgba(79,192,208,.14);border-color:var(--accent);color:var(--accent)}
+.cell.b .ch{background:rgba(124,156,255,.14);border-color:var(--accent2);color:var(--accent2)}
+.cell.g .ch{background:rgba(242,196,109,.16);border-color:var(--gold);color:var(--gold)}
+.cell.x .ch{opacity:.5}
+.brk{display:flex;justify-content:center;gap:18px;margin-top:12px;flex-wrap:wrap}
+.brk span{font-family:var(--mono);font-size:.82rem;padding:3px 10px;border-radius:7px}
+.brk .a{color:var(--accent);background:rgba(79,192,208,.1)}
+.brk .b{color:var(--accent2);background:rgba(124,156,255,.1)}
+.brk .g{color:var(--gold);background:rgba(242,196,109,.1)}
+/* 참조 그림 */
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref .side{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.ref .t{font-size:.84rem;font-weight:700;margin-bottom:10px}
+.names{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.objs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mem{display:grid;grid-template-columns:auto 50px auto;align-items:center;justify-content:center;gap:0 6px}
+.mem svg{width:50px;height:100%;display:block}
+.lst{display:inline-flex;border:1px solid var(--accent2);border-radius:8px;overflow:hidden}
+.lst span{font-family:var(--mono);font-weight:700;padding:6px 10px;border-right:1px solid var(--line)}
+.lst span:last-child{border-right:0}
+.lst span.chg{background:rgba(242,196,109,.18);color:var(--gold)}
+/* 도전 */
+.ch-h{margin:52px 0 6px;padding:16px 18px;border-radius:var(--radius);border:1px solid rgba(124,156,255,.4);background:linear-gradient(135deg,rgba(124,156,255,.12),rgba(79,192,208,.06))}
+.ch-h h2{margin:0;font-size:1.2rem}
+.ch-h p{margin:4px 0 0;color:var(--sub);font-size:.9rem}
+.q.c .qn{background:var(--accent2)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.84rem;padding:7px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media (max-width:640px){.how{grid-template-columns:1fr}.ref{grid-template-columns:1fr}.cell .ch{width:22px;height:30px;font-size:.84rem}.q{padding:16px 14px 12px}}
+body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+pre{background:#f3f5f8;color:var(--ink)}
+pre.out{background:#fff;color:#116329}
+pre .c{color:#6a7786}
+.fig{background:#fafbfc}
+.bar{background:rgba(245,247,250,.94)}
+.fig .cap code,.how code,.note code,.note-in code,.warnbox code,.ref .t,.q p code,.ans p code,.ans li code,td code,.dbody code{color:#a8480a}
+.cell .ni{color:#8793a1}
+.qn{color:#fff}
+.toast{background:#1b2129;color:#fff}
+.ch-h{background:linear-gradient(135deg,rgba(59,91,219,.09),rgba(11,124,140,.05));border-color:rgba(59,91,219,.35)}
+/* === 끝 === */
+pre,code,.box,.ar small{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.note-in{border-left:3px solid var(--gold);background:rgba(242,196,109,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.9rem;margin:0 0 18px}
+.note-in b{color:var(--gold)}
+.note-in code{font-family:var(--mono);font-size:.82em;background:var(--card2);color:#a8480a;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<style>
+.ex-top{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.ex-top div{background:var(--card,#151a24);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.ex-top b{display:block;font-size:1.25rem}.ex-top span{font-size:.82rem;opacity:.75}
+.kind{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;border:1px solid rgba(255,255,255,.2)}
+.kind.g{background:rgba(255,196,87,.15);border-color:rgba(255,196,87,.5);color:#ffd27a}
+.diag{margin:34px 0 10px;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px;background:var(--card,#151a24)}
+.diag h2{margin:0 0 4px;font-size:1.25rem}
+.diag .sc{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.diag .sc b{font-size:2.4rem;line-height:1}.diag .verdict{font-weight:800;padding:4px 12px;border-radius:99px}
+.verdict.p{background:rgba(125,220,154,.18);color:#7ddc9a}.verdict.f{background:rgba(255,120,120,.16);color:#ff9a9a}.verdict.w{background:rgba(255,255,255,.08)}
+.drow{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.drow .nm{font-weight:700}.drow .nm small{display:block;font-weight:400;opacity:.65;font-size:.74rem}
+.dbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.dbar i{display:block;height:100%;background:#7ddc9a;width:0;transition:width .25s}
+.drow.bad .dbar i{background:#ffb457}.drow .ct{text-align:right;font-variant-numeric:tabular-nums}
+.drow .rv{grid-column:1/-1;font-size:.85rem;display:none}.drow.bad .rv{display:block}
+.drow .rv a{text-decoration:underline}
+@media(max-width:640px){.ex-top{grid-template-columns:repeat(2,1fr)}.drow{grid-template-columns:104px 1fr 44px}}
+</style>
+<div class="wrap">
+<header>
+  <a class="back" href="/class/">← 강의 자료실</a><br>
+  <span class="eyebrow">[비솔] 파이썬 코딩면허시험</span>
+  <h1>파이썬 코딩면허시험 — 20문항 · 100점</h1>
+  <p class="lede">지금까지 배운 파이썬을 스스로 점검하는 시험입니다. <b>어디를 아는지, 어디를 다시 봐야 하는지</b> 찾는 시험입니다. 채점하면 맨 아래에 영역별 진단이 나옵니다.</p>
+</header>
+
+<div class="ex-top">
+  <div><b>20문항</b><span>문항당 5점</span></div>
+  <div><b>50분</b><span>권장 시간</span></div>
+  <div><b>70점</b><span>합격선 (14문항)</span></div>
+  <div><b>6영역</b><span>영역별 진단</span></div>
+</div>
+
+<div class="bar"><div class="in">
+  <div class="prog"><i id="pbar"></i></div>
+  <span class="pnum"><b id="pdone">0</b> / <span id="ptot">20</span> 정답</span>
+  <button class="allbtn" id="reset" type="button">초기화</button>
+</div></div>
+
+<div class="how">
+  <div><b>① 시험 규칙</b><span>자료·검색·AI 없이 혼자 푼다. Colab 또는 VS Code에서 실행은 해도 된다. 모르는 문제는 넘어간다.</span></div>
+  <div><b>② 두 가지 문제</b><span><b>작성</b>: 코드를 직접 써서 실행 결과가 기대 출력과 같으면 정답. <b>예측</b>: 실행 전에 결과를 종이에 적고, 실행 결과와 같으면 정답.</span></div>
+  <div><b>③ 채점</b><span>맞힌 문제만 오른쪽 위 <b>정답</b>에 체크. 힌트를 보거나 찍어서 맞힌 것은 체크하지 않는다. 그래야 진단이 정확하다.</span></div>
+</div>
+
+<nav class="toc" id="toc"></nav>
+
+<div class="grp"><h2>자료형</h2><span>Q1 · Q2 · Q3 · Q4</span></div>
+
+<section class="q" id="q1" data-area="type" data-t="Q1 문자열 쪼개고 붙이기">
+  <div class="qh"><span class="qn">Q1</span><span class="tag">문자열 쪼개고 붙이기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>문자열의 <code>split</code> 과 <code>join</code> 을 사용해 날짜의 <code>-</code> 를 <code>/</code> 로 바꿔 출력하라. <code>replace</code> 는 쓰지 않는다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>date = "2026-12-03"
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">2026/12/03</pre>
+</section>
+
+<section class="q" id="q2" data-area="type" data-t="Q2 없는 키를 안전하게 꺼내기">
+  <div class="qh"><span class="qn">Q2</span><span class="tag">없는 키를 안전하게 꺼내기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>아래 코드는 <code>"귤"</code> 이라는 key 가 없어 오류가 난다. key 가 없을 때 <b>오류 대신 0</b> 을 얻도록 마지막 줄을 고쳐라. <code>if</code> 와 <code>try</code> 는 쓰지 않는다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>stock = {"사과": 3, "배": 5}
+print(stock["귤"])</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">0</pre>
+</section>
+
+<section class="q" id="q3" data-area="type" data-t="Q3 + 와 extend 의 차이">
+  <div class="qh"><span class="qn">Q3</span><span class="tag">+ 와 extend 의 차이</span><span class="kind g">예측</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><b>실행하기 전에</b> 두 줄의 출력을 종이에 적어라. 그다음 실행해서 비교한다. 둘 다 맞아야 정답이다.</p>
+  <div class="lab">코드 <button class="copy" type="button">복사</button></div>
+<pre>a = [1, 2, 3]
+b = a
+a = a + [4, 5]
+print(b)
+
+c = [1, 2, 3]
+d = c
+c.extend([4, 5])
+print(d)</pre>
+</section>
+
+<section class="q" id="q4" data-area="type" data-t="Q4 조건에 맞는 값만 더하기">
+  <div class="qh"><span class="qn">Q4</span><span class="tag">조건에 맞는 값만 더하기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>다음은 B학급 학생의 점수다. <b>60점 이상</b>인 점수의 총합을 구해 출력하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>B = [45, 80, 59, 60, 92, 30, 71, 100, 15, 66]
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">469</pre>
+</section>
+
+<div class="grp"><h2>제어문 · 함수</h2><span>Q5 · Q6 · Q7</span></div>
+
+<section class="q" id="q5" data-area="flow" data-t="Q5 피보나치 함수">
+  <div class="qh"><span class="qn">Q5</span><span class="tag">피보나치 함수</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>첫째 항이 0, 둘째 항이 1 이고 그다음부터는 앞의 두 항을 더한 값인 수열이 피보나치 수열이다(0, 1, 1, 2, 3, 5 …). 정수 n 을 받아 <b>앞에서부터 n 개</b>를 리스트로 돌려주는 함수 <code>fib(n)</code> 을 작성하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre># 여기에 fib 함수를 작성
+
+print(fib(10))
+print(fib(1))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+[0]</pre>
+</section>
+
+<section class="q" id="q6" data-area="flow" data-t="Q6 입력받은 숫자의 평균">
+  <div class="qh"><span class="qn">Q6</span><span class="tag">입력받은 숫자의 평균</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>사용자에게 숫자를 <b>공백으로 구분해</b> 입력받아 <b>평균</b>을 출력하는 프로그램을 작성하라. 기대 출력은 <code>80 90 65 73</code> 을 입력했을 때다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>data = input("점수를 입력하세요: ")
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">77.0</pre>
+</section>
+
+<section class="q" id="q7" data-area="flow" data-t="Q7 한 줄 구구단">
+  <div class="qh"><span class="qn">Q7</span><span class="tag">한 줄 구구단</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>2~9 중 하나를 입력받아 그 단을 <b>거꾸로(×9 부터 ×1 까지) 한 줄로</b> 출력하는 프로그램을 작성하라. 기대 출력은 <code>7</code> 을 입력했을 때다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>dan = int(input("구구단을 출력할 숫자를 입력하세요(2~9): "))
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">63 56 49 42 35 28 21 14 7</pre>
+</section>
+
+<div class="grp"><h2>파일</h2><span>Q8 · Q9</span></div>
+
+<section class="q" id="q8" data-area="file" data-t="Q8 대문자로 바꿔 저장">
+  <div class="qh"><span class="qn">Q8</span><span class="tag">대문자로 바꿔 저장</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><code>abc.txt</code> 의 내용을 모두 <b>대문자</b>로 바꿔 <b>같은 파일</b>에 다시 저장하라. 시작 코드는 연습용 파일을 만든다. 기대 출력은 저장한 뒤 파일을 다시 읽어 출력한 것이다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>with open("abc.txt", "w", encoding="utf8") as f:
+    f.write("life is too short\nyou need python\n")
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">LIFE IS TOO SHORT
+YOU NEED PYTHON</pre>
+</section>
+
+<section class="q" id="q9" data-area="file" data-t="Q9 최고점과 최저점의 차이">
+  <div class="qh"><span class="qn">Q9</span><span class="tag">최고점과 최저점의 차이</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><code>sample.txt</code> 에 한 줄에 하나씩 점수가 있다. 모두 읽어 <b>최고점 − 최저점</b>을 구한 뒤 <code>result.txt</code> 에 쓰는 프로그램을 작성하라. 기대 출력은 result.txt 를 읽어 출력한 것이다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>with open("sample.txt", "w", encoding="utf8") as f:
+    f.write("70\n60\n55\n75\n95\n90\n80\n")
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">40</pre>
+</section>
+
+<div class="grp"><h2>클래스 · 모듈 · 예외</h2><span>Q10 · Q11 · Q12</span></div>
+
+<section class="q" id="q10" data-area="oop" data-t="Q10 최댓값과 최솟값을 구하는 클래스">
+  <div class="qh"><span class="qn">Q10</span><span class="tag">최댓값과 최솟값을 구하는 클래스</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>아래 코드가 기대 출력대로 동작하도록 클래스 <code>Stats</code> 를 작성하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre># 여기에 Stats 클래스를 작성
+
+s1 = Stats([3, 9, 1, 7])
+s2 = Stats([20, 50, 40])
+print(s1.max(), s1.min(), s1.range())
+print(s2.max(), s2.min(), s2.range())</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">9 1 8
+50 20 30</pre>
+</section>
+
+<section class="q" id="q11" data-area="oop" data-t="Q11 import 할 때 실행되는 것">
+  <div class="qh"><span class="qn">Q11</span><span class="tag">import 할 때 실행되는 것</span><span class="kind g">예측</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><code>mymod.py</code> 가 아래와 같을 때, 다른 파일에서 그 아래의 코드를 실행했다. <b>실행하기 전에</b> 출력을 종이에 적어라. (시작 코드의 윗부분은 mymod.py 를 만드는 코드다.)</p>
+  <div class="lab">코드 <button class="copy" type="button">복사</button></div>
+<pre>with open("mymod.py", "w", encoding="utf8") as f:
+    f.write("""
+def add(a, b):
+    return a + b
+
+print("A")
+if __name__ == "__main__":
+    print("B")
+""")
+
+import sys
+sys.path.insert(0, ".")
+
+import mymod
+print(mymod.add(1, 2))
+print(mymod.__name__)</pre>
+</section>
+
+<section class="q" id="q12" data-area="oop" data-t="Q12 예외 처리의 흐름">
+  <div class="qh"><span class="qn">Q12</span><span class="tag">예외 처리의 흐름</span><span class="kind g">예측</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><b>실행하기 전에</b> 출력될 숫자를 종이에 적어라. 그다음 실행해서 비교한다.</p>
+  <div class="lab">코드 <button class="copy" type="button">복사</button></div>
+<pre>result = 0
+try:
+    int("abc")
+    [1, 2][5]
+    10 / 0
+except ZeroDivisionError:
+    result += 1
+except ValueError:
+    result += 2
+except IndexError:
+    result += 3
+finally:
+    result += 10
+print(result)</pre>
+</section>
+
+<div class="grp"><h2>종합 문제 해결</h2><span>Q13 · Q14 · Q15 · Q16</span></div>
+
+<section class="q" id="q13" data-area="solve" data-t="Q13 같은 숫자 사이에 = 넣기">
+  <div class="qh"><span class="qn">Q13</span><span class="tag">같은 숫자 사이에 = 넣기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>숫자로 된 문자열에서 <b>같은 숫자가 연달아</b> 나오면 그 사이에 <code>=</code> 를, <b>1 차이 나는 숫자가 연달아</b> 나오면 <code>~</code> 를 넣는 함수 <code>mark(s)</code> 를 작성하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre># 여기에 mark 함수를 작성
+
+print(mark("1123559"))
+print(mark("9087"))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">1=1~2~35=59
+908~7</pre>
+</section>
+
+<section class="q" id="q14" data-area="solve" data-t="Q14 압축 풀기">
+  <div class="qh"><span class="qn">Q14</span><span class="tag">압축 풀기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><code>글자 + 횟수(한 자리)</code> 로 압축된 문자열을 원래대로 푸는 함수 <code>unzip(s)</code> 를 작성하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre># 여기에 unzip 함수를 작성
+
+print(unzip("a3b2c6a1"))
+print(unzip("x1y1z2"))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">aaabbcccccca
+xyzz</pre>
+</section>
+
+<section class="q" id="q15" data-area="solve" data-t="Q15 겹치는 글자가 있는가">
+  <div class="qh"><span class="qn">Q15</span><span class="tag">겹치는 글자가 있는가</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>문자열을 받아 <b>모든 글자가 서로 다르면</b> True, 겹치는 글자가 하나라도 있으면 False 를 돌려주는 함수 <code>unique(s)</code> 를 작성하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre># 여기에 unique 함수를 작성
+
+print(unique("python"), unique("hello"), unique("0123456789"), unique("2026"))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">True False True False</pre>
+</section>
+
+<section class="q" id="q16" data-area="solve" data-t="Q16 암호 해독">
+  <div class="qh"><span class="qn">Q16</span><span class="tag">암호 해독</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>숫자 암호를 표(딕셔너리)로 해독해 영어 문장으로 출력하는 함수 <code>decode(code)</code> 를 작성하라. <b>글자 사이는 공백 1개, 단어 사이는 공백 2개</b>다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>dic = {"1": "A", "5": "E", "8": "H", "9": "I", "12": "L", "14": "N", "15": "O", "16": "P", "20": "T", "25": "Y"}
+
+# 여기에 decode 함수를 작성
+
+print(decode("8 5 12 12 15  16 25 20 8 15 14"))
+print(decode("15 14 5  12 9 14 5"))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">HELLO PYTHON
+ONE LINE</pre>
+</section>
+
+<div class="grp"><h2>정규표현식</h2><span>Q17 · Q18 · Q19 · Q20</span></div>
+
+<section class="q" id="q17" data-area="regex" data-t="Q17 메타 문자 읽기">
+  <div class="qh"><span class="qn">Q17</span><span class="tag">메타 문자 읽기</span><span class="kind g">예측</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><b>실행하기 전에</b> 정규식 <code>a[.]{2,}b</code> 와 <b>전체가</b> 맞는 문자열을 골라 종이에 적어라. 그다음 실행해서 비교한다.</p>
+  <div class="lab">코드 <button class="copy" type="button">복사</button></div>
+<pre>import re
+
+words = ["a.b", "a..b", "axxb", "a....b", "a..bb"]
+for w in words:
+    if re.fullmatch(r"a[.]{2,}b", w):
+        print(w)</pre>
+</section>
+
+<section class="q" id="q18" data-area="regex" data-t="Q18 search 가 찾는 것">
+  <div class="qh"><span class="qn">Q18</span><span class="tag">search 가 찾는 것</span><span class="kind g">예측</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p><b>실행하기 전에</b> 출력될 숫자를 종이에 적어라. 그다음 실행해서 비교한다.</p>
+  <div class="lab">코드 <button class="copy" type="button">복사</button></div>
+<pre>import re
+
+p = re.compile(r"\d+")
+m = p.search("py 314 ok 99")
+print(m.start() + m.end())</pre>
+</section>
+
+<section class="q" id="q19" data-area="regex" data-t="Q19 그룹으로 가운데 가리기">
+  <div class="qh"><span class="qn">Q19</span><span class="tag">그룹으로 가운데 가리기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>아래 글에서 전화번호의 <b>가운데 4자리</b>를 <code>####</code> 로 바꿔 출력하는 프로그램을 정규식으로 작성하라. 이름과 앞·뒤 번호는 그대로 둔다.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>data = """park 010-9999-9998
+kim 010-9909-7789
+lee 010-8789-7768"""
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">park 010-####-9998
+kim 010-####-7789
+lee 010-####-7768</pre>
+</section>
+
+<section class="q" id="q20" data-area="regex" data-t="Q20 .com 과 .net 만 고르기">
+  <div class="qh"><span class="qn">Q20</span><span class="tag">.com 과 .net 만 고르기</span><span class="kind">작성</span><label class="chk"><input type="checkbox">정답</label></div>
+  <p>이메일 주소 중 <b><code>.com</code> 또는 <code>.net</code> 으로 끝나는 것만</b> 출력하는 프로그램을 정규식으로 작성하라.</p>
+  <div class="lab">주어진 코드 <button class="copy" type="button">복사</button></div>
+<pre>mails = ["park@naver.com", "kim@daum.net", "lee@myhome.co.kr", "choi@company.org", "han@com.kr"]
+</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">park@naver.com
+kim@daum.net</pre>
+</section>
+
+<div class="diag" id="diag">
+  <h2>📋 내 진단 결과</h2>
+  <div class="sc"><b id="dscore">0</b><span>/ 100점</span><span class="verdict w" id="dverdict">채점 전</span></div>
+  <div class="drow" data-area="type" data-n="4">
+    <span class="nm">자료형<small>Q1~Q4</small></span><span class="dbar"><i></i></span><span class="ct">0 / 4</span>
+    <span class="rv">→ 다시 볼 곳: <a href="/class/bisol/py-1/">PART 1~4 정리</a> · <a href="/class/bisol/python-1/">실습 1</a></span>
+  </div>
+  <div class="drow" data-area="flow" data-n="3">
+    <span class="nm">제어문 · 함수<small>Q5~Q7</small></span><span class="dbar"><i></i></span><span class="ct">0 / 3</span>
+    <span class="rv">→ 다시 볼 곳: <a href="/class/bisol/py-2/">PART 5~7 정리</a> · <a href="/class/bisol/python-2/">실습 2</a> · <a href="/class/bisol/python-3/">실습 3</a></span>
+  </div>
+  <div class="drow" data-area="file" data-n="2">
+    <span class="nm">파일<small>Q8~Q9</small></span><span class="dbar"><i></i></span><span class="ct">0 / 2</span>
+    <span class="rv">→ 다시 볼 곳: <a href="/class/bisol/py-3/">PART 8~10 정리 (2 파일 · 3 with)</a> · <a href="/class/bisol/python-3/">실습 3</a></span>
+  </div>
+  <div class="drow" data-area="oop" data-n="3">
+    <span class="nm">클래스 · 모듈 · 예외<small>Q10~Q12</small></span><span class="dbar"><i></i></span><span class="ct">0 / 3</span>
+    <span class="rv">→ 다시 볼 곳: <a href="/class/bisol/py-3/">PART 8~10 정리 (5 클래스 · 15 예외 · 17 모듈)</a> · <a href="/class/bisol/python-4/">실습 4</a></span>
+  </div>
+  <div class="drow" data-area="solve" data-n="4">
+    <span class="nm">종합 문제 해결<small>Q13~Q16</small></span><span class="dbar"><i></i></span><span class="ct">0 / 4</span>
+    <span class="rv">→ 다시 볼 곳: <a href="/class/bisol/python-5/">실습 5 · 프로그램 만들기</a> · <a href="/class/bisol/python-2/">실습 2</a></span>
+  </div>
+  <div class="drow" data-area="regex" data-n="4">
+    <span class="nm">정규표현식<small>Q17~Q20</small></span><span class="dbar"><i></i></span><span class="ct">0 / 4</span>
+    <span class="rv">→ 다시 볼 곳: <a href="/class/bisol/python-6/">실습 6 · 정규표현식</a></span>
+  </div>
+  <p style="font-size:.82rem;opacity:.7;margin:14px 0 0">틀린 문제가 있는 영역에만 "다시 볼 곳"이 나타납니다. 점수는 이 브라우저에만 저장됩니다.</p>
+</div>
+
+<footer>출제 기준: 점프 투 파이썬 코딩면허시험 20제의 20개 능력을 같은 순서로 다루되, 문제와 데이터는 새로 만듦(난이도는 원본 수준) · 모든 코드는 Python 3.14에서 실행해 확인 · © AllThatAI · 이석창</footer>
+</div>
+<div class="toast" id="toast">복사했습니다</div>
+<script>
+(function(){
+  // 복사
+  var toast = document.getElementById("toast");
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pre = b.parentNode.nextElementSibling;
+      var t = pre.textContent;
+      var done = function(){ toast.style.opacity = 1; setTimeout(function(){ toast.style.opacity = 0; }, 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){});
+      else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+    });
+  });
+  // 진행 상황 (이 브라우저에만 저장)
+  var KEY = "bisol-pyexam", st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  var qs = document.querySelectorAll("section.q"), toc = document.getElementById("toc");
+  document.getElementById("ptot").textContent = qs.length;
+  toc.innerHTML = Array.prototype.map.call(qs, function(q){ return '<a href="#' + q.id + '" data-id="' + q.id + '">' + q.dataset.t + '</a>'; }).join("");
+  function paint(){
+    var n = 0;
+    qs.forEach(function(q){
+      var on = !!st[q.id]; if (on) n++;
+      q.classList.toggle("done", on); q.querySelector(".chk input").checked = on;
+      toc.querySelector('[data-id="' + q.id + '"]').classList.toggle("done", on);
+    });
+    document.getElementById("pdone").textContent = n;
+    document.getElementById("pbar").style.width = (n / qs.length * 100) + "%";
+  }
+  qs.forEach(function(q){
+    q.querySelector(".chk input").addEventListener("change", function(e){
+      st[q.id] = e.target.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) {} paint();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!confirm("채점을 모두 지울까요?")) return;
+    st = {}; try { localStorage.removeItem(KEY); } catch (x) {} paint();
+  });
+  paint();
+})();
+</script>
+<script>
+(function(){
+  var PT = 5;
+  function diag(){
+    var tot = 0, all = 0;
+    document.querySelectorAll(".drow").forEach(function(r){
+      var qs = document.querySelectorAll('section.q[data-area="' + r.dataset.area + '"]'), n = 0;
+      qs.forEach(function(q){ if (q.querySelector(".chk input").checked) n++; });
+      tot += n; all += qs.length;
+      r.querySelector(".dbar i").style.width = (n / qs.length * 100) + "%";
+      r.querySelector(".ct").textContent = n + " / " + qs.length;
+      r.classList.toggle("bad", tot_started() && n < qs.length);
+    });
+    var s = tot * PT, v = document.getElementById("dverdict");
+    document.getElementById("dscore").textContent = s;
+    v.className = "verdict " + (tot === 0 ? "w" : s >= 70 ? "p" : "f");
+    v.textContent = tot === 0 ? "채점 전" : s >= 70 ? "합격 🎉" : "불합격 · 아래 영역부터 복습";
+  }
+  function tot_started(){ return document.querySelectorAll("section.q .chk input:checked").length > 0; }
+  document.addEventListener("change", function(){ setTimeout(diag, 0); });
+  document.getElementById("reset").addEventListener("click", function(){ setTimeout(diag, 50); });
+  setTimeout(diag, 0);
+})();
+</script>
+</body>
+</html>
