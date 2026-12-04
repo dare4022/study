@@ -1,0 +1,21 @@
+#1
+date = "2026-12-03"
+print ("/".join(date.split("-")))
+
+#2
+stock = {"사과": 3, "배": 5}
+print(stock.get("귤",0))
+
+#3
+b= 1,2,3
+d= 1,2,3,4,5 
+
+#4
+B = [45, 80, 59, 60, 92, 30, 71, 100, 15, 66]
+result = 0
+
+for n in B:
+    if n >= 60:
+        result += n
+    continue
+print(result)
