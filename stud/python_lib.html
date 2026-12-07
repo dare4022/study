@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 라이브러리 정리 — [비솔] 수업 정리</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 수업 정리 — 파이썬 라이브러리 정리 (2026.12.04)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root{--bg:#0f1419;--card:#171d25;--card2:#1e2630;--line:#2b3440;--ink:#e8edf2;--body:#cfd8e1;--sub:#93a1b0;--accent:#5ccfe0;--accent2:#8fb0ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--body);font-size:17px;line-height:1.8;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  .wrap{max-width:740px;margin:0 auto}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.88rem;margin-bottom:22px}
+  .back:hover{color:var(--accent)}
+  .eyebrow{display:block;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:8px}
+  header h1{font-size:clamp(1.7rem,6vw,2.2rem);letter-spacing:-.03em;font-weight:800;line-height:1.3;margin:0;color:var(--ink)}
+  .who{margin:10px 0 0;color:var(--sub);font-size:1rem}
+  .legend{margin:14px 0 0;color:var(--sub);font-size:.85rem}
+  main h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);margin:72px 0 0;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+  h2{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);margin:56px 0 14px}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:34px 0 10px}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--sub)}
+  b,strong{color:var(--ink);font-weight:700}
+  a{color:var(--accent);text-underline-offset:3px}
+  pre{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.7;margin:14px 0}
+  code{font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:.86em;background:var(--card2);color:#a5e3ee;padding:2px 6px;border-radius:6px;word-break:break-all}
+  pre code{background:none;padding:0;color:var(--ink);font-size:.88rem;word-break:normal;white-space:pre}
+  blockquote{background:var(--card);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;margin:28px 0 8px;padding:16px 20px;color:var(--ink)}
+  .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.65}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:var(--card);color:var(--sub);font-size:.84rem;font-weight:600;white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  .tag{font-size:.9rem;color:var(--sub);line-height:1.7}
+  .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem}
+  .nav a{text-decoration:none;font-weight:600}
+  footer{margin-top:28px;color:var(--sub);font-size:.82rem}
+  @media (max-width:520px){body{font-size:16px;padding:0 16px 64px}th,td{padding:9px 11px}td:first-child{white-space:normal}}
+  body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+  .fig{margin:20px 0;padding:24px 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .fig figcaption{margin-top:16px;text-align:center;font-size:.86rem;color:var(--sub);line-height:1.6}
+  .c0{--c:#93a1b0;--cb:rgba(147,161,176,.10)} .c1{--c:#5ccfe0;--cb:rgba(92,207,224,.10)} .c2{--c:#8fb0ff;--cb:rgba(143,176,255,.10)}
+  .c3{--c:#7ddc9a;--cb:rgba(125,220,154,.10)} .c4{--c:#f2c46d;--cb:rgba(242,196,109,.10)}
+  .seg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:150px}
+  .chip code{font-size:1.02rem;font-weight:700;padding:9px 13px;border-radius:9px;color:var(--c);background:var(--cb);border:1px solid var(--c);word-break:normal;white-space:nowrap}
+  .chip span{font-size:.78rem;line-height:1.45;color:var(--sub);text-align:center}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+  .fork{display:grid;gap:10px}
+  .fork .flow{justify-content:flex-start;flex-wrap:nowrap}
+  .node{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 16px;text-align:center;min-width:104px}
+  .node b{display:block;font-size:.95rem;color:var(--ink);font-family:inherit}
+  .node small{display:block;font-size:.78rem;color:var(--sub);line-height:1.5;margin-top:2px}
+  .node small code{font-size:.74rem;background:none;padding:0;white-space:nowrap}
+  .node.hl{border-color:var(--accent);background:rgba(92,207,224,.08)}
+  .node.file{border-style:dashed}
+  .node.warn{border-color:#f2a06d}
+  .arr{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--accent);min-width:34px}
+  .arr small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .arr i{font-style:normal;font-size:1.3rem}
+  .arr.wide small{font-family:inherit;font-weight:600}
+  .rowlab{font-size:.86rem;color:var(--sub);margin-bottom:10px;text-align:center}
+  .stack{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;gap:14px;padding:13px 16px;background:var(--cb);border-left:4px solid var(--c);border-bottom:1px solid var(--line)}
+  .bar:last-child{border-bottom:0}
+  .bar b{flex:none;min-width:104px;color:var(--c);font-size:.95rem}
+  .bar span{font-size:.84rem;color:var(--sub);line-height:1.5}
+  .bar.gap{justify-content:center;border-left:4px solid transparent;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(147,161,176,.07) 8px 16px);padding:20px 16px}
+  .memwrap{display:flex;gap:12px;max-width:600px;margin:0 auto}
+  .memwrap .stack{flex:1;margin:0}
+  .addr{display:flex;flex-direction:column;justify-content:space-between;font-size:.74rem;color:var(--sub);white-space:nowrap;padding:12px 0;border-right:1px dashed var(--line);padding-right:10px}
+  .perm{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pg{border:1px solid var(--c);background:var(--cb);border-radius:12px;padding:12px 14px;text-align:center;min-width:132px}
+  .pg-h{font-size:.84rem;font-weight:700;color:var(--c);margin-bottom:10px}
+  .bits{display:flex;justify-content:center;gap:6px}
+  .bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bit code{font-size:1.05rem;font-weight:700;width:34px;padding:6px 0;text-align:center;background:var(--bg);color:var(--ink)}
+  .bit span{font-size:.78rem;color:var(--sub)}
+  .pg-sum{margin-top:10px;font-size:.84rem;color:var(--sub)}
+  .pg-sum b{font-size:1.25rem;color:var(--c);margin-left:2px}
+  .chip.wide{max-width:100%}
+  .chip.wide code{white-space:normal;word-break:break-all;text-align:center}
+  @media (max-width:520px){.fig{padding:20px 12px 14px}.bar{flex-direction:column;gap:2px}.addr{display:none}.flow,.fork .flow{flex-direction:column;flex-wrap:nowrap}.fork{grid-template-columns:1fr 1fr;align-items:start}.arr{flex-direction:row;gap:6px}.arr i{transform:rotate(90deg)}.node{min-width:150px}.fork .node{min-width:0}}
+
+  .stepn{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--accent);color:#0d1117;font-size:.74rem;font-weight:800;margin-right:6px;text-align:center}
+  .chip span b{color:var(--c);font-family:"JetBrains Mono",Consolas,monospace;font-size:.9rem}
+  .hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .hubs .pg{min-width:0}
+  .hubs .pg p{margin:0;font-size:.8rem;line-height:1.55;color:var(--sub)}
+  .rowlab code{font-size:.84rem}
+  .flow.tight{flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .tight .node{flex:1 1 0;min-width:0;padding:11px 8px}
+  .tight .node b{font-size:.86rem}
+  .tight .node small{font-size:.72rem}
+  .tight .node small code{white-space:normal}
+  .tight .arr{min-width:20px;justify-content:center}
+  .tight .arr small{font-size:.68rem}
+  .tight .stepn{margin-right:4px}
+
+  .arr.back{color:#f2a06d}
+  .node.ghost{opacity:.35}
+  .tight .arr small{white-space:normal;text-align:center;line-height:1.25}
+  .choose{display:grid;grid-template-columns:1fr auto 1.2fr;gap:10px 12px;align-items:center;max-width:640px;margin:0 auto}
+  .choose .q{font-size:.9rem;font-weight:700;color:var(--ink)}
+  .choose .a{font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+  .choose .a.yes::after{content:" →"}
+  .stack.cf{max-width:600px}
+  .stack.cf .bar b{font-family:"JetBrains Mono",Consolas,monospace;font-size:.84rem;min-width:250px}
+  @media (max-width:520px){.choose{grid-template-columns:1fr}.stack.cf .bar b{min-width:0}}
+
+  .hubs .pg p b{color:var(--ink);font-weight:700}
+  .tight .node small code{word-break:keep-all;overflow-wrap:normal}
+
+  .hubs .pg p code{font-size:.92rem;font-weight:700;background:none;color:var(--ink)}
+  .kwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .kwg .pg{min-width:0;text-align:left}
+  .kwg .pg p,.perm .pg p{margin:0;line-height:2}
+  .kwg .pg code,.perm .pg code{display:inline-block;margin:0 2px;font-size:.84rem;padding:1px 7px;border-radius:6px;background:var(--bg);color:var(--c);border:1px solid var(--line);white-space:nowrap}
+  .dots{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .dg{display:flex;gap:6px;padding:8px 10px;border:1px dashed var(--accent);border-radius:10px}
+  .dg i{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+  .dg.rest{border-color:#f2c46d}
+  .dg.rest i{background:#f2c46d}
+
+  .cells{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+  .cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cl small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.72rem;color:var(--sub);line-height:1.2}
+  .cl b{min-width:36px;height:36px;line-height:34px;padding:0 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-family:"JetBrains Mono",Consolas,monospace;font-size:.95rem;font-weight:700}
+  .cells.w .cl b{padding:0 12px;font-family:inherit;font-size:.9rem}
+  .cl.on b{border-color:var(--accent);background:var(--accent);color:#fff}
+  .cl.off b{opacity:.38}
+  .cl.stop b{border-color:#cf222e;color:#cf222e;background:rgba(207,34,46,.07)}
+  .cl.skip b{border-style:dashed;border-color:#b85300;color:#b85300;background:none;text-decoration:line-through}
+  .crow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;max-width:660px;margin:0 auto}
+  .cr-l code{display:inline-block;font-size:.84rem;font-weight:700;white-space:nowrap;background:var(--card2);color:var(--ink)}
+  .cr-l small{display:block;margin-top:3px;font-size:.76rem;color:var(--sub);line-height:1.4}
+  .crow .cells{justify-content:flex-start}
+  .perm.sm .pg p{font-size:.84rem;color:var(--sub)}
+  .fig figcaption code{white-space:nowrap}
+  .down{text-align:center;font-size:1.3rem;color:var(--accent);margin:8px 0 6px}
+  .rowlab b{color:var(--accent)}
+  .hubs .pg .cells{margin:4px 0 10px}
+  .hubs .pg .cl b{min-width:26px;height:28px;line-height:26px;font-size:.84rem}
+  .hubs .pg-h code,.pg-h code{background:none;padding:0;color:inherit;font-size:.9rem}
+  .pg p u{text-decoration:none;font-weight:700;color:#b85300}
+  .stack.ind .bar b{min-width:230px;white-space:pre}
+  .stack.ind .bar b i{font-style:normal;opacity:.45}
+  @media (max-width:520px){.crow{grid-template-columns:1fr;gap:6px}.cr-r{margin-bottom:10px}.cl b{min-width:26px;height:30px;line-height:28px;font-size:.82rem}.cells.w .cl b{padding:0 8px}.stack.ind .bar b{min-width:0}.cells{gap:3px}.crow .cl b{min-width:24px;padding:0 2px}.crow .cells.w .cl b{padding:0 8px}.hubs .pg .cells{flex-wrap:nowrap}.hubs .pg .cl b{min-width:21px;padding:0}.fork.one{grid-template-columns:1fr}.fork.one .flow{flex-direction:row;gap:6px}.fork.one .arr i{transform:none}.fork.one .node{min-width:0;padding:9px 10px}.fork.one .node b code{font-size:.78rem}}
+  .bar span code{white-space:nowrap}
+
+  .hubs .pg .cells.w .cl b{min-width:0;padding:0 9px;font-size:.8rem;white-space:nowrap}
+  .stack.f8 .bar b{white-space:pre-wrap;min-width:170px}
+  .stack.f8.col .bar{flex-direction:column;gap:2px}
+  .stack.f8.col .bar b{min-width:0}
+  .fork.f8 .arr small{font-family:inherit;font-weight:400;font-size:.72rem}
+  @media (min-width:521px){.fork.f8 .node{min-width:190px}.fork.f8 .arr{min-width:96px;justify-content:center}}
+  @media (max-width:520px){.hubs.f8{grid-template-columns:1fr}.fork.f8 .node b code{white-space:nowrap;font-size:.76rem}.fork.f8:not(.one) .node{width:100%;min-width:0;padding:10px 8px}.fork.f8:not(.one) .node b code{white-space:normal;word-break:keep-all}.fork.f8:not(.one) .node b{font-size:.86rem}.hubs .pg .cells.w{flex-wrap:wrap}.stack.f8 .bar b{min-width:0}.fork.f8 .arr small{display:none}}
+
+  .seg .chip span:empty{display:none}
+  @media (max-width:520px){.fork.f8.one .node b code{white-space:normal;word-break:break-all}}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+code{color:#0a6b79}
+pre code{color:var(--ink)}
+.c0{--c:#5a6675;--cb:rgba(90,102,117,.08)} .c1{--c:#0b7c8c;--cb:rgba(11,124,140,.08)} .c2{--c:#3b5bdb;--cb:rgba(59,91,219,.07)}
+.c3{--c:#1a7f37;--cb:rgba(26,127,55,.08)} .c4{--c:#8a6100;--cb:rgba(138,97,0,.09)}
+.node.hl{background:rgba(11,124,140,.07)}
+.node.warn{border-color:#d9772b}
+.arr.back{color:#b85300}
+.stepn{color:#fff}
+.dg.rest{border-color:#c28a00}
+.dg.rest i{background:#d9a514}
+/* === 끝 === */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/class/">← 강의 자료실</a><br>
+    <span class="eyebrow">[비솔] 수업 정리 · 2026.12.04</span>
+    <h1>파이썬 라이브러리 정리</h1>
+    <p class="who">고르기 · 설치하기 · 사용하기 (슬라이드 98쪽 · Colab 노트북 ①~④) · 스택 · 큐 · 재귀 함수</p>
+    <p class="legend">➕ 슬라이드에 없는 추가 내용 · ✅ WSL Ubuntu · Python 3.14 · uv 에서 실행해 확인한 내용</p>
+  </header>
+  <main>
+<blockquote>
+💡 <b>한 줄 요약</b> — 남이 만든 코드(라이브러리)를 <b>고르고 · 설치하고 · 불러 쓰는</b> 하루였다. 설치는 "어느 파이썬에 넣느냐"의 문제이고, 그 답이 가상환경이다. 도구는 uv 하나로 정리했고, 환경이 복잡하면 Colab 으로 같은 실습을 했다.
+</blockquote>
+
+
+
+<h2> 오늘 칠판 — 두 장</h2>
+<!--FIG:BOARD1-->
+<div class="tw"><table>
+  <tr><th>칠판 ①</th><th>뜻</th></tr>
+  <tr><td>스택 : 엘리베이터 ⇒ 함수의 구조</td><td>나중에 들어간 것이 먼저 나온다. 함수 호출이 쌓이는 방식이다 (→ 1번)</td></tr>
+  <tr><td>큐 : 대기, 예약, 수강신청</td><td>먼저 온 것이 먼저 나간다 (→ 1번)</td></tr>
+  <tr><td>재귀함수</td><td>자기가 자기를 호출하는 함수 (→ 1번)</td></tr>
+  <tr><td>colab : gpu, 바로 시각화 가능, 설치 x, 리눅스(우분투)</td><td>브라우저에서 쓰는 노트북. 작업 폴더는 <code>/content</code> (→ 11번)</td></tr>
+  <tr><td><code>sudo apt install unzip</code> · <code>unzip 압축파일명</code></td><td>압축 풀기 (→ 5번)</td></tr>
+  <tr><td><code>sudo pip install pandas</code></td><td>이렇게 쓰면 안 된다. 가상환경을 만들고 <code>uv add pandas</code> 로 설치한다 (→ 6번)</td></tr>
+  <tr><td>가상환경 &gt; 파이썬</td><td>가상환경 하나 안에 파이썬 하나와 그 환경의 라이브러리가 들어 있다 (→ 6번)</td></tr>
+  <tr><td>파이썬 : venv / uv : rust 기반, 가볍고 빠르다 / miniconda · anaconda : 수학 · 과학 · cuda</td><td>환경 도구 세 갈래 (→ 7번)</td></tr>
+</table></div>
+<!--/FIG-->
+<!--FIG:BOARD2-->
+<div class="tw"><table>
+  <tr><th>칠판 ② Flask 서버 켜기</th><th>리눅스(WSL)</th><th>윈도우</th></tr>
+  <tr><td>1</td><td>코드 복사 (<code>server.py</code>)</td><td>코드 복사 (<code>server.py</code>)</td></tr>
+  <tr><td>2</td><td><code>uv add flask</code></td><td><code>pip install flask</code></td></tr>
+  <tr><td>3</td><td><code>uv run server.py</code> — 포트 5000</td><td><code>python server.py</code> — 포트 5001</td></tr>
+  <tr><td>접속</td><td colspan="2"><code>ip:포트번호/login</code> (예: <code>192.168.20.65:5000</code>) → 실제로는 바로 안 됐다 (→ 12번)</td></tr>
+</table></div>
+<!--/FIG-->
+
+<!-- ============================================================ -->
+<h1>어제에서 이어서</h1>
+
+<h2>1. 스택 · 큐 · 재귀 함수 ➕</h2>
+<p>어제 피보나치에서 본 스택을, 큐와 나란히 놓고 다시 봤다.</p>
+<!--FIG:STACKQ-->
+<div class="tw"><table>
+  <tr><th></th><th>스택</th><th>큐</th></tr>
+  <tr><td>나오는 순서</td><td>나중에 들어간 것이 먼저</td><td>먼저 들어간 것이 먼저</td></tr>
+  <tr><td>칠판의 비유</td><td>엘리베이터 (마지막에 탄 사람이 문 앞이라 먼저 내린다)</td><td>대기 줄, 예약, 수강신청</td></tr>
+  <tr><td>파이썬</td><td>리스트의 <code>append</code> · <code>pop</code></td><td><code>collections.deque</code> 의 <code>append</code> · <code>popleft</code></td></tr>
+  <tr><td>쓰이는 곳</td><td>함수 호출, 되돌리기(Ctrl+Z)</td><td>인쇄 대기, 요청 처리 순서</td></tr>
+</table></div>
+<!--/FIG-->
+<pre><code>from collections import deque
+
+stack = []
+stack.append("A"); stack.append("B"); stack.append("C")
+print(stack.pop(), stack.pop(), stack)      # C B ['A']
+
+q = deque()
+q.append("A"); q.append("B"); q.append("C")
+print(q.popleft(), q.popleft(), q)          # A B deque(['C'])</code></pre>
+<p>재귀 함수는 자기가 자기를 호출하는 함수다. 호출할 때마다 스택에 한 층씩 쌓이고, 끝나는 조건을 만나면 위에서부터 차례로 돌아온다.</p>
+<pre><code>def fact(n):
+    return 1 if n &lt;= 1 else n * fact(n - 1)
+
+print(fact(5))      # 120</code></pre>
+<ul>
+  <li>✅ 위 세 줄의 출력은 적힌 그대로 나온다.</li>
+  <li>➕ ✅ 끝나는 조건이 없으면 <code>RecursionError: maximum recursion depth exceeded</code> 가 난다. 쌓을 수 있는 층의 기본값은 <code>sys.getrecursionlimit()</code> → <code>1000</code> 이다.</li>
+  <li>➕ 큐를 리스트의 <code>pop(0)</code> 으로 만들 수도 있지만, 맨 앞을 뺄 때마다 나머지를 한 칸씩 당겨야 해서 느리다. 그래서 <code>deque</code> 를 쓴다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h1>PART 1. 라이브러리 고르기</h1>
+
+<h2>2. 도구는 세 종류다</h2>
+<!--FIG:THREE-->
+<div class="tw"><table>
+  <tr><th>종류</th><th>준비</th><th>오늘 쓴 것</th></tr>
+  <tr><td>내장 함수</td><td>그냥 쓴다</td><td><code>print</code> · <code>len</code> · <code>sum</code> · <code>max</code></td></tr>
+  <tr><td>표준 라이브러리</td><td><code>import</code> 만</td><td><code>csv</code> · <code>random</code> · <code>datetime</code> · <code>pathlib</code> · <code>statistics</code> · <code>decimal</code> · <code>sqlite3</code></td></tr>
+  <tr><td>외부 라이브러리</td><td>설치 후 <code>import</code></td><td><code>pandas</code> · <code>matplotlib</code> · <code>rich</code> · <code>pillow</code> · <code>requests</code> · <code>streamlit</code> · <code>flask</code> · <code>beautifulsoup4</code></td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li> 외부 라이브러리는 PyPI(pypi.org)에 모여 있다. 프로젝트 페이지에서 최근 배포일, 지원하는 파이썬 버전, 라이선스를 본다.</li>
+  <li> 설치 이름과 import 이름이 다른 것이 있다. <code>beautifulsoup4</code> → <code>import bs4</code>, <code>pillow</code> → <code>import PIL</code>, <code>opencv-python</code> → <code>import cv2</code>.</li>
+  <li> 설치는 남의 코드를 내 컴퓨터에서 실행하는 일이다. 이름을 한 글자 틀리면 다른 패키지가 깔릴 수 있다.</li>
+  <li>✅ <code>uv add sqlite3</code> 는 실패한다. <code>sqlite3 was not found in the package registry</code>. 표준 라이브러리라서 PyPI 에 없고, 설치 없이 <code>import sqlite3</code> 하면 된다(SQLite 3.46.1 이 나온다). 수업 중 실제로 나온 질문이다.</li>
+</ul>
+
+<h2>3. 표준 라이브러리만으로 주행 기록 만들기</h2>
+<p><code>make_log.py</code> 는 <code>random</code> · <code>datetime</code> · <code>pathlib</code> · <code>csv</code> 네 개로 1초 간격 120줄짜리 <code>drive_log.csv</code>(time · speed · steering · obstacle)를 만든다. <code>random.seed(42)</code> 로 고정해서 모두 같은 데이터가 나온다.</p>
+<pre><code>speed = 0.0
+rows = []
+for i in range(120):                  # 1초 간격 120줄 = 2분
+    speed = max(0.0, min(110.0, speed + random.uniform(-6, 8)))
+    rows.append({...})</code></pre>
+<ul>
+  <li>✅ <code>stats_std.py</code>(표준 라이브러리 <code>csv</code> · <code>statistics</code>)로 낸 통계: 평균 속도 75.3, 최고 속도 110.0, 80 초과 76초.</li>
+  <li> 수업 중 슬라이드의 코드를 그대로 쳤더니 <code>speed</code> 가 없다는 오류가 났다. 슬라이드가 핵심 줄만 보여 주느라 <code>speed = 0.0</code> 과 <code>for</code> 문을 빼놓았기 때문이다 (→ 바로잡기 B-1).</li>
+</ul>
+
+<h2>4. 실습 1~4 — 라이브러리로 할 수 있는 일</h2>
+<p>Colab 노트북 ④ 로 네 가지를 실행했다. ✅ 표시는 Colab 과 같은 Python 3.12 환경(WSL)에서 노트북을 끝까지 실행한 결과다. 실제 Colab 화면에서 확인한 것은 아니다.</p>
+<!--FIG:LAB4-->
+<div class="tw"><table>
+  <tr><th>실습</th><th>내용</th><th>라이브러리</th><th>✅ 결과</th></tr>
+  <tr><td>1</td><td>계산 오차 확인하기</td><td><code>decimal</code> (표준)</td><td>0.1 을 백만 번 더하면 <code>100000.00000133288</code>, <code>Decimal("0.1")</code> 로는 <code>100000.0</code></td></tr>
+  <tr><td>2</td><td>인공지능: 영상에서 쓰러짐 판별</td><td><code>tensorflow</code> · <code>opencv</code> (YOLO 모델)</td><td>시작 프레임 1172, 끝 프레임 1370, "정답입니다"</td></tr>
+  <tr><td>3</td><td>웹 개발: 자유게시판</td><td><code>flask</code> + <code>sqlite3</code>(표준)</td><td>회원가입 · 로그인 · 글 쓰기 · 수정 · 삭제 동작, 남의 글 삭제는 막힘</td></tr>
+  <tr><td>4</td><td>자동화: 웹 페이지에서 데이터 모으기</td><td><code>requests</code> · <code>beautifulsoup4</code></td><td>하키팀 성적표에서 <code>New</code> 검색 → 3쪽, 63줄</td></tr>
+</table></div>
+<!--/FIG-->
+
+<h3>실습 1 — 0.1 은 정확히 담기지 않는다</h3>
+<pre><code>print(0.1 + 0.2)                 # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)          # False
+
+from decimal import Decimal
+print(Decimal("0.1") + Decimal("0.2") == Decimal("0.3"))   # True</code></pre>
+<ul>
+  <li>✅ 컴퓨터는 0.1 을 이진수로 정확히 담지 못한다. 한 번은 티가 안 나지만 백만 번 더하면 <code>100000.00000133288</code> 이 된다.</li>
+  <li>✅ <code>Decimal</code> 에는 <b>문자열</b>로 넣어야 한다. <code>Decimal(0.1)</code> 은 이미 틀어진 값 <code>0.1000000000000000055511151231257827…</code> 을 그대로 받는다.</li>
+</ul>
+
+<h3>실습 2 — 쓰러짐을 판별하는 규칙</h3>
+<p>CCTV 영상(<code>cam5.avi</code>)을 1000번 프레임부터 보면서, 학습된 YOLO 모델이 사람의 위치를 찾는다. 판별은 모델이 아니라 <b>규칙</b>이 한다.</p>
+<!--FIG:FALL-->
+<div class="tw"><table>
+  <tr><th>상태</th><th>바뀌는 조건</th><th>화면</th></tr>
+  <tr><td><code>normal</code> → <code>test</code></td><td>인식된 물체의 중심이 바닥 구역(초록 사각형) 안에 들어온다</td><td>세는 중</td></tr>
+  <tr><td><code>test</code> → <code>falldown</code></td><td>구역 안에서 150번 넘게 잡힌다</td><td>상자가 빨간색 · <code>start 1172</code></td></tr>
+  <tr><td><code>falldown</code> → <code>normal</code></td><td>구역을 벗어난다</td><td><code>end 1370</code></td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li>✅ 기준 <code>hit &gt; 150</code> 을 <code>50</code> 으로 낮추면 결과가 시작 1395 · 끝 1396 · "시작 구간이 늦었습니다." 로 바뀐다. 기준 하나가 결과를 바꾼다.</li>
+  <li> 모델은 이미 학습된 것을 불러 쓰기만 했다. "라이브러리를 쓴다"는 것이 이런 뜻이다.</li>
+  <li>➕ Colab 에는 영상 창(<code>cv2.imshow</code>)이 없어서, 셀 아래의 그림을 프레임마다 바꿔 영상처럼 보이게 했다 (→ 바로잡기 B-3).</li>
+</ul>
+
+<h3>실습 3 — Flask 게시판</h3>
+<ul>
+  <li> <code>flask</code> 는 파이썬으로 웹 서버를 만드는 라이브러리다. 파일 하나(<code>server.py</code>)에 회원가입 · 로그인 · 로그아웃 · 글 쓰기 · 읽기 · 수정 · 삭제가 다 들어 있다.</li>
+  <li> 글과 회원은 표준 라이브러리 <code>sqlite3</code> 로 파일(<code>board.db</code>)에 저장한다. 설치할 것은 <code>flask</code> 하나다.</li>
+  <li>✅ 비밀번호는 그대로 저장하지 않고 <code>generate_password_hash</code> 로 바꿔 저장한다. 로그인하지 않은 사람이 남의 글을 지우려 하면 글이 그대로 남는다.</li>
+</ul>
+
+<h3>실습 4 — 웹 스크래핑</h3>
+<pre><code>res = requests.get(URL, params={"q": "New", "page_num": page_num}, timeout=10)
+rows = BeautifulSoup(res.text, "html.parser").select("tr.team")</code></pre>
+<ul>
+  <li>✅ 연습용 페이지(scrapethissite.com 의 하키팀 성적표)에서 이름에 <code>New</code> 가 들어간 팀을 3쪽에 걸쳐 63줄 모았다. 팀별 총 승수는 New Jersey Devils 905, New York Rangers 792, New York Islanders 650.</li>
+  <li> 줄이 0개인 쪽을 만나면 멈춘다. 요청 사이에 <code>time.sleep(0.5)</code> 를 넣어 남의 서버에 연달아 요청하지 않는다.</li>
+  <li> 검색 버튼을 누르는 대신 주소에 검색어를 붙였다(<code>?q=New</code>). 버튼 클릭까지 흉내 내야 하는 페이지에는 <code>selenium</code> 같은 브라우저 자동화 라이브러리를 쓴다 (→ 바로잡기 B-4).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h1>PART 2. 라이브러리 설치하기</h1>
+
+<h2>5. 설치가 하는 일, 그리고 압축 풀기</h2>
+<p>설치는 인터넷에서 받은 패키지를 <b>어느 파이썬의 <code>site-packages</code> 폴더</b>에 넣는 일이다. "설치했는데 <code>ModuleNotFoundError</code>" 는 거의 항상 설치한 파이썬과 실행한 파이썬이 달라서 난다.</p>
+<pre><code>import sys
+print(sys.executable)   # 지금 실행 중인 파이썬
+print(sys.prefix)       # 그 파이썬의 환경 폴더</code></pre>
+<ul>
+  <li>✅ 가상환경을 켜지 않은 WSL 에서는 <code>/usr/bin/python3</code> 와 <code>/usr</code> 가 나온다.</li>
+  <li> 칠판: <code>sudo apt install unzip</code> 으로 압축 푸는 프로그램을 깔고 <code>unzip 압축파일명</code> 으로 푼다. ✅ 수업 PC 의 WSL 에는 <code>/usr/bin/unzip</code> 이 이미 있었다.</li>
+  <li>➕ <code>apt</code> 는 우분투의 프로그램을, <code>pip</code> · <code>uv</code> 는 파이썬 라이브러리를 설치한다. 둘은 다른 창고다.</li>
+</ul>
+
+<h2>6. 가상환경은 폴더 하나다</h2>
+<p>칠판의 "가상환경 &gt; 파이썬" 을 풀어 쓰면 이렇다. 가상환경은 <code>.venv</code> 라는 <b>폴더</b>이고, 그 안에 파이썬 하나와 그 환경만의 <code>site-packages</code> 가 들어 있다. 프로젝트마다 하나씩 만들어 서로 섞이지 않게 한다.</p>
+<!--FIG:ACTIVATE-->
+<div class="tw"><table>
+  <tr><th></th><th>활성화 전</th><th><code>source .venv/bin/activate</code> 후</th></tr>
+  <tr><td><code>sys.executable</code></td><td><code>/usr/bin/python3</code></td><td><code>…/a/.venv/bin/python3</code></td></tr>
+  <tr><td><code>sys.prefix</code></td><td><code>/usr</code></td><td><code>…/a/.venv</code></td></tr>
+  <tr><td>프롬프트</td><td>그대로</td><td>앞에 <code>(폴더이름)</code> 이 붙는다</td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li>✅ 위 표는 <code>~/til_check/a</code> 폴더에서 직접 확인한 값이다.</li>
+  <li>✅ <code>uv venv</code> 는 폴더를 <b>만들기만</b> 하고 활성화하지 않는다. 그래서 만든 직후 <code>python3</code> 을 치면 여전히 <code>/usr/bin/python3</code> 이다. 수업 중 실제로 나온 질문이다.</li>
+  <li>✅ 같은 폴더에서 <code>uv venv</code> 를 두 번 실행하면 <code>A virtual environment already exists at: .venv</code> 오류가 난다. 실패가 아니라 이미 있다는 뜻이다. 새로 만들려면 <code>uv venv --clear</code>.</li>
+  <li> 끄는 것은 <code>deactivate</code>.</li>
+</ul>
+
+<h2>7. 환경 도구 세 갈래</h2>
+<!--FIG:TOOLS-->
+<div class="tw"><table>
+  <tr><th>도구</th><th>칠판</th><th>보탬</th></tr>
+  <tr><td><code>venv</code> + <code>pip</code></td><td>파이썬 : venv</td><td>파이썬에 들어 있는 표준 방식. 가상환경은 venv, 설치는 pip 가 맡는다</td></tr>
+  <tr><td><code>uv</code></td><td>rust 기반, 가볍고 빠르다</td><td>가상환경 · 설치 · 버전 고정 · 파이썬 버전 관리까지 한 도구로 한다. 오늘 수업의 기본 도구</td></tr>
+  <tr><td>Miniconda · Anaconda</td><td>수학 · 과학 · cuda</td><td>파이썬이 아닌 것(C 라이브러리, CUDA 등)까지 함께 설치해 준다. Anaconda 는 과학 패키지를 처음부터 많이 담은 큰 설치본, Miniconda 는 최소 설치본</td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li>✅ uv 설치는 <code>apt</code> 도 <code>snap</code> 도 아니고 공식 스크립트 한 줄이다: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. 수업 PC 의 Ubuntu 26.04 에서 <code>apt</code> 에는 <code>uv</code> 패키지가 없었다.</li>
+  <li>✅ 설치 뒤 <code>uv --version</code> 이 안 나오면 터미널을 새로 연다. 그래도 안 되면 <code>export PATH="$HOME/.local/bin:$PATH"</code> 를 실행한다. uv 는 <code>~/.local/bin/uv</code> 에 깔린다.</li>
+  <li>✅ 수업 PC 의 WSL 기본 파이썬에는 pip 가 없다. <code>python3 -m pip</code> → <code>No module named pip</code>, <code>pip</code> → <code>command not found</code>.</li>
+</ul>
+
+<h2>8. uv 의 두 가지 방식</h2>
+<!--FIG:UVTWO-->
+<div class="tw"><table>
+  <tr><th></th><th>pip 방식</th><th>프로젝트 방식</th></tr>
+  <tr><td>명령</td><td><code>uv venv</code> → <code>uv pip install requests</code></td><td><code>uv init --bare</code> → <code>uv add rich</code> → <code>uv run 파일.py</code></td></tr>
+  <tr><td><code>pyproject.toml</code></td><td>없음</td><td>생김 (<code>uv init</code>)</td></tr>
+  <tr><td><code>uv.lock</code></td><td>없음</td><td>생김 (<code>uv add</code>)</td></tr>
+  <tr><td><code>.venv</code></td><td>생김</td><td>생김 (<code>uv add</code>)</td></tr>
+  <tr><td>활성화</td><td>uv 명령에는 필요 없다. 그냥 <code>python3</code> 을 칠 때만 필요</td><td>필요 없다. <code>uv run</code> 이 알아서 <code>.venv</code> 를 쓴다</td></tr>
+</table></div>
+<!--/FIG-->
+<pre><code>[project]
+name = "drive"
+version = "0.1.0"
+requires-python = "&gt;=3.14"
+dependencies = [
+    "matplotlib&gt;=3.11.2",
+    "pandas&gt;=3.1.2",
+    "rich&gt;=15.0.0",
+    "streamlit&gt;=1.68.0",
+]</code></pre>
+<ul>
+  <li>✅ 위는 수업에서 만든 <code>~/drive/pyproject.toml</code> 그대로다. 내가 <b>직접 더한 것</b>만 적힌다.</li>
+  <li> <code>uv.lock</code> 에는 딸려 온 것까지 전부, 정확한 버전으로 적힌다. 사람이 고치는 파일이 아니다. 다른 컴퓨터에서 <code>uv sync</code> 를 하면 이 파일대로 똑같은 환경이 만들어진다.</li>
+  <li>✅ <code>uv tree</code> 는 누가 누구를 데려왔는지 보여 준다. <code>flask</code> 하나를 더하면 <code>blinker</code> · <code>click</code> · <code>itsdangerous</code> · <code>jinja2</code> · <code>markupsafe</code> · <code>werkzeug</code> 가 함께 온다.</li>
+  <li>✅ <code>.venv</code> 가 없는 폴더에서 <code>uv pip show requests</code> 를 하면 첫 줄 <code>Using Python … environment at:</code> 에 uv 가 어느 환경을 봤는지 나온다. 이 줄을 먼저 읽는다.</li>
+</ul>
+
+<h3> 수업 중 생긴 일 — uv.lock 이 프로젝트 폴더에 없었다 ✅</h3>
+<p>수업에서 "<code>uv.lock</code> 이 어디 있느냐"는 질문이 나왔다. <code>~/drive</code> 에는 <code>pyproject.toml</code> 만 있고 <code>uv.lock</code> 과 <code>.venv</code> 가 없었다. 원인은 <b>홈 폴더(<code>~</code>)에서 <code>uv init</code> 을 한 번 실행한 것</b>이다.</p>
+<!--FIG:WORKSPACE-->
+<div class="tw"><table>
+  <tr><th>파일</th><th>있는 곳</th></tr>
+  <tr><td><code>~/pyproject.toml</code></td><td>프로젝트 <code>lsc</code>. <code>[tool.uv.workspace]</code> 의 <code>members</code> 에 <code>drive</code> · <code>mini</code> 가 들어 있다</td></tr>
+  <tr><td><code>~/uv.lock</code> · <code>~/.venv</code></td><td>홈 폴더에 하나씩. <code>drive</code> 와 <code>mini</code> 가 이것을 같이 쓴다</td></tr>
+  <tr><td><code>~/drive/pyproject.toml</code> · <code>~/mini/pyproject.toml</code></td><td>각 프로젝트의 것. <code>uv.lock</code> 과 <code>.venv</code> 는 여기에 없다</td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li>✅ 홈 폴더가 프로젝트이면, 그 아래에서 <code>uv init</code> 을 할 때 <code>Adding `p` as member of workspace `/home/lsc`</code> 라고 나오며 워크스페이스의 구성원으로 들어간다. 구성원은 잠금 파일과 가상환경을 맨 위 프로젝트와 함께 쓴다.</li>
+  <li>✅ 그래서 <code>~/drive</code> 에서 <code>uv run python -c "import sys; print(sys.executable)"</code> 를 하면 <code>/home/lsc/.venv/bin/python</code> 이 나온다.</li>
+  <li>동작에는 문제가 없지만 "프로젝트마다 환경 하나"라는 오늘의 설명과 다르다. 따로 떼려면 <code>~/pyproject.toml</code> · <code>~/uv.lock</code> · <code>~/.venv</code> 를 지우고 각 프로젝트 폴더에서 <code>uv sync</code> 를 다시 하면 된다. 이 정리는 아직 하지 않았다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h1>PART 3. 라이브러리 사용하기</h1>
+
+<h2>9. 다섯 라이브러리로 대시보드까지</h2>
+<!--FIG:FIVE-->
+<div class="tw"><table>
+  <tr><th>라이브러리</th><th>한 일</th><th>핵심 한 줄</th></tr>
+  <tr><td><code>pandas</code></td><td>표를 통째로 읽고 계산</td><td><code>df = pd.read_csv("drive_log.csv")</code> · <code>df["speed"].mean()</code></td></tr>
+  <tr><td><code>matplotlib</code></td><td>속도 그래프를 그림 파일로</td><td><code>plt.plot(...)</code> · <code>plt.savefig("speed.png", dpi=120)</code></td></tr>
+  <tr><td><code>rich</code></td><td>터미널에 색 있는 표</td><td><code>Console().print(table)</code></td></tr>
+  <tr><td><code>pillow</code></td><td>그림 크기 줄이기 · 흑백</td><td><code>img.resize(...)</code> · <code>img.convert("L")</code></td></tr>
+  <tr><td><code>requests</code></td><td>인터넷에서 JSON 받기</td><td><code>requests.get(url, timeout=5)</code> · <code>res.json()</code></td></tr>
+  <tr><td><code>streamlit</code></td><td>파이썬만으로 웹 화면</td><td><code>st.slider</code> · <code>st.metric</code> · <code>st.line_chart</code></td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li> 관례 별칭: <code>import pandas as pd</code>, <code>import matplotlib.pyplot as plt</code>, <code>import streamlit as st</code>. 문서와 남의 코드가 모두 이렇게 쓴다.</li>
+  <li>✅ pandas 로 낸 통계는 표준 라이브러리로 낸 것과 같다(평균 75.3 · 최고 110.0 · 80 초과 76초). 파일이 24줄(<code>stats_std.py</code>)에서 9줄(<code>stats_pd.py</code>)로 줄었다.</li>
+  <li>✅ Streamlit 대시보드에서 제한 속도 슬라이더를 80 → 100 으로 올리면 과속 시간이 76초 → 53초가 된다. 슬라이더를 움직일 때마다 <code>app.py</code> 가 맨 윗줄부터 다시 실행된다.</li>
+  <li> 실행은 <code>python app.py</code> 가 아니라 <code>uv run streamlit run app.py</code> 다.</li>
+  <li> <code>requests.get</code> 에는 <code>timeout</code> 을 준다. 서버가 답하지 않을 때 끝없이 기다리지 않게 한다.</li>
+</ul>
+
+<h2>10. 종합 실습 — 빈 폴더에서 미니 프로젝트</h2>
+<pre><code>mkdir ~/mini &amp;&amp; cd ~/mini &amp;&amp; uv init --bare
+uv run make.py                               # 표준 라이브러리만 쓰므로 add 없이 실행된다
+uv add pandas &amp;&amp; uv run report.py
+uv add matplotlib &amp;&amp; uv run plot.py
+uv add streamlit &amp;&amp; uv run streamlit run app.py</code></pre>
+<ul>
+  <li>✅ <code>make.py</code> 는 30일치 공부 기록 <code>study.csv</code>(date · subject · minutes)를 만든다. 수업 PC 의 <code>~/mini/study.csv</code> 는 제목 줄을 합쳐 31줄이다.</li>
+  <li> <code>report.py</code> 의 핵심은 <code>df.groupby("subject")["minutes"].sum()</code> — 과목별 총 공부 시간이다. <code>groupby</code> 는 오늘 처음 나왔다.</li>
+  <li> <code>make.py</code> · <code>report.py</code> 가 어디 있느냐는 질문이 나왔다. 슬라이드에는 실행 명령만 있고 코드가 없었다 (→ 바로잡기 B-2).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h1>터미널과 Colab</h1>
+
+<h2>11. 같은 일, 두 가지 방법</h2>
+<p>칠판: colab — gpu, 바로 시각화 가능, 설치 x, 리눅스(우분투), <code>/content</code>.</p>
+<!--FIG:TWOWAYS-->
+<div class="tw"><table>
+  <tr><th>하는 일</th><th>터미널 (WSL)</th><th>Colab 셀</th></tr>
+  <tr><td>명령 한 줄</td><td><code>uv add pandas</code></td><td><code>!uv add pandas</code></td></tr>
+  <tr><td>폴더 이동</td><td><code>cd ~/drive</code></td><td><code>%cd /content/drive_lab</code> (<code>!cd</code> 는 그 줄에서만 통한다)</td></tr>
+  <tr><td>파일 만들기</td><td>VS Code 에서 저장</td><td>셀 맨 위에 <code>%%writefile app.py</code></td></tr>
+  <tr><td>설치 (간단히)</td><td><code>uv add 패키지</code></td><td><code>%pip install 패키지</code></td></tr>
+  <tr><td>가상환경 활성화</td><td><code>source .venv/bin/activate</code></td><td>필요 없다</td></tr>
+  <tr><td>그래프</td><td>파일로 저장한 뒤 연다</td><td>셀 아래에 바로 보인다</td></tr>
+  <tr><td>웹 화면</td><td>브라우저에서 <code>localhost:8501</code></td><td><code>localhost</code> 로는 안 열린다. 셀이 만들어 주는 링크로 연다</td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li> Colab 의 서버는 내 컴퓨터가 아니라 구글의 컴퓨터에서 돈다. 주소창의 <code>localhost</code> 는 내 컴퓨터를 뜻하므로 닿지 않는다. <code>output.serve_kernel_port_as_window(포트)</code> 가 링크를 만들어 준다. 이 링크는 실제 Colab 에서 확인하지 못했다.</li>
+  <li> Colab 셀에서 <code>!streamlit run app.py</code> 로 켜면 그 셀이 끝나지 않아 다음 셀을 실행할 수 없다. 노트북은 서버를 뒤에서 켠다.</li>
+  <li>➕ 칠판의 "설치 x" 는 <b>파이썬과 자주 쓰는 라이브러리</b>가 이미 깔려 있다는 뜻이다. 없는 것은 셀에서 설치해야 하고, 런타임을 다시 시작하면 설치한 것과 만든 파일이 사라진다.</li>
+</ul>
+
+<h2>12. 같은 망의 다른 PC 에서 내 서버에 접속하기 ➕</h2>
+<p>칠판 ② 의 마지막 줄 <code>ip:포트번호/login</code> 대로 학생들이 <code>192.168.20.65:5001</code> 로 접속했지만 열리지 않았다. 수업 PC 를 확인한 결과다.</p>
+<!--FIG:LAN-->
+<div class="tw"><table>
+  <tr><th>확인한 것 ✅</th><th>상태</th><th>뜻</th></tr>
+  <tr><td>수업 PC 의 주소</td><td>유선 랜 <code>192.168.20.65</code></td><td>주소는 맞았다</td></tr>
+  <tr><td>윈도우 서버(5001)가 듣는 주소</td><td>처음에는 <code>127.0.0.1</code></td><td>자기 자신의 접속만 받는다. 다른 PC 는 닿지 못한다</td></tr>
+  <tr><td>WSL 서버(5000)가 듣는 주소</td><td><code>127.0.0.1</code> (<code>app.run(port=5000)</code>)</td><td>위와 같다. 게다가 WSL 은 윈도우 안쪽의 별도 네트워크에 있다</td></tr>
+  <tr><td>방화벽</td><td>5000 · 5001 을 허용하는 규칙 없음, 네트워크는 "공용"</td><td>서버를 고쳐도 방화벽에서 막힌다</td></tr>
+</table></div>
+<!--/FIG-->
+<ul>
+  <li>다른 PC 의 접속을 받으려면 서버를 <code>app.run(host="0.0.0.0", port=5001)</code> 로 켜고, 윈도우 방화벽에서 그 포트를 열어야 한다.</li>
+  <li>✅ 수업이 끝난 뒤 다시 보니 윈도우의 5001 은 <code>0.0.0.0</code> 으로 바뀌어 있었다. WSL 의 5000 은 <code>127.0.0.1</code> 그대로다. 학생 PC 에서 실제로 접속이 됐는지는 확인하지 못했다.</li>
+  <li>➕ WSL 의 서버를 바깥에 열려면 하나가 더 필요하다. <code>.wslconfig</code> 에 <code>networkingMode=mirrored</code> 를 주거나, 윈도우에서 <code>netsh interface portproxy</code> 로 포트를 넘겨준다. 이 두 방법은 이 PC 에서 시험하지 않았다.</li>
+  <li>➕ 강의실 네트워크가 PC 끼리의 통신을 막아 둔 경우에는 위 설정을 다 해도 안 된다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>13. 🔍 슬라이드 바로잡기</h2>
+
+
+
+<p>슬라이드에서 틀렸거나 지금 환경과 다른 부분을 모았습니다. 슬라이드와 이 표가 다르면 이 표를 기준으로 보세요.</p>
+<div class="tw"><table>
+  <tr><th>번호</th><th>자료</th><th>확인 결과</th></tr>
+  <tr><td>B-1</td><td>슬라이드의 <code>make_log.py</code> 등 코드 10장</td><td>핵심 줄만 뽑아 실어서, 복사하면 <code>speed</code> 가 없다는 오류가 났다. 수업 중 실제 파일 전체로 바꿨다. ✅ <code>make_log.py</code> 장의 코드는 실제 파일과 글자 하나까지 같다. 나머지 9장은 같은 방식으로 넣었지만 하나씩 대조하지는 않았다</td></tr>
+  <tr><td>B-2</td><td>종합 실습 정답 장</td><td>실행 명령만 있고 <code>make.py</code> · <code>report.py</code> · <code>plot.py</code> · <code>app.py</code> 코드가 없었다. 정답 코드 2장을 더했다</td></tr>
+  <tr><td>B-3</td><td>실습 2 (쓰러짐 판별)</td><td>원본 코드는 <code>cv2.imshow</code> 로 영상 창을 띄우는데 Colab 에는 창이 없다. 셀 아래 그림을 프레임마다 바꾸는 함수로 대신했다. 모델 코드의 옛 호환 함수 한 줄도 최신 텐서플로에서 오류가 나 <code>tf.repeat</code> 로 바꿨다. ✅ 판별 로직은 그대로이고 결과(1172 · 1370)도 원본과 같다. Python 3.12 · tensorflow 2.19.1 에서 확인했고, 다른 버전에서는 확인하지 않았다</td></tr>
+  <tr><td>B-4</td><td>실습 3 · 4</td><td>원래 예제와 다르다. 실습 3 의 게시판은 같은 기능으로 새로 짠 코드이고, 실습 4 는 <code>selenium</code> 으로 검색 버튼을 누르는 대신 <code>requests</code> 로 주소에 검색어를 붙였다. 모은 결과는 같지만 "브라우저 자동화"를 직접 해 본 것은 아니다</td></tr>
+  <tr><td>B-5</td><td>"프로젝트마다 <code>.venv</code> 와 <code>uv.lock</code> 이 생긴다"</td><td>조건이 빠져 있었다. ✅ 위쪽 폴더에 <code>pyproject.toml</code> 이 있으면 워크스페이스로 묶여 맨 위 폴더에 하나만 생긴다 (→ 8번). 자료에 "홈 폴더에서 <code>uv init</code> 을 하지 않는다"를 넣어야 한다</td></tr>
+  <tr><td>B-6</td><td>터미널 기준으로 쓴 명령과 주소</td><td>Colab 으로 따라 하는 사람에게는 <code>localhost:8501</code> · <code>cd</code> · <code>source</code> 가 통하지 않는데 구분이 없었다. "같은 일, 두 가지 방법" 장과 "웹 화면 여는 법" 장을 더했다</td></tr>
+  <tr><td>B-7</td><td>노트북 ①~④ 전체</td><td>✅ Colab 과 같은 Python 3.12 환경(WSL)에서 네 노트북을 끝까지 실행해 오류가 난 셀은 없었다. <b>실제 Colab 에서는 실행하지 않았다.</b> Colab 에서만 갈리는 곳은 <code>tf_keras</code> 설치, 웹 화면 링크, 움직이는 화면 세 군데다</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2>14. ➕ 더 알아보기 (슬라이드에 없음)</h2>
+<div class="tw"><table>
+  <tr><th>주제</th><th>✅ 실행 결과 · 확인한 것</th><th>왜 알아 둘까</th></tr>
+  <tr><td>재귀의 한계</td><td><code>sys.getrecursionlimit()</code> → <code>1000</code>. 끝나는 조건이 없으면 <code>RecursionError</code></td><td>재귀로 푼 문제가 큰 입력에서 죽는 이유다. 깊어지면 반복문으로 바꾼다</td></tr>
+  <tr><td><code>deque</code></td><td><code>q.popleft()</code> 로 앞에서 꺼낸다 → <code>A B deque(['C'])</code></td><td>큐가 필요할 때 리스트 대신 쓴다</td></tr>
+  <tr><td><code>Decimal</code> 은 문자열로</td><td><code>Decimal(0.1)</code> → <code>0.1000000000000000055511151231257827…</code></td><td>돈 계산에서 실수를 그대로 넣으면 고친 것이 아니다</td></tr>
+  <tr><td>uv 가 본 환경 읽기</td><td>모든 <code>uv pip</code> 명령의 첫 줄 <code>Using Python … environment at: …</code></td><td>"설치했는데 없다"의 절반은 이 줄로 풀린다</td></tr>
+  <tr><td>워크스페이스</td><td>위쪽 폴더에 <code>pyproject.toml</code> 이 있으면 <code>Adding … as member of workspace</code></td><td>오늘 <code>uv.lock</code> 을 못 찾은 원인. 큰 프로젝트에서는 일부러 쓰는 기능이다</td></tr>
+  <tr><td><code>host="0.0.0.0"</code></td><td><code>127.0.0.1</code> 로 켠 서버는 같은 PC 에서만 열린다</td><td>"내 컴퓨터에서는 되는데 옆 사람은 안 된다"의 첫 번째 원인</td></tr>
+  <tr><td>비밀번호 해시</td><td><code>generate_password_hash</code> · <code>check_password_hash</code></td><td>게시판 코드에 이미 들어 있다. 비밀번호를 그대로 저장하지 않는 이유를 다음에 설명한다</td></tr>
+</table></div>
+  </main>
+  <div class="nav"><a href="/class/bisol/py-4/">← 이전: 파이썬 첫걸음 PART 10~12 정리</a><span></span></div>
+  <footer>© AllThatAI · 이석창</footer>
+</div>
+</body>
+</html>

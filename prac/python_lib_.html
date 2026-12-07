@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 실습 7 · 라이브러리 설치와 사용 12문제 — [비솔] 실습</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 파이썬 실습 7 — 표준 라이브러리 · uv · 가상환경 · pandas · matplotlib · Streamlit">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c232c;--line:#2a323d;--ink:#e6edf3;--sub:#9aa7b4;--accent:#4fc0d0;--accent2:#7c9cff;--ok:#7ddc9a;--warn:#f2a06d;--gold:#f2c46d;--radius:16px;--mono:"JetBrains Mono",Consolas,"D2Coding",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Pretendard Variable","Pretendard",-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;padding:0 16px 80px}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--accent)}
+header{padding:44px 0 18px}
+.back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.86rem;margin-bottom:14px}
+.back:hover{color:var(--accent)}
+.eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.14em;color:var(--accent);border:1px solid rgba(79,192,208,.35);background:rgba(79,192,208,.08);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+h1{font-size:clamp(1.45rem,5vw,1.95rem);letter-spacing:-.02em;font-weight:800;line-height:1.3;margin:0}
+.lede{color:var(--sub);margin:8px 0 0;font-size:.98rem}
+/* 진행 막대 */
+.bar{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 -16px 18px}
+.bar .in{max-width:860px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:14px}
+.prog{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px;transition:width .3s}
+.pnum{font-size:.84rem;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pnum b{color:var(--ink)}
+.allbtn{font:inherit;font-size:.78rem;color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer}
+.allbtn:hover{color:var(--ink);border-color:var(--sub)}
+/* 안내 */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.how b{display:block;font-size:.88rem;margin-bottom:2px}
+.how span{font-size:.82rem;color:var(--sub);line-height:1.55;display:block}
+.how span b{display:inline;font-size:inherit;margin:0}
+.fig .cap code,.how code,.note code{font-family:var(--mono);font-size:.82em;background:var(--card2);color:#ffb86b;padding:1px 5px;border-radius:5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+.toc a{text-decoration:none;font-size:.82rem;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+.toc a:hover{color:var(--ink);border-color:var(--sub)}
+.toc a.done{color:var(--ok);border-color:rgba(125,220,154,.45)}
+.toc a.done::before{content:"✓";font-weight:800}
+/* 묶음 제목 */
+.grp{display:flex;align-items:baseline;gap:10px;margin:40px 0 12px}
+.grp h2{font-size:1.15rem;margin:0}
+.grp span{font-size:.84rem;color:var(--sub)}
+/* 문제 카드 */
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 16px;margin:12px 0;transition:border-color .2s}
+.q.done{border-color:rgba(125,220,154,.45)}
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font-family:var(--mono);font-weight:700;font-size:.88rem;color:var(--bg);background:var(--accent);border-radius:8px;padding:2px 8px}
+.q.done .qn{background:var(--ok)}
+.tag{font-size:.74rem;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.chk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--sub);cursor:pointer;user-select:none}
+.chk input{width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+.q p{margin:4px 0 10px;font-size:.98rem}
+.warnbox code,.ref .t,.q p code,.ans p code,.ans li code,td code{font-family:var(--mono);font-size:.84em;background:var(--card2);color:#ffb86b;padding:1px 5px;border-radius:5px}
+.lab{font-size:.74rem;letter-spacing:.06em;color:var(--sub);margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between}
+pre{position:relative;margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.6;font-family:var(--mono);font-size:.88rem;color:var(--ink)}
+pre.out{background:transparent;border-style:dashed;color:var(--ok)}
+pre .c{color:#6b7b8c}
+.copy{font:inherit;font-size:.72rem;color:var(--sub);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+details{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+details summary{cursor:pointer;list-style:none;padding:8px 12px;font-size:.86rem;font-weight:600;color:var(--sub);display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";transition:transform .15s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{color:var(--ink);border-bottom:1px solid var(--line)}
+details.hint summary{color:var(--gold)}
+details.ans summary{color:var(--accent)}
+.dbody{padding:12px 14px}
+.dbody p,.dbody li{font-size:.92rem;margin:6px 0}
+.dbody ul{padding-left:20px;margin:6px 0}
+.warnbox{border-left:3px solid var(--warn);background:rgba(242,160,109,.08);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.88rem;margin:10px 0 0}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--card);color:var(--sub);font-weight:600}
+td.y{color:var(--ok);font-weight:700}
+td.n{color:var(--warn);font-weight:700}
+/* 그림 공통 */
+.fig{margin:12px 0 4px;padding:18px 14px 14px;background:#0b0f14;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.fig .cap{text-align:center;font-size:.82rem;color:var(--sub);margin-top:12px;line-height:1.55}
+.row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.box{font-family:var(--mono);font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.box.hi{border-color:var(--accent);background:rgba(79,192,208,.1);color:var(--accent)}
+.box.ok{border-color:var(--ok);background:rgba(125,220,154,.08);color:var(--ok)}
+.box.no{border-color:var(--warn);background:rgba(242,160,109,.08);color:var(--warn)}
+.box.gold{border-color:var(--gold);background:rgba(242,196,109,.08);color:var(--gold)}
+.ar{color:var(--accent);font-size:1.15rem;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ar small{font-family:var(--mono);font-size:.72rem;font-weight:700;white-space:nowrap}
+/* 인덱스 자 */
+.ruler{display:inline-grid;grid-auto-flow:column;gap:3px;margin:0 auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cell .pi,.cell .ni{font-family:var(--mono);font-size:.66rem;color:var(--sub)}
+.cell .ni{color:#6b7b8c}
+.cell .ch{font-family:var(--mono);font-weight:700;font-size:1rem;width:30px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--card2);border:1px solid var(--line)}
+.cell.a .ch{background:rgba(79,192,208,.14);border-color:var(--accent);color:var(--accent)}
+.cell.b .ch{background:rgba(124,156,255,.14);border-color:var(--accent2);color:var(--accent2)}
+.cell.g .ch{background:rgba(242,196,109,.16);border-color:var(--gold);color:var(--gold)}
+.cell.x .ch{opacity:.5}
+.brk{display:flex;justify-content:center;gap:18px;margin-top:12px;flex-wrap:wrap}
+.brk span{font-family:var(--mono);font-size:.82rem;padding:3px 10px;border-radius:7px}
+.brk .a{color:var(--accent);background:rgba(79,192,208,.1)}
+.brk .b{color:var(--accent2);background:rgba(124,156,255,.1)}
+.brk .g{color:var(--gold);background:rgba(242,196,109,.1)}
+/* 참조 그림 */
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref .side{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.ref .t{font-size:.84rem;font-weight:700;margin-bottom:10px}
+.names{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.objs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mem{display:grid;grid-template-columns:auto 50px auto;align-items:center;justify-content:center;gap:0 6px}
+.mem svg{width:50px;height:100%;display:block}
+.lst{display:inline-flex;border:1px solid var(--accent2);border-radius:8px;overflow:hidden}
+.lst span{font-family:var(--mono);font-weight:700;padding:6px 10px;border-right:1px solid var(--line)}
+.lst span:last-child{border-right:0}
+.lst span.chg{background:rgba(242,196,109,.18);color:var(--gold)}
+/* 도전 */
+.ch-h{margin:52px 0 6px;padding:16px 18px;border-radius:var(--radius);border:1px solid rgba(124,156,255,.4);background:linear-gradient(135deg,rgba(124,156,255,.12),rgba(79,192,208,.06))}
+.ch-h h2{margin:0;font-size:1.2rem}
+.ch-h p{margin:4px 0 0;color:var(--sub);font-size:.9rem}
+.q.c .qn{background:var(--accent2)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.84rem;padding:7px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media (max-width:640px){.how{grid-template-columns:1fr}.ref{grid-template-columns:1fr}.cell .ch{width:22px;height:30px;font-size:.84rem}.q{padding:16px 14px 12px}}
+body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+pre{background:#f3f5f8;color:var(--ink)}
+pre.out{background:#fff;color:#116329}
+pre .c{color:#6a7786}
+.fig{background:#fafbfc}
+.bar{background:rgba(245,247,250,.94)}
+.fig .cap code,.how code,.note code,.note-in code,.warnbox code,.ref .t,.q p code,.ans p code,.ans li code,td code,.dbody code{color:#a8480a}
+.cell .ni{color:#8793a1}
+.qn{color:#fff}
+.toast{background:#1b2129;color:#fff}
+.ch-h{background:linear-gradient(135deg,rgba(59,91,219,.09),rgba(11,124,140,.05));border-color:rgba(59,91,219,.35)}
+/* === 끝 === */
+pre,code,.box,.ar small{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.note-in{border-left:3px solid var(--gold);background:rgba(242,196,109,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.9rem;margin:0 0 18px}
+.note-in b{color:var(--gold)}
+.note-in code{font-family:var(--mono);font-size:.82em;background:var(--card2);color:#a8480a;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="/class/">← 강의 자료실</a><br>
+  <span class="eyebrow">[비솔] 파이썬 실습 7 · 2026.12.04</span>
+  <h1>라이브러리 설치와 사용 12문제 + 도전 미니 프로젝트</h1>
+  <p class="lede">표준 라이브러리 · uv 로 가상환경과 설치 · pandas · matplotlib · requests · Streamlit. "파이썬 라이브러리 / 설치하기 / 사용하기" 세 단원을 손으로 다시 해 봅니다. 코드 문제는 빈칸을 채우고, <b>터미널 문제</b>는 명령을 직접 쳐서 같은 결과가 나오는지 봅니다.</p>
+</header>
+
+<div class="bar"><div class="in">
+  <div class="prog"><i id="pbar"></i></div>
+  <span class="pnum"><b id="pdone">0</b> / <span id="ptot">12</span> 완료</span>
+  <button class="allbtn" id="reset" type="button">초기화</button>
+</div></div>
+
+<div class="how">
+  <div><b>① 어디서 푸나</b><span><b>WSL 터미널</b>과 VS Code(WSL 연결). 윈도우에서 직접 실행하면 보안 정책에 막힐 수 있다. Q1~Q3 · Q9~Q11 은 Colab 에서도 된다.</span></div>
+  <div><b>② 어떻게 푸나</b><span>코드 문제는 빈칸 <code>____</code> 을 채운다. 터미널 문제는 명령을 치고 기대 출력과 비교한다.</span></div>
+  <div><b>③ 막히면</b><span>💡 힌트를 펼쳐 본다. 정답과 해설은 수업 뒤에 이 페이지에 공개한다. 풀었으면 오른쪽 위 <b>완료</b>에 체크.</span></div>
+</div>
+
+<div class="note-in"><b>시작하기 전에</b> — <code>uv --version</code> 이 나오는지 확인한다. 없으면 <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> 를 실행하고 터미널을 새로 연다. 실습 폴더는 <code>mkdir ~/p7 &amp;&amp; cd ~/p7</code>. 에러가 나면 가장 먼저 <b>지금 어느 파이썬인지</b> 본다: <code>uv run python -c "import sys; print(sys.executable)"</code>. 버전 숫자는 2026년 12월 3일 기준이라 여러분 화면에서는 조금 더 높을 수 있다.</div>
+
+<div class="note-in"><b>윈도우 PowerShell 에서 풀 때</b> — <code>uv</code> 명령은 그대로 같다. 달라지는 것만 바꿔 친다: 폴더는 <code>mkdir $HOME\p7; cd $HOME\p7</code>(<code>&amp;&amp;</code> 대신 <code>;</code>), 실행은 <code>python3 파일</code> 대신 <code>uv run 파일</code>, 환경 지우기는 <code>Remove-Item -Recurse -Force .venv</code>, 환경 속 파이썬은 <code>.venv\Scripts\python.exe</code>. Q6 · Q8 처럼 <code>cat</code> · <code>printf</code> 로 파일을 만드는 줄은 VS Code 에서 파일을 직접 만들어 저장한다. <b>"애플리케이션 제어 정책에서 이 파일을 차단했습니다"</b> 가 나오면 스마트 앱 컨트롤이 켜진 PC 다. 그때는 WSL 에서 푼다.</div>
+
+<nav class="toc" id="toc"></nav>
+
+<div class="grp"><h2>📦 표준 라이브러리 — 설치 없이 쓰는 것</h2><span>Q1 ~ Q3</span></div>
+
+<section class="q" id="q1" data-t="Q1 난수와 통계">
+  <div class="qh"><span class="qn">Q1</span><span class="tag">random · statistics</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>점수 10개를 무작위로 만들고 평균과 중앙값을 구하라. 누가 실행해도 같은 점수가 나오게 하라.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import random
+import statistics
+
+random.____(2026)
+scores = [random.randint(50, 100) for _ in range(10)]
+print(scores)
+print("평균:", statistics.____(scores))
+print("중앙값:", statistics.median(scores))
+print("뽑힌 사람:", random.____(["민수", "지영", "현우"]))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">[57, 70, 82, 82, 91, 56, 64, 88, 89, 85]
+평균: 76.4
+중앙값: 82.0
+뽑힌 사람: 지영</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>난수의 출발점을 고정하는 함수는 '씨앗'의 영어다. 여러 개 중 하나를 고르는 함수는 '선택'의 영어다.</p></div></details>
+</section>
+
+<section class="q" id="q2" data-t="Q2 날짜 계산">
+  <div class="qh"><span class="qn">Q2</span><span class="tag">datetime · date · timedelta</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>오늘(2026-12-04)부터 100일 뒤의 날짜와 요일, 그리고 올해 남은 날 수를 구하라.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>from datetime import date, ____
+
+start = date(2026, 12, 4)
+end = start + timedelta(____=100)
+print("100일 뒤:", end)
+print("요일:", "월화수목금토일"[end.____()])
+print("올해 남은 날:", (date(2026, 12, 31) - start).days)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">100일 뒤: 2027-03-14
+요일: 일
+올해 남은 날: 27</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>날짜에 더할 수 있는 것은 숫자가 아니라 '시간 간격'이다. 요일을 0(월)~6(일) 숫자로 돌려주는 메소드 이름은 weekday 다.</p></div></details>
+</section>
+
+<section class="q" id="q3" data-t="Q3 설정 파일 저장하고 읽기">
+  <div class="qh"><span class="qn">Q3</span><span class="tag">json · pathlib</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>딕셔너리를 <code>config.json</code> 파일로 저장했다가 다시 읽어라.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import json
+from pathlib import Path
+
+config = {"name": "drive", "limit": 80, "sensors": ["camera", "lidar"]}
+path = Path("config.json")
+path.write_text(json.____(config, ensure_ascii=False, indent=2), encoding="utf-8")
+
+loaded = json.____(path.read_text(encoding="utf-8"))
+print(type(loaded).__name__)
+print(loaded["sensors"][1])
+print(path.____, path.exists())</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">dict
+lidar
+.json True</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>s 가 붙은 함수는 문자열(string)을 다룬다. 딕셔너리 → 문자열은 dumps, 문자열 → 딕셔너리는 loads. 확장자는 영어로 suffix 다.</p></div></details>
+</section>
+
+<div class="grp"><h2>🧰 설치와 가상환경 — 터미널 문제</h2><span>Q4 ~ Q8</span></div>
+
+<section class="q" id="q4" data-t="Q4 가상환경 만들고 설치하기">
+  <div class="qh"><span class="qn">Q4</span><span class="tag">uv venv · uv pip install · uv pip list</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>~/p7/a</code> 폴더에 가상환경을 만들고 <code>requests</code> 를 설치하라. 무엇이 함께 깔렸는지 확인하라. <b>내가 설치한 것은 1개인데 목록에는 몇 개가 있는가?</b></p>
+
+  <div class="lab">터미널 <button class="copy" type="button">복사</button></div>
+<pre>mkdir -p ~/p7/a &amp;&amp; cd ~/p7/a
+uv ____
+uv pip ____ requests
+uv pip list</pre>
+  <div class="lab">기대 출력 (uv pip list)</div>
+<pre class="out">Package            Version
+------------------ ----------
+certifi            2026.11.20
+charset-normalizer 3.5.3
+idna               3.20
+requests           2.34.2
+urllib3            2.8.0</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>가상환경(virtual environment)의 줄임말이 명령 이름이다. 설치는 install.</p></div></details>
+</section>
+
+<section class="q" id="q5" data-t="Q5 버전을 지정해 설치하기">
+  <div class="qh"><span class="qn">Q5</span><span class="tag">== · uv pip show</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>Q4 의 환경에서 <code>requests</code> 를 <b>2.31.0</b> 으로 바꾸고, 어디에 설치됐는지 확인하라.</p>
+
+  <div class="lab">터미널 <button class="copy" type="button">복사</button></div>
+<pre>cd ~/p7/a
+uv pip install "requests____2.31.0"
+uv pip ____ requests</pre>
+  <div class="lab">기대 출력 (일부)</div>
+<pre class="out"> - requests==2.34.2
+ + requests==2.31.0
+
+Name: requests
+Version: 2.31.0
+Location: /home/(내 이름)/p7/a/.venv/lib/python3.14/site-packages
+Requires: certifi, charset-normalizer, idna, urllib3</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>'정확히 이 버전'은 등호 두 개다. 패키지 정보를 보여 주는 명령은 show.</p></div></details>
+</section>
+
+<section class="q" id="q6" data-t="Q6 프로젝트 방식으로 시작하기">
+  <div class="qh"><span class="qn">Q6</span><span class="tag">uv init · uv add · uv run</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>~/p7/b</code> 에 프로젝트를 만들고 <code>rich</code> 를 더한 뒤, 아래 <code>hello.py</code> 를 실행하라. 실행 뒤 <code>ls -a</code> 에 보이는 것 세 가지(파이썬 파일 제외)는 무엇인가?</p>
+
+  <div class="lab">터미널 <button class="copy" type="button">복사</button></div>
+<pre>mkdir -p ~/p7/b &amp;&amp; cd ~/p7/b
+uv ____ --bare
+uv ____ rich
+cat &gt; hello.py &lt;&lt;'EOF'
+from rich import print
+print("[bold green]hello[/] uv")
+EOF
+uv ____ hello.py
+ls -a</pre>
+  <div class="lab">기대 출력 (uv run 과 ls -a)</div>
+<pre class="out">hello uv
+.  ..  .venv  hello.py  pyproject.toml  uv.lock</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>시작(init) → 더하기(add) → 실행(run).</p></div></details>
+</section>
+
+<section class="q" id="q7" data-t="Q7 지금 어느 파이썬인가">
+  <div class="qh"><span class="qn">Q7</span><span class="tag">sys.prefix · importlib.metadata</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>가상환경 안에서 실행 중인지, 그리고 세 패키지가 설치돼 있는지 알려 주는 코드를 완성하라. Q6 의 <code>~/p7/b</code> 에 <code>where.py</code> 로 저장하고 <code>uv run where.py</code> 와 <code>python3 where.py</code> 로 각각 실행해 비교하라.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import sys
+import importlib.metadata as md
+
+print(sys.prefix != sys.____)
+for name in ["rich", "requests", "cv2"]:
+    try:
+        print(name, md.____(name))
+    except md.PackageNotFoundError:
+        print(name, "설치 안 됨")</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">True
+rich 15.0.0
+requests 설치 안 됨
+cv2 설치 안 됨</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>가상환경이면 '지금 환경 폴더'와 '바탕이 된 파이썬 폴더'가 다르다. 바탕은 base 다. 버전은 version.</p></div></details>
+</section>
+
+<section class="q" id="q8" data-t="Q8 requirements.txt 를 프로젝트로 옮기기">
+  <div class="qh"><span class="qn">Q8</span><span class="tag">uv add -r · uv tree</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>남에게 받은 <code>requirements.txt</code> 를 uv 프로젝트로 옮겨라. <code>pyproject.toml</code> 에 무엇이 적히는지 확인하라.</p>
+
+  <div class="lab">터미널 <button class="copy" type="button">복사</button></div>
+<pre>mkdir -p ~/p7/c &amp;&amp; cd ~/p7/c
+printf "rich==15.0.0\nrequests&gt;=2.31\n" &gt; requirements.txt
+uv init --bare
+uv add ____ requirements.txt
+cat pyproject.toml</pre>
+  <div class="lab">기대 출력 (cat pyproject.toml)</div>
+<pre class="out">[project]
+name = "c"
+version = "0.1.0"
+requires-python = "&gt;=3.14"
+dependencies = [
+    "requests&gt;=2.31",
+    "rich==15.0.0",
+]</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>pip 에서 파일로 설치할 때 쓰던 옵션과 같다: pip install -r requirements.txt</p></div></details>
+</section>
+
+<div class="grp"><h2>📊 라이브러리 사용하기</h2><span>Q9 ~ Q12</span></div>
+
+<section class="q" id="q9" data-t="Q9 pandas 로 표 다루기">
+  <div class="qh"><span class="qn">Q9</span><span class="tag">DataFrame · 조건 · groupby</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>자동차 다섯 대의 속도 표에서 ① 최고 속도 ② 90 을 넘는 차의 이름 ③ 차선별 평균 속도를 구하라. 먼저 <code>~/p7/b</code> 에서 <code>uv add pandas</code>.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import pandas as pd
+
+df = pd.DataFrame({
+    "name": ["A", "B", "C", "D", "E"],
+    "speed": [72, 95, 88, 101, 64],
+    "lane": [1, 2, 1, 2, 1],
+})
+print(df["speed"].____())
+print(df[df["speed"] ____ 90]["name"].tolist())
+print(df.groupby("____")["speed"].mean())</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">101
+['B', 'D']
+lane
+1    74.666667
+2    98.000000
+Name: speed, dtype: float64</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>최댓값은 max. 조건은 비교 연산자. groupby 에는 묶을 기준이 되는 열 이름을 적는다.</p></div></details>
+</section>
+
+<section class="q" id="q10" data-t="Q10 그래프를 그려 파일로 저장하기">
+  <div class="qh"><span class="qn">Q10</span><span class="tag">matplotlib · Pillow</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>막대그래프를 <code>cars.png</code> 로 저장하고, Pillow 로 그 이미지의 크기를 확인하라. 먼저 <code>uv add matplotlib pillow</code>.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as ____
+
+names = ["A", "B", "C", "D", "E"]
+speeds = [72, 95, 88, 101, 64]
+plt.figure(figsize=(6, 4))
+plt.____(names, speeds)
+plt.axhline(90, color="red", linestyle="--")
+plt.title("speed by car")
+plt.____("cars.png", dpi=100)
+
+from ____ import Image
+print(Image.open("cars.png").size)</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">(600, 400)</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>관례 별칭은 plt. 막대그래프는 bar. 저장은 savefig. Pillow 의 import 이름은 설치 이름과 다르다.</p></div></details>
+</section>
+
+<section class="q" id="q11" data-t="Q11 PyPI 에 물어보기">
+  <div class="qh"><span class="qn">Q11</span><span class="tag">requests · JSON · 상태 코드</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>패키지 이름을 주면 최신 버전과 필요한 파이썬 버전을 돌려주는 함수를 완성하라. 없는 이름이면 <code>"없는 패키지"</code> 를 돌려준다. 먼저 <code>uv add requests</code>. (인터넷 필요)</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import requests
+
+def latest(name):
+    res = requests.____(f"https://pypi.org/pypi/{name}/json", timeout=5)
+    if res.status_code == ____:
+        return "없는 패키지"
+    res.raise_for_status()
+    info = res.____()["info"]
+    return f"{info['version']} (Python {info['requires_python']})"
+
+print("pandas   :", latest("pandas"))
+print("streamlit:", latest("streamlit"))
+print("reqeusts-zzz:", latest("reqeusts-zzz"))</pre>
+  <div class="lab">기대 출력</div>
+<pre class="out">pandas   : 3.1.2 (Python &gt;=3.11)
+streamlit: 1.68.0 (Python &gt;=3.11)
+reqeusts-zzz: 없는 패키지</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>주소의 내용을 가져오는 것은 get. '찾을 수 없음'의 상태 코드는 404. 응답을 딕셔너리로 바꾸는 메소드는 json.</p></div></details>
+</section>
+
+<section class="q" id="q12" data-t="Q12 Streamlit 단위 변환기">
+  <div class="qh"><span class="qn">Q12</span><span class="tag">st.number_input · st.metric</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p>km/h 를 입력하면 m/s 로 바꿔 보여 주는 웹 앱을 완성하라. 100 을 넘으면 경고를 띄운다. 먼저 <code>uv add streamlit</code>, 실행은 <code>uv run streamlit run conv.py</code>.</p>
+
+  <div class="lab">시작 코드 <button class="copy" type="button">복사</button></div>
+<pre>import streamlit as ____
+
+st.title("단위 변환기")
+kmh = st.____("속도 (km/h)", min_value=0.0, value=72.0, step=1.0)
+ms = kmh / 3.6
+st.metric("m/s", f"{ms:.1f}")
+if kmh &gt; 100:
+    st.____("과속입니다")
+else:
+    st.success("정상 속도")</pre>
+  <div class="lab">기대 화면</div>
+<pre class="out">처음 화면:  m/s 20.0  ·  정상 속도
+108 을 입력:  m/s 30.0  ·  과속입니다</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>관례 별칭은 st. 숫자를 입력받는 위젯은 docs.streamlit.io 에서 number input 으로 검색한다. 경고는 warning.</p></div></details>
+</section>
+
+<div class="grp"><h2>🏁 도전 · 빈 폴더에서 미니 프로젝트</h2><span>종합</span></div>
+
+<section class="q" id="q13" data-t="도전 공부 기록 대시보드">
+  <div class="qh"><span class="qn">도전</span><span class="tag">uv init → add → run → sync</span><label class="chk"><input type="checkbox">완료</label></div>
+  <p><code>~/mini</code> 폴더에서 처음부터 혼자 만든다. ① <code>uv init --bare</code> ② 표준 라이브러리로 30일치 공부 기록 <code>study.csv</code>(date · subject · minutes)를 만드는 <code>make.py</code> ③ pandas 로 과목별 총 공부 시간을 출력하는 <code>report.py</code> ④ matplotlib 로 날짜별 막대그래프 <code>study.png</code> ⑤ 과목을 고르면 그 과목의 기록과 합계가 보이는 Streamlit <code>app.py</code> ⑥ <code>.gitignore</code> 에 <code>.venv</code> 를 적고 커밋한 뒤 <code>rm -rf .venv &amp;&amp; uv sync</code> 로 되살린다.</p>
+
+  <div class="lab">make.py 를 아래처럼 쓰면 나오는 report.py 의 기대 출력</div>
+<pre class="out">subject
+git       1080
+linux     1340
+python     550
+Name: minutes, dtype: int64
+전체: 2970 분</pre>
+  <details class="hint"><summary>💡 힌트</summary><div class="dbody"><p>수업의 <code>~/drive</code> 폴더 파일을 옆에 열어 놓고 고쳐 쓴다. 과목별 합계는 <code>df.groupby("subject")["minutes"].sum()</code>. make.py 는 pandas 없이 <code>uv run make.py</code> 로 실행된다.</p></div></details>
+</section>
+
+<footer>참고: 파이썬 라이브러리 · 라이브러리 설치하기 · 라이브러리 사용하기 단원 · 모든 시작 코드는 Python 3.14.4, uv 0.13.12 (WSL 우분투)에서 실행해 확인 · © AllThatAI · 이석창</footer>
+</div>
+<div class="toast" id="toast">복사했습니다</div>
+<script>
+(function(){
+  // 복사
+  var toast = document.getElementById("toast");
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pre = b.parentNode.nextElementSibling;
+      var t = pre.textContent;
+      var done = function(){ toast.style.opacity = 1; setTimeout(function(){ toast.style.opacity = 0; }, 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){});
+      else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+    });
+  });
+  // 진행 상황 (이 브라우저에만 저장)
+  var KEY = "bisol-py7", st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  var qs = document.querySelectorAll("section.q"), toc = document.getElementById("toc");
+  document.getElementById("ptot").textContent = qs.length;
+  toc.innerHTML = Array.prototype.map.call(qs, function(q){ return '<a href="#' + q.id + '" data-id="' + q.id + '">' + q.dataset.t + '</a>'; }).join("");
+  function paint(){
+    var n = 0;
+    qs.forEach(function(q){
+      var on = !!st[q.id]; if (on) n++;
+      q.classList.toggle("done", on); q.querySelector(".chk input").checked = on;
+      toc.querySelector('[data-id="' + q.id + '"]').classList.toggle("done", on);
+    });
+    document.getElementById("pdone").textContent = n;
+    document.getElementById("pbar").style.width = (n / qs.length * 100) + "%";
+  }
+  qs.forEach(function(q){
+    q.querySelector(".chk input").addEventListener("change", function(e){
+      st[q.id] = e.target.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) {} paint();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!confirm("완료 체크를 모두 지울까요?")) return;
+    st = {}; try { localStorage.removeItem(KEY); } catch (x) {} paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
