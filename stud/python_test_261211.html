@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 정기 테스트 해설 — [비솔] 수업 정리</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 — 파이썬(NumPy, Pandas 포함) 정기 테스트 문제 · 정답 · 해설 (2026.12.11)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root{--bg:#0f1419;--card:#171d25;--card2:#1e2630;--line:#2b3440;--ink:#e8edf2;--body:#cfd8e1;--sub:#93a1b0;--accent:#5ccfe0;--accent2:#8fb0ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--body);font-size:17px;line-height:1.8;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  .wrap{max-width:740px;margin:0 auto}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.88rem;margin-bottom:22px}
+  .back:hover{color:var(--accent)}
+  .eyebrow{display:block;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:8px}
+  header h1{font-size:clamp(1.7rem,6vw,2.2rem);letter-spacing:-.03em;font-weight:800;line-height:1.3;margin:0;color:var(--ink)}
+  .who{margin:10px 0 0;color:var(--sub);font-size:1rem}
+  .legend{margin:14px 0 0;color:var(--sub);font-size:.85rem}
+  main h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);margin:72px 0 0;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+  h2{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);margin:56px 0 14px}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:34px 0 10px}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--sub)}
+  b,strong{color:var(--ink);font-weight:700}
+  a{color:var(--accent);text-underline-offset:3px}
+  pre{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.7;margin:14px 0}
+  code{font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:.86em;background:var(--card2);color:#a5e3ee;padding:2px 6px;border-radius:6px;word-break:break-all}
+  pre code{background:none;padding:0;color:var(--ink);font-size:.88rem;word-break:normal;white-space:pre}
+  blockquote{background:var(--card);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;margin:28px 0 8px;padding:16px 20px;color:var(--ink)}
+  .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.65}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:var(--card);color:var(--sub);font-size:.84rem;font-weight:600;white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  .tag{font-size:.9rem;color:var(--sub);line-height:1.7}
+  .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem}
+  .nav a{text-decoration:none;font-weight:600}
+  footer{margin-top:28px;color:var(--sub);font-size:.82rem}
+  @media (max-width:520px){body{font-size:16px;padding:0 16px 64px}th,td{padding:9px 11px}td:first-child{white-space:normal}}
+  body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+  .fig{margin:20px 0;padding:24px 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .fig figcaption{margin-top:16px;text-align:center;font-size:.86rem;color:var(--sub);line-height:1.6}
+  .c0{--c:#93a1b0;--cb:rgba(147,161,176,.10)} .c1{--c:#5ccfe0;--cb:rgba(92,207,224,.10)} .c2{--c:#8fb0ff;--cb:rgba(143,176,255,.10)}
+  .c3{--c:#7ddc9a;--cb:rgba(125,220,154,.10)} .c4{--c:#f2c46d;--cb:rgba(242,196,109,.10)}
+  .seg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:150px}
+  .chip code{font-size:1.02rem;font-weight:700;padding:9px 13px;border-radius:9px;color:var(--c);background:var(--cb);border:1px solid var(--c);word-break:normal;white-space:nowrap}
+  .chip span{font-size:.78rem;line-height:1.45;color:var(--sub);text-align:center}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+  .fork{display:grid;gap:10px}
+  .fork .flow{justify-content:flex-start;flex-wrap:nowrap}
+  .node{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 16px;text-align:center;min-width:104px}
+  .node b{display:block;font-size:.95rem;color:var(--ink);font-family:inherit}
+  .node small{display:block;font-size:.78rem;color:var(--sub);line-height:1.5;margin-top:2px}
+  .node small code{font-size:.74rem;background:none;padding:0;white-space:nowrap}
+  .node.hl{border-color:var(--accent);background:rgba(92,207,224,.08)}
+  .node.file{border-style:dashed}
+  .node.warn{border-color:#f2a06d}
+  .arr{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--accent);min-width:34px}
+  .arr small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .arr i{font-style:normal;font-size:1.3rem}
+  .arr.wide small{font-family:inherit;font-weight:600}
+  .rowlab{font-size:.86rem;color:var(--sub);margin-bottom:10px;text-align:center}
+  .stack{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;gap:14px;padding:13px 16px;background:var(--cb);border-left:4px solid var(--c);border-bottom:1px solid var(--line)}
+  .bar:last-child{border-bottom:0}
+  .bar b{flex:none;min-width:104px;color:var(--c);font-size:.95rem}
+  .bar span{font-size:.84rem;color:var(--sub);line-height:1.5}
+  .bar.gap{justify-content:center;border-left:4px solid transparent;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(147,161,176,.07) 8px 16px);padding:20px 16px}
+  .memwrap{display:flex;gap:12px;max-width:600px;margin:0 auto}
+  .memwrap .stack{flex:1;margin:0}
+  .addr{display:flex;flex-direction:column;justify-content:space-between;font-size:.74rem;color:var(--sub);white-space:nowrap;padding:12px 0;border-right:1px dashed var(--line);padding-right:10px}
+  .perm{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pg{border:1px solid var(--c);background:var(--cb);border-radius:12px;padding:12px 14px;text-align:center;min-width:132px}
+  .pg-h{font-size:.84rem;font-weight:700;color:var(--c);margin-bottom:10px}
+  .bits{display:flex;justify-content:center;gap:6px}
+  .bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bit code{font-size:1.05rem;font-weight:700;width:34px;padding:6px 0;text-align:center;background:var(--bg);color:var(--ink)}
+  .bit span{font-size:.78rem;color:var(--sub)}
+  .pg-sum{margin-top:10px;font-size:.84rem;color:var(--sub)}
+  .pg-sum b{font-size:1.25rem;color:var(--c);margin-left:2px}
+  .chip.wide{max-width:100%}
+  .chip.wide code{white-space:normal;word-break:break-all;text-align:center}
+  @media (max-width:520px){.fig{padding:20px 12px 14px}.bar{flex-direction:column;gap:2px}.addr{display:none}.flow,.fork .flow{flex-direction:column;flex-wrap:nowrap}.fork{grid-template-columns:1fr 1fr;align-items:start}.arr{flex-direction:row;gap:6px}.arr i{transform:rotate(90deg)}.node{min-width:150px}.fork .node{min-width:0}}
+
+  .stepn{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--accent);color:#0d1117;font-size:.74rem;font-weight:800;margin-right:6px;text-align:center}
+  .chip span b{color:var(--c);font-family:"JetBrains Mono",Consolas,monospace;font-size:.9rem}
+  .hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .hubs .pg{min-width:0}
+  .hubs .pg p{margin:0;font-size:.8rem;line-height:1.55;color:var(--sub)}
+  .rowlab code{font-size:.84rem}
+  .flow.tight{flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .tight .node{flex:1 1 0;min-width:0;padding:11px 8px}
+  .tight .node b{font-size:.86rem}
+  .tight .node small{font-size:.72rem}
+  .tight .node small code{white-space:normal}
+  .tight .arr{min-width:20px;justify-content:center}
+  .tight .arr small{font-size:.68rem}
+  .tight .stepn{margin-right:4px}
+
+  .arr.back{color:#f2a06d}
+  .node.ghost{opacity:.35}
+  .tight .arr small{white-space:normal;text-align:center;line-height:1.25}
+  .choose{display:grid;grid-template-columns:1fr auto 1.2fr;gap:10px 12px;align-items:center;max-width:640px;margin:0 auto}
+  .choose .q{font-size:.9rem;font-weight:700;color:var(--ink)}
+  .choose .a{font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+  .choose .a.yes::after{content:" →"}
+  .stack.cf{max-width:600px}
+  .stack.cf .bar b{font-family:"JetBrains Mono",Consolas,monospace;font-size:.84rem;min-width:250px}
+  @media (max-width:520px){.choose{grid-template-columns:1fr}.stack.cf .bar b{min-width:0}}
+
+  .hubs .pg p b{color:var(--ink);font-weight:700}
+  .tight .node small code{word-break:keep-all;overflow-wrap:normal}
+
+  .hubs .pg p code{font-size:.92rem;font-weight:700;background:none;color:var(--ink)}
+  .kwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .kwg .pg{min-width:0;text-align:left}
+  .kwg .pg p,.perm .pg p{margin:0;line-height:2}
+  .kwg .pg code,.perm .pg code{display:inline-block;margin:0 2px;font-size:.84rem;padding:1px 7px;border-radius:6px;background:var(--bg);color:var(--c);border:1px solid var(--line);white-space:nowrap}
+  .dots{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .dg{display:flex;gap:6px;padding:8px 10px;border:1px dashed var(--accent);border-radius:10px}
+  .dg i{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+  .dg.rest{border-color:#f2c46d}
+  .dg.rest i{background:#f2c46d}
+
+  .cells{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+  .cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cl small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.72rem;color:var(--sub);line-height:1.2}
+  .cl b{min-width:36px;height:36px;line-height:34px;padding:0 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-family:"JetBrains Mono",Consolas,monospace;font-size:.95rem;font-weight:700}
+  .cells.w .cl b{padding:0 12px;font-family:inherit;font-size:.9rem}
+  .cl.on b{border-color:var(--accent);background:var(--accent);color:#fff}
+  .cl.off b{opacity:.38}
+  .cl.stop b{border-color:#cf222e;color:#cf222e;background:rgba(207,34,46,.07)}
+  .cl.skip b{border-style:dashed;border-color:#b85300;color:#b85300;background:none;text-decoration:line-through}
+  .crow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;max-width:660px;margin:0 auto}
+  .cr-l code{display:inline-block;font-size:.84rem;font-weight:700;white-space:nowrap;background:var(--card2);color:var(--ink)}
+  .cr-l small{display:block;margin-top:3px;font-size:.76rem;color:var(--sub);line-height:1.4}
+  .crow .cells{justify-content:flex-start}
+  .perm.sm .pg p{font-size:.84rem;color:var(--sub)}
+  .fig figcaption code{white-space:nowrap}
+  .down{text-align:center;font-size:1.3rem;color:var(--accent);margin:8px 0 6px}
+  .rowlab b{color:var(--accent)}
+  .hubs .pg .cells{margin:4px 0 10px}
+  .hubs .pg .cl b{min-width:26px;height:28px;line-height:26px;font-size:.84rem}
+  .hubs .pg-h code,.pg-h code{background:none;padding:0;color:inherit;font-size:.9rem}
+  .pg p u{text-decoration:none;font-weight:700;color:#b85300}
+  .stack.ind .bar b{min-width:230px;white-space:pre}
+  .stack.ind .bar b i{font-style:normal;opacity:.45}
+  @media (max-width:520px){.crow{grid-template-columns:1fr;gap:6px}.cr-r{margin-bottom:10px}.cl b{min-width:26px;height:30px;line-height:28px;font-size:.82rem}.cells.w .cl b{padding:0 8px}.stack.ind .bar b{min-width:0}.cells{gap:3px}.crow .cl b{min-width:24px;padding:0 2px}.crow .cells.w .cl b{padding:0 8px}.hubs .pg .cells{flex-wrap:nowrap}.hubs .pg .cl b{min-width:21px;padding:0}.fork.one{grid-template-columns:1fr}.fork.one .flow{flex-direction:row;gap:6px}.fork.one .arr i{transform:none}.fork.one .node{min-width:0;padding:9px 10px}.fork.one .node b code{font-size:.78rem}}
+  .bar span code{white-space:nowrap}
+
+  .hubs .pg .cells.w .cl b{min-width:0;padding:0 9px;font-size:.8rem;white-space:nowrap}
+  .stack.f8 .bar b{white-space:pre-wrap;min-width:170px}
+  .stack.f8.col .bar{flex-direction:column;gap:2px}
+  .stack.f8.col .bar b{min-width:0}
+  .fork.f8 .arr small{font-family:inherit;font-weight:400;font-size:.72rem}
+  @media (min-width:521px){.fork.f8 .node{min-width:190px}.fork.f8 .arr{min-width:96px;justify-content:center}}
+  @media (max-width:520px){.hubs.f8{grid-template-columns:1fr}.fork.f8 .node b code{white-space:nowrap;font-size:.76rem}.fork.f8:not(.one) .node{width:100%;min-width:0;padding:10px 8px}.fork.f8:not(.one) .node b code{white-space:normal;word-break:keep-all}.fork.f8:not(.one) .node b{font-size:.86rem}.hubs .pg .cells.w{flex-wrap:wrap}.stack.f8 .bar b{min-width:0}.fork.f8 .arr small{display:none}}
+
+  .seg .chip span:empty{display:none}
+  @media (max-width:520px){.fork.f8.one .node b code{white-space:normal;word-break:break-all}}
+
+.fig img.shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:10px;background:#fff}
+.gbar{height:36px;border-radius:9px;border:1px solid var(--line);background:linear-gradient(90deg,#000 0%,#fff 100%)}
+.gbar-l{display:flex;justify-content:space-between;margin-top:6px;font-size:.78rem;color:var(--sub);font-family:"JetBrains Mono",Consolas,monospace}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+code{color:#0a6b79}
+pre code{color:var(--ink)}
+.c0{--c:#5a6675;--cb:rgba(90,102,117,.08)} .c1{--c:#0b7c8c;--cb:rgba(11,124,140,.08)} .c2{--c:#3b5bdb;--cb:rgba(59,91,219,.07)}
+.c3{--c:#1a7f37;--cb:rgba(26,127,55,.08)} .c4{--c:#8a6100;--cb:rgba(138,97,0,.09)}
+.node.hl{background:rgba(11,124,140,.07)}
+.node.warn{border-color:#d9772b}
+.arr.back{color:#b85300}
+.stepn{color:#fff}
+.dg.rest{border-color:#c28a00}
+.dg.rest i{background:#d9a514}
+/* === 끝 === */
+</style>
+<style>
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+  section h3{margin:0 0 8px}.pt{font-size:.8rem;color:var(--sub);font-weight:400}
+  section pre{white-space:pre-wrap}
+  li.ok{font-weight:700}li.ok pre.opt,li.ok code{outline:2px solid #1f9d55;border-radius:6px}
+  .tag{margin-left:8px;font-size:.78rem;background:#1f9d55;color:#fff;padding:1px 8px;border-radius:9px;vertical-align:middle}
+  .why,.ans,.basis{padding:8px 12px;border-radius:8px;margin:8px 0}
+  .why{background:#eef5ff}.ans{background:#ecf8f0}.basis{background:#faf6ec;font-size:.92rem}
+  .lab{font-size:.85rem;color:var(--sub);margin-top:10px}
+  pre.out{background:#111827!important;color:#e5e7eb!important}
+  pre.given{opacity:.75;border-left:4px solid #c4c8cf}
+  pre.mine{background:#fff8db!important;border:2px solid #e0a800;border-left:8px solid #e0a800;font-weight:600;color:#1a1a1a!important}
+  .mine-lab{font-size:.9rem;font-weight:700;color:#8a6100;margin-top:8px}
+  table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:5px 10px}
+  .rule{background:#fff8db;border:1px solid #f0d27a;border-radius:12px;padding:12px 18px;margin:18px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/class/">← 강의 자료실</a><br>
+    <span class="eyebrow">[비솔] 정기 테스트 해설 · 2026.12.11</span>
+    <h1>파이썬(NumPy, Pandas 포함) 정기 테스트 — 문제 · 정답 · 해설</h1>
+    <p class="who">20문항 · 100점 · 90분 · 객관식 12 · 구현 8 — 파이썬 · NumPy · Pandas · 시각화 · 선형대수 · 통계</p>
+    <p class="legend">보기와 정답은 모두 실제로 실행한 출력이다 (pandas 2.2.3 · NumPy 2.0.2 · Matplotlib 3.8.4 · Seaborn 0.13.2). 시험 화면에서는 문제 순서가 사람마다 달랐다 — 제목으로 찾자.</p>
+  </header>
+  <main>
+  <div class="rule"><b>구현 문제 채점 방식</b>
+    <ul>
+      <li>출력이 두 줄인 문항은 <b>줄마다</b> 채점한다 — 한 줄만 맞으면 2점, 둘 다 맞으면 5점.</li>
+      <li>답 칸의 값은 <b>내 코드가 실제로 출력한 값</b>이어야 인정한다. 코드가 에러를 냈거나 다른 값을 냈는데 맞는 값을 적은 줄은 인정하지 않는다.</li>
+      <li>띄어쓰기 · 쉼표 간격 차이는 같은 답으로 본다. 모범 답안과 다른 방법으로 풀어도 출력이 맞으면 정답이다.</li>
+    </ul></div>
+
+
+
+<p><b>출제 원칙</b> — 한 문항에 필수 개념 하나. ADsP · 빅데이터분석기사(필기 · 실기 작업형1) · 코딩테스트에 반복해서 나오는 개념만 골랐고, 모두 수업에서 다룬 내용이다. 꼬아 낸 함정 없이 개념을 알면 바로 풀린다. 문항마다 「출제 근거」 에 시험 유형과 수업 위치를 적었다.</p>
+<table><tr><th>영역</th><th>객관식</th><th>구현</th><th>합</th></tr><tr><td>파이썬</td><td>2</td><td>1</td><td>3</td></tr><tr><td>NumPy</td><td>2</td><td>2</td><td>4</td></tr><tr><td>Pandas</td><td>4</td><td>2</td><td>6</td></tr><tr><td>시각화</td><td>2</td><td>1</td><td>3</td></tr><tr><td>선형대수</td><td>1</td><td>—</td><td>1</td></tr><tr><td>통계</td><td>1</td><td>1</td><td>2</td></tr><tr><td>종합</td><td>—</td><td>1</td><td>1</td></tr>
+<tr><th>합</th><th>12</th><th>8</th><th>20</th></tr></table>
+
+<h2>객관식 12문항</h2><section><h3>1. [파이썬] 리스트 컴프리헨션 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>nums = [1, 2, 3, 4, 5, 6]
+print([n * n for n in nums if n % 2 == 0])</pre><ol><li class="">[1, 4, 9, 16, 25, 36]</li><li class="ok">[4, 16, 36]<span class="tag">정답</span></li><li class="">[2, 4, 6]</li><li class="">[1, 9, 25]</li></ol>
+<p class="why"><b>정답 2번</b> — 짝수(2 · 4 · 6)만 골라 제곱한다. 1번은 조건이 없을 때, 3번은 제곱을 안 했을 때, 4번은 홀수를 골랐을 때의 실제 출력이다.</p>
+<p class="basis"><b>출제 근거</b> 코딩테스트 · 정보처리기사 실기 파이썬의 기본 문법 / 파이썬 첫걸음 반복문 · 리스트 (12.01~12.03)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">[4, 16, 36]</pre></section><section><h3>2. [파이썬] 정렬 기준 key <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>words = [&quot;banana&quot;, &quot;kiwi&quot;, &quot;apple&quot;, &quot;fig&quot;]
+print(sorted(words, key=len))</pre><ol><li class="">[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;fig&#x27;, &#x27;kiwi&#x27;]</li><li class="">[&#x27;banana&#x27;, &#x27;apple&#x27;, &#x27;kiwi&#x27;, &#x27;fig&#x27;]</li><li class="ok">[&#x27;fig&#x27;, &#x27;kiwi&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;]<span class="tag">정답</span></li><li class="">[&#x27;banana&#x27;, &#x27;kiwi&#x27;, &#x27;apple&#x27;, &#x27;fig&#x27;]</li></ol>
+<p class="why"><b>정답 3번</b> — key=len 이면 글자 수가 짧은 것부터 정렬한다 (3 · 4 · 5 · 6글자). 1번은 key 없이 사전 순, 2번은 reverse=True 를 붙였을 때다.</p>
+<p class="basis"><b>출제 근거</b> 코딩테스트 정렬 문제의 기본 (sorted 와 key) / 파이썬 첫걸음 PART 10~12 (12.03)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">[&#x27;fig&#x27;, &#x27;kiwi&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;]</pre></section><section><h3>3. [NumPy] 리스트와 배열의 * 연산 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>a = [1, 2, 3]
+b = np.array([1, 2, 3])
+print(a * 2)
+print(b * 2)</pre><ol><li class=""><pre class="opt">[2, 4, 6]
+[2 4 6]</pre></li><li class=""><pre class="opt">[1, 2, 3, 1, 2, 3]
+[1 2 3 1 2 3]</pre></li><li class=""><pre class="opt">[2 4 6]
+[1, 2, 3, 1, 2, 3]</pre></li><li class="ok"><pre class="opt">[1, 2, 3, 1, 2, 3]
+[2 4 6]</pre><span class="tag">정답</span></li></ol>
+<p class="why"><b>정답 4번</b> — 리스트에 * 2 를 하면 리스트를 두 번 이어 붙이고, NumPy 배열은 원소마다 2를 곱한다 (벡터 연산). NumPy 를 쓰는 이유 그 자체다.</p>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 · ADsP 의 NumPy 기초 (벡터 연산) / NumPy PART 4 연산과 브로드캐스팅 (12.07)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">[1, 2, 3, 1, 2, 3]
+[2 4 6]</pre></section><section><h3>4. [NumPy] 조건으로 골라내기 (마스킹) <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>a = np.array([5, 12, 7, 20, 3])
+print(a[a &gt; 6])
+print((a &gt; 6).sum())</pre><ol><li class="ok"><pre class="opt">[12  7 20]
+3</pre><span class="tag">정답</span></li><li class=""><pre class="opt">[False  True  True  True False]
+3</pre></li><li class=""><pre class="opt">[12  7 20]
+39</pre></li><li class=""><pre class="opt">[5 3]
+2</pre></li></ol>
+<p class="why"><b>정답 1번</b> — a &gt; 6 은 True/False 배열이고, a[a &gt; 6] 은 True 인 값만 꺼낸다. True 는 1 이므로 sum() 은 개수 3 이 된다.</p>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 의 조건 개수 세기 / NumPy PART 6 마스킹 연산 (12.07)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">[12  7 20]
+3</pre></section><section><h3>5. [Pandas] 결측치 세기와 평균 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>s = pd.Series([10, None, 30, None])
+print(s.isnull().sum(), s.mean())</pre><ol><li class="">2 10.0</li><li class="ok">2 20.0<span class="tag">정답</span></li><li class="">2 nan</li><li class="">0 20.0</li></ol>
+<p class="why"><b>정답 2번</b> — 결측치는 2개다. mean() 은 결측치를 빼고 (10 + 30) / 2 = 20.0 을 낸다. 1번 10.0 은 결측치를 0 으로 채웠을 때(fillna(0))의 평균이다.</p>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 · ADsP 결측치 처리 / Pandas PART 4 데이터 정제 (12.09)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">2 20.0</pre></section><section><h3>6. [Pandas] 조건 두 개로 행 고르기 <span class="pt">5점 · 객관식</span></h3>
+<p>아래 df 에서 <b>A 반이면서 점수가 80 이상</b>인 행만 고르는 코드는?</p><pre>df = pd.DataFrame({&quot;반&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;],
+                   &quot;점수&quot;: [85, 90, 70, 60, 95]})</pre><ol><li class=""><pre class="opt">df[df[&quot;반&quot;] == &quot;A&quot; and df[&quot;점수&quot;] &gt;= 80]</pre></li><li class=""><pre class="opt">df[df[&quot;반&quot;] == &quot;A&quot; &amp; df[&quot;점수&quot;] &gt;= 80]</pre></li><li class="ok"><pre class="opt">df[(df[&quot;반&quot;] == &quot;A&quot;) &amp; (df[&quot;점수&quot;] &gt;= 80)]</pre><span class="tag">정답</span></li><li class=""><pre class="opt">df[(df[&quot;반&quot;] == &quot;A&quot;) | (df[&quot;점수&quot;] &gt;= 80)]</pre></li></ol>
+<p class="why"><b>정답 3번</b> — 조건을 두 개 이상 쓸 때는 각 조건을 괄호로 감싸고 &amp; 로 잇는다. 1번 and 는 ValueError, 2번 괄호가 없으면 TypeError, 4번 | 는 &#x27;또는&#x27; 이라 B 반 90점도 나온다.</p>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 에서 가장 많이 쓰는 문법 / Pandas PART 3 데이터 추출 (12.08)</p><div class="lab">1번 보기를 실제로 실행한 결과</div><pre class="out">ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().</pre><div class="lab">2번 보기를 실제로 실행한 결과</div><pre class="out">TypeError: Cannot perform &#x27;rand_&#x27; with a dtyped [int64] array and scalar of type [bool]</pre><div class="lab">3번 보기를 실제로 실행한 결과</div><pre class="out">   반  점수
+0  A  85
+4  A  95</pre><div class="lab">4번 보기를 실제로 실행한 결과</div><pre class="out">   반  점수
+0  A  85
+1  B  90
+2  A  70
+4  A  95</pre></section><section><h3>7. [Pandas] groupby 로 집단별 요약 <span class="pt">5점 · 객관식</span></h3>
+<p>아래 df 에서 <b>반별 평균 점수</b>를 구하는 코드는?</p><pre>df = pd.DataFrame({&quot;반&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;],
+                   &quot;점수&quot;: [85, 90, 70, 60, 95]})</pre><ol><li class=""><pre class="opt">df[&quot;점수&quot;].mean()</pre></li><li class=""><pre class="opt">df.groupby(&quot;점수&quot;)[&quot;반&quot;].count()</pre></li><li class=""><pre class="opt">df.groupby(&quot;반&quot;)[&quot;점수&quot;].sum()</pre></li><li class="ok"><pre class="opt">df.groupby(&quot;반&quot;)[&quot;점수&quot;].mean()</pre><span class="tag">정답</span></li></ol>
+<p class="why"><b>정답 4번</b> — &#x27;반별&#x27; 이 groupby 의 기준, &#x27;평균 점수&#x27; 가 고를 열과 계산이다. 1번은 전체 평균 하나, 2번은 기준과 값이 바뀌었고, 3번은 합계다.</p>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 · ADsP 데이터 요약 / Pandas PART 2 변환 · 요약 (12.08)</p><div class="lab">1번 보기를 실제로 실행한 결과</div><pre class="out">80.0</pre><div class="lab">2번 보기를 실제로 실행한 결과</div><pre class="out">점수
+60    1
+70    1
+85    1
+90    1
+95    1
+Name: 반, dtype: int64</pre><div class="lab">3번 보기를 실제로 실행한 결과</div><pre class="out">반
+A    250
+B    150
+Name: 점수, dtype: int64</pre><div class="lab">4번 보기를 실제로 실행한 결과</div><pre class="out">반
+A    83.333333
+B    75.000000
+Name: 점수, dtype: float64</pre></section><section><h3>8. [Pandas] merge 방식에 따른 행 수 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>a = pd.DataFrame({&quot;id&quot;: [1, 2, 3], &quot;이름&quot;: [&quot;가&quot;, &quot;나&quot;, &quot;다&quot;]})
+b = pd.DataFrame({&quot;id&quot;: [2, 3, 4], &quot;점수&quot;: [80, 90, 70]})
+print(len(pd.merge(a, b, on=&quot;id&quot;)), len(pd.merge(a, b, on=&quot;id&quot;, how=&quot;left&quot;)))</pre><ol><li class="ok">2 3<span class="tag">정답</span></li><li class="">4 3</li><li class="">2 4</li><li class="">3 3</li></ol>
+<p class="why"><b>정답 1번</b> — 기본(inner)은 양쪽에 다 있는 id 2 · 3 만 남아 2행, left 는 왼쪽 a 의 3행을 모두 남긴다 (id 1 의 점수는 NaN). outer 는 1 · 2 · 3 · 4 로 4행이다.</p>
+<p class="basis"><b>출제 근거</b> ADsP · SQLD 의 조인 개념 (INNER · LEFT JOIN) / Pandas PART 4 병합 (12.09)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">2 3</pre></section><section><h3>9. [시각화] 목적에 맞는 그래프 <span class="pt">5점 · 객관식</span></h3>
+<p>보여 주려는 것과 그래프의 짝이 <b>알맞지 않은</b> 것은?</p><ol><li class="">월별 매출이 어떻게 변했는지 — 선 그래프</li><li class="">반별 평균 점수 비교 — 막대 그래프</li><li class="ok">키와 몸무게가 함께 커지는지 — 파이 차트<span class="tag">정답</span></li><li class="">시험 점수가 어떻게 퍼져 있는지 — 히스토그램</li></ol>
+<p class="why"><b>정답 3번</b> — 두 숫자 변수의 관계는 산점도로 본다. 파이 차트는 전체에서 각 부분이 차지하는 비율을 보여 준다.</p>
+<p class="basis"><b>출제 근거</b> ADsP 3과목 데이터 시각화 (시간 · 비교 · 분포 · 관계) / 데이터 시각화 PART 3~6 (12.09)</p></section><section><h3>10. [시각화] barplot 막대 높이의 뜻 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 그래프에서 <b>"화" 막대의 높이</b>는?</p><pre>df = pd.DataFrame({&quot;요일&quot;: [&quot;월&quot;, &quot;월&quot;, &quot;화&quot;, &quot;화&quot;, &quot;화&quot;],
+                   &quot;입장객&quot;: [100, 300, 200, 400, 600]})
+sns.barplot(data=df, x=&quot;요일&quot;, y=&quot;입장객&quot;, errorbar=None)
+plt.show()</pre><ol><li class="">1200</li><li class="">600</li><li class="">3</li><li class="ok">400<span class="tag">정답</span></li></ol>
+<p class="why"><b>정답 4번</b> — sns.barplot 은 같은 x 값을 가진 행들의 평균을 막대 높이로 그린다. (200 + 400 + 600) / 3 = 400. 1200 은 합계, 3 은 개수, 600 은 최댓값이다.</p>
+<p class="basis"><b>출제 근거</b> 그래프를 읽고 해석하기 (ADsP 시각화 해석) / 데이터 시각화 PART 2 Seaborn · PART 3 막대 그래프 (12.09)</p><div class="lab">검증: 그려진 막대 높이 [월, 화]</div><pre class="out">[200, 400]</pre></section><section><h3>11. [선형대수] 행렬 곱의 모양 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>A = np.ones((2, 3))
+B = np.ones((3, 4))
+print((A @ B).shape)</pre><ol><li class="">(3, 3)</li><li class="ok">(2, 4)<span class="tag">정답</span></li><li class="">(2, 3)</li><li class="">오류가 난다</li></ol>
+<p class="why"><b>정답 2번</b> — (2 × 3) @ (3 × 4) 는 가운데 3 이 맞아서 곱할 수 있고, 결과는 바깥 숫자인 (2, 4) 다. 순서를 바꾼 B @ A 와, 같은 자리 곱 A * B 는 오류가 난다.</p>
+<p class="basis"><b>출제 근거</b> 선형대수 기초의 핵심 (행렬 곱이 되는 조건 · 결과 모양) / 선형대수 기초 2.4 행렬 곱 (12.09)</p><div class="lab">A @ B 실행 출력</div><pre class="out">(2, 4)</pre><div class="lab">B @ A (순서 바꿈)</div><pre class="out">ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)-&gt;(n?,m?) (size 2 is different from 4)</pre><div class="lab">A * B (같은 자리 곱)</div><pre class="out">ValueError: operands could not be broadcast together with shapes (2,3) (3,4) </pre></section><section><h3>12. [통계] 평균과 중앙값 <span class="pt">5점 · 객관식</span></h3>
+<p>다음 코드의 실행 결과는?</p><pre>d = [3, 4, 4, 5, 100]
+print(np.mean(d), np.median(d))</pre><ol><li class="ok">23.2 4.0<span class="tag">정답</span></li><li class="">4.0 23.2</li><li class="">23.2 23.2</li><li class="">4.0 4.0</li></ol>
+<p class="why"><b>정답 1번</b> — 평균은 튀는 값 100 에 끌려 23.2 가 되지만, 중앙값은 가운데 값 4.0 그대로다. 이상치가 있으면 중앙값이 &#x27;대표값&#x27; 으로 더 믿을 만하다.</p>
+<p class="basis"><b>출제 근거</b> ADsP · 빅데이터분석기사 필기 기술통계 단골 (이상치와 대표값) / 통계 기초 2.3 평균값 vs 중위수 (12.09)</p><div class="lab">실제 실행 출력 — 정답 보기와 글자 하나까지 같음 (오답 보기 3개도 바꾼 코드를 실제로 실행한 출력)</div><pre class="out">23.2 4.0</pre></section>
+<h2>구현 8문항</h2><section><h3>13. [파이썬] 리스트와 반복문 <span class="pt">5점 · 구현</span></h3>
+<p>for 문으로 scores 에서 60 이상인 점수만 새 리스트 passed 에 담고, passed 와 그 개수를 차례로 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given">scores = [72, 95, 58, 81, 66, 90, 45]</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">passed = []
+for s in scores:
+    if s &gt;= 60:
+        passed.append(s)
+print(passed)
+print(len(passed))</pre>
+<p class="ans"><b>정답</b> (2줄 — 답 칸에는 순서대로 띄어 써서 한 줄로) — 2줄이면 줄마다 채점 (1줄만 맞으면 2점)<br><code>[72, 95, 81, 66, 90] / 5</code></p><div class="lab">시험 화면의 입출력 예 — scores = [50, 80, 60, 100] 이면 </div><pre>[80, 60, 100]
+3</pre>
+<p class="basis"><b>출제 근거</b> 코딩테스트 · 정보처리기사 실기 파이썬의 가장 기본 (조건으로 거르기) / 파이썬 첫걸음 리스트 · 반복문 (12.01~12.02)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">[72, 95, 81, 66, 90]
+5</pre>
+<p class="basis"><b>채점 참고</b> for · if · append · len. 리스트 컴프리헨션으로 풀어도 정답</p></section><section><h3>14. [NumPy] 성적표 집계 (axis) <span class="pt">5점 · 구현</span></h3>
+<p>scores 는 학생 3명(행) × 과목 3개(열) 점수다. 과목별 평균과 학생별 총점을 차례로 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given">scores = np.array([[80, 90, 70],
+                   [60, 70, 95],
+                   [100, 80, 90]])</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">print(scores.mean(axis=0))
+print(scores.sum(axis=1))</pre>
+<p class="ans"><b>정답</b> (2줄 — 답 칸에는 순서대로 띄어 써서 한 줄로) — 2줄이면 줄마다 채점 (1줄만 맞으면 2점)<br><code>[80. 80. 85.] / [240 225 270]</code></p><div class="lab">시험 화면의 입출력 예 — scores = np.array([[10, 20], [30, 50]]) (학생 2명 × 과목 2개) 이면 </div><pre>[20. 35.]
+[30 80]</pre>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기의 행 · 열 방향 집계 / NumPy PART 5 집계 함수 (12.07)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">[80. 80. 85.]
+[240 225 270]</pre>
+<p class="basis"><b>채점 참고</b> mean(axis=0), sum(axis=1). axis 를 반대로 쓰면 둘 다 틀린다</p></section><section><h3>15. [Pandas] 조건 두 개로 고르기 <span class="pt">5점 · 구현</span></h3>
+<p>주어진 코드를 실행하면 정리된 df 가 만들어진다. 공휴일이 "O" 이고 날씨가 "맑음" 인 날의 수와, 그날들의 총계 평균(소수 첫째 자리 반올림)을 차례로 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given"># 데이터 정리는 해 두었다 (그대로 실행)
+df = pd.read_csv(&quot;seoul_park.csv&quot;)
+cols = [&quot;유료합계&quot;, &quot;어른&quot;, &quot;청소년&quot;, &quot;어린이&quot;, &quot;외국인&quot;, &quot;단체&quot;, &quot;무료합계&quot;, &quot;총계&quot;]
+for c in cols:
+    df[c] = pd.to_numeric(df[c].str.replace(&quot;-&quot;, &quot;0&quot;).str.replace(&quot;,&quot;, &quot;&quot;))
+df[&quot;날짜&quot;] = pd.to_datetime(df[&quot;날짜&quot;])</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">r = df[(df[&quot;공휴일&quot;] == &quot;O&quot;) &amp; (df[&quot;날씨&quot;] == &quot;맑음&quot;)]
+print(len(r))
+print(round(r[&quot;총계&quot;].mean(), 1))</pre>
+<p class="ans"><b>정답</b> (2줄 — 답 칸에는 순서대로 띄어 써서 한 줄로) — 2줄이면 줄마다 채점 (1줄만 맞으면 2점)<br><code>73 / 14658.3</code></p><div class="lab">시험 화면의 입출력 예 — df 를 2016년 자료만으로 줄여서 (df = df[df[&quot;날짜&quot;].dt.year == 2016]) 계산하면 </div><pre>12
+10783.4</pre>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 그대로 (조건 추출 → 평균) / Pandas PART 3 데이터 추출 (12.08)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">73
+14658.3</pre>
+<p class="basis"><b>채점 참고</b> 조건 두 개를 괄호로 감싸 &amp; 로 잇는다 → len, mean</p></section><section><h3>16. [Pandas] 날씨별 평균 <span class="pt">5점 · 구현</span></h3>
+<p>주어진 코드를 실행한 뒤, 날씨별 총계 평균이 가장 높은 날씨와 그 평균(정수 반올림)을 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given"># 데이터 정리는 해 두었다 (그대로 실행)
+df = pd.read_csv(&quot;seoul_park.csv&quot;)
+cols = [&quot;유료합계&quot;, &quot;어른&quot;, &quot;청소년&quot;, &quot;어린이&quot;, &quot;외국인&quot;, &quot;단체&quot;, &quot;무료합계&quot;, &quot;총계&quot;]
+for c in cols:
+    df[c] = pd.to_numeric(df[c].str.replace(&quot;-&quot;, &quot;0&quot;).str.replace(&quot;,&quot;, &quot;&quot;))
+df[&quot;날짜&quot;] = pd.to_datetime(df[&quot;날짜&quot;])</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">w = df.groupby(&quot;날씨&quot;)[&quot;총계&quot;].mean()
+print(w.idxmax(), round(w.max()))</pre>
+<p class="ans"><b>정답</b> (1줄 (날씨 · 평균)) <br><code>맑음 7756</code></p><div class="lab">시험 화면의 입출력 예 — df 를 2016년 자료만으로 줄여서 (df = df[df[&quot;날짜&quot;].dt.year == 2016]) 계산하면 </div><pre>구름 조금 7876</pre>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 의 그룹 요약 → 최댓값 / Pandas PART 2 groupby (12.08)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">맑음 7756</pre>
+<p class="basis"><b>채점 참고</b> groupby(&quot;날씨&quot;)[&quot;총계&quot;].mean() → idxmax · max (sort_values 로 맨 위를 봐도 된다)</p></section><section><h3>17. [시각화] 요일별 막대그래프 <span class="pt">5점 · 구현</span></h3>
+<p>주어진 코드를 실행한 뒤, 요일별 총계 평균 막대그래프를 그려라. 조건: 막대 순서 order(월 ~ 일), 제목 "요일별 평균 입장객", x축 "요일", y축 "평균 입장객". 그리고 가장 높은 막대의 요일과 높이(정수 반올림)를 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given"># 데이터 정리 · 요일 열은 만들어 두었다 (그대로 실행)
+df = pd.read_csv(&quot;seoul_park.csv&quot;)
+cols = [&quot;유료합계&quot;, &quot;어른&quot;, &quot;청소년&quot;, &quot;어린이&quot;, &quot;외국인&quot;, &quot;단체&quot;, &quot;무료합계&quot;, &quot;총계&quot;]
+for c in cols:
+    df[c] = pd.to_numeric(df[c].str.replace(&quot;-&quot;, &quot;0&quot;).str.replace(&quot;,&quot;, &quot;&quot;))
+df[&quot;날짜&quot;] = pd.to_datetime(df[&quot;날짜&quot;])
+df[&quot;요일&quot;] = df[&quot;날짜&quot;].dt.day_of_week.map({0: &quot;월&quot;, 1: &quot;화&quot;, 2: &quot;수&quot;, 3: &quot;목&quot;, 4: &quot;금&quot;, 5: &quot;토&quot;, 6: &quot;일&quot;})
+order = [&quot;월&quot;, &quot;화&quot;, &quot;수&quot;, &quot;목&quot;, &quot;금&quot;, &quot;토&quot;, &quot;일&quot;]</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">w = df.groupby(&quot;요일&quot;)[&quot;총계&quot;].mean()[order]
+plt.bar(order, w)
+plt.title(&quot;요일별 평균 입장객&quot;)
+plt.xlabel(&quot;요일&quot;)
+plt.ylabel(&quot;평균 입장객&quot;)
+print(w.idxmax(), round(w.max()))</pre>
+<p class="ans"><b>정답</b> (1줄 (요일 · 높이) + 그래프 조건 4개) <br><code>토 12244</code></p><div class="lab">시험 화면의 입출력 예 — df 를 2016년 자료만으로 줄여서 (df = df[df[&quot;날짜&quot;].dt.year == 2016]) 계산하면 </div><pre>토 13943</pre>
+<p class="basis"><b>출제 근거</b> 그래프 기본 요소 (제목 · 축 · 순서) 와 그래프 읽기 / 데이터 시각화 PART 1~3 (12.09)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">토 12244</pre>
+<p class="basis"><b>채점 참고</b> plt.bar 나 sns.barplot(order=order) 둘 다 된다. 그래프 조건(제목 · 축 이름 · 막대 수 · 순서)을 못 맞추면 0점</p></section><section><h3>18. [NumPy] 모양 바꾸고 열 꺼내기 <span class="pt">5점 · 구현</span></h3>
+<p>a 를 3행 4열 배열 m 으로 바꾼 뒤, m 의 모양(shape)과 마지막 열을 차례로 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given">a = np.arange(1, 13)</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">m = a.reshape(3, 4)
+print(m.shape)
+print(m[:, -1])</pre>
+<p class="ans"><b>정답</b> (2줄 — 답 칸에는 순서대로 띄어 써서 한 줄로) — 2줄이면 줄마다 채점 (1줄만 맞으면 2점)<br><code>(3, 4) / [ 4  8 12]</code></p><div class="lab">시험 화면의 입출력 예 — a = np.arange(1, 7) 을 2행 3열로 바꾸면 </div><pre>(2, 3)
+[3 6]</pre>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 · 코딩테스트의 배열 다루기 기본 (모양 · 인덱싱) / NumPy PART 2~3 (12.07)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">(3, 4)
+[ 4  8 12]</pre>
+<p class="basis"><b>채점 참고</b> reshape(3, 4) → shape, m[:, -1]. 마지막 행 m[-1] 을 꺼내면 둘째 줄이 틀린다</p></section><section><h3>19. [통계] IQR 로 이상치 찾기 <span class="pt">5점 · 구현</span></h3>
+<p>"미세먼지" 열에서 quantile() 로 Q1(0.25) · Q3(0.75) 를 구하고, 이상치 상한 Q3 + 1.5 × (Q3 − Q1) 을 소수 첫째 자리로 반올림해 출력한 뒤, 상한보다 큰 날의 수를 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given">mm = pd.read_csv(&quot;misemunji.csv&quot;)</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">q1 = mm[&quot;미세먼지&quot;].quantile(0.25)
+q3 = mm[&quot;미세먼지&quot;].quantile(0.75)
+upper = q3 + 1.5 * (q3 - q1)
+print(round(upper, 1))
+print((mm[&quot;미세먼지&quot;] &gt; upper).sum())</pre>
+<p class="ans"><b>정답</b> (2줄 — 답 칸에는 순서대로 띄어 써서 한 줄로) — 2줄이면 줄마다 채점 (1줄만 맞으면 2점)<br><code>98.6 / 39</code></p><div class="lab">시험 화면의 입출력 예 — &quot;미세먼지&quot; 대신 &quot;초미세먼지&quot; 열로 계산하면 </div><pre>56.0
+49</pre>
+<p class="basis"><b>출제 근거</b> ADsP · 빅데이터분석기사 필기 · 실기 단골 (IQR 이상치 기준 · 박스 그래프의 수염) / 통계 기초 3.2 · 연습문제 2 (12.09)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">98.6
+39</pre>
+<p class="basis"><b>채점 참고</b> Series 의 quantile() 로 구한다 (문제에 명시). 수업에서 직접 만든 quantile 함수는 값이 조금 다를 수 있음</p></section><section><h3>20. [종합] 합치고 상관계수 구하기 <span class="pt">5점 · 구현</span></h3>
+<p>주어진 코드를 실행한 뒤, df 와 mm 을 "날짜" 로 합친(merge) 표를 만들고, 그 표의 행 수와 "미세먼지" · "총계" 의 상관계수(소수 셋째 자리 반올림)를 차례로 출력하라.</p><div class="lab">① 주어진 코드 (코드 칸에 미리 들어 있던 것)</div><pre class="given"># 데이터 정리는 해 두었다 (그대로 실행)
+df = pd.read_csv(&quot;seoul_park.csv&quot;)
+cols = [&quot;유료합계&quot;, &quot;어른&quot;, &quot;청소년&quot;, &quot;어린이&quot;, &quot;외국인&quot;, &quot;단체&quot;, &quot;무료합계&quot;, &quot;총계&quot;]
+for c in cols:
+    df[c] = pd.to_numeric(df[c].str.replace(&quot;-&quot;, &quot;0&quot;).str.replace(&quot;,&quot;, &quot;&quot;))
+df[&quot;날짜&quot;] = pd.to_datetime(df[&quot;날짜&quot;])
+mm = pd.read_csv(&quot;misemunji.csv&quot;)
+mm[&quot;날짜&quot;] = pd.to_datetime(mm[&quot;날짜&quot;])</pre>
+<div class="mine-lab">② 직접 쓰는 부분 — 모범 답안</div><pre class="mine">m = pd.merge(df, mm, on=&quot;날짜&quot;)
+print(len(m))
+print(round(m[&quot;미세먼지&quot;].corr(m[&quot;총계&quot;]), 3))</pre>
+<p class="ans"><b>정답</b> (2줄 — 답 칸에는 순서대로 띄어 써서 한 줄로) — 2줄이면 줄마다 채점 (1줄만 맞으면 2점)<br><code>1086 / 0.026</code></p><div class="lab">시험 화면의 입출력 예 — df 를 2016년 자료만으로 줄여서 (df = df[df[&quot;날짜&quot;].dt.year == 2016]) 합치면 </div><pre>352
+0.176</pre>
+<p class="basis"><b>출제 근거</b> 빅데이터분석기사 실기 작업형1 (병합 → 상관계수) · ADsP 상관분석 / Pandas PART 4 병합 · 통계 기초 4.2 (12.09)</p><div class="lab">모범 답안을 실제로 실행한 출력</div><pre class="out">1086
+0.026</pre>
+<p class="basis"><b>채점 참고</b> pd.merge(df, mm, on=&quot;날짜&quot;) → len, corr. 상관계수가 0 에 가까움 = 미세먼지와 입장객은 거의 관계없음</p></section>
+<h2>검토할 점</h2><ul>
+<li>구현 문제는 데이터 정리 코드를 주어진 코드에 넣어 두었다. 학생은 그 개념 한두 줄(조건 · groupby · merge · quantile 등)만 쓰면 된다.</li><li>I7 사분위수: 수업에서는 직접 만든 quantile(정렬 후 위치의 값) 과 라이브러리 quantile(보간) 을 둘 다 썼다. 값이 달라서 문제에 quantile() 을 쓰라고 적었다.</li>
+<li>I8 상관계수는 0.026 으로 0 에 가깝다 (미세먼지와 입장객은 거의 관계없음). 해석까지 묻고 싶으면 객관식 하나로 바꿀 수 있다.</li>
+<li>구현 문제는 문제마다 필요한 만큼만 출력한다 (1줄 2문항 · 2줄 6문항). 2줄 문항은 줄마다 채점해 1줄만 맞으면 2점. 답 칸 값이 자기 실행 출력에 실제로 있어야 인정한다.</li><li>구현 문제마다 프로그래머스처럼 <b>입출력 예</b>를 보여 준다. 다른 입력(작은 리스트 · 2016년 자료 · 초미세먼지 열 등)으로 모범 답안을 실제로 돌린 출력이고, 정답과 같은 줄이 없는지 자동으로 확인했다.</li>
+</ul>
+  </main>
+  <div class="nav"><a href="/class/bisol/pd-1/">← 이전: Pandas 정리</a><span></span></div>
+  <footer>© AllThatAI · 이석창</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pandas 정리 — 표 데이터 다루기 PART 1 ~ 3·1 — [비솔] 수업 정리</title>
+<meta name="description" content="[비솔] AI 융합 전문가 양성 과정 수업 정리 — Pandas 정리 — 표 데이터 다루기 PART 1 ~ 3·1 (2026.12.08)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/appicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root{--bg:#0f1419;--card:#171d25;--card2:#1e2630;--line:#2b3440;--ink:#e8edf2;--body:#cfd8e1;--sub:#93a1b0;--accent:#5ccfe0;--accent2:#8fb0ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--body);font-size:17px;line-height:1.8;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  .wrap{max-width:740px;margin:0 auto}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:.88rem;margin-bottom:22px}
+  .back:hover{color:var(--accent)}
+  .eyebrow{display:block;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:8px}
+  header h1{font-size:clamp(1.7rem,6vw,2.2rem);letter-spacing:-.03em;font-weight:800;line-height:1.3;margin:0;color:var(--ink)}
+  .who{margin:10px 0 0;color:var(--sub);font-size:1rem}
+  .legend{margin:14px 0 0;color:var(--sub);font-size:.85rem}
+  main h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);margin:72px 0 0;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+  h2{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);margin:56px 0 14px}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:34px 0 10px}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--sub)}
+  b,strong{color:var(--ink);font-weight:700}
+  a{color:var(--accent);text-underline-offset:3px}
+  pre{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.7;margin:14px 0}
+  code{font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:.86em;background:var(--card2);color:#a5e3ee;padding:2px 6px;border-radius:6px;word-break:break-all}
+  pre code{background:none;padding:0;color:var(--ink);font-size:.88rem;word-break:normal;white-space:pre}
+  blockquote{background:var(--card);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;margin:28px 0 8px;padding:16px 20px;color:var(--ink)}
+  .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.65}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:var(--card);color:var(--sub);font-size:.84rem;font-weight:600;white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  .tag{font-size:.9rem;color:var(--sub);line-height:1.7}
+  .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem}
+  .nav a{text-decoration:none;font-weight:600}
+  footer{margin-top:28px;color:var(--sub);font-size:.82rem}
+  @media (max-width:520px){body{font-size:16px;padding:0 16px 64px}th,td{padding:9px 11px}td:first-child{white-space:normal}}
+  body,pre,code,kbd,samp{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+  .fig{margin:20px 0;padding:24px 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .fig figcaption{margin-top:16px;text-align:center;font-size:.86rem;color:var(--sub);line-height:1.6}
+  .c0{--c:#93a1b0;--cb:rgba(147,161,176,.10)} .c1{--c:#5ccfe0;--cb:rgba(92,207,224,.10)} .c2{--c:#8fb0ff;--cb:rgba(143,176,255,.10)}
+  .c3{--c:#7ddc9a;--cb:rgba(125,220,154,.10)} .c4{--c:#f2c46d;--cb:rgba(242,196,109,.10)}
+  .seg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:150px}
+  .chip code{font-size:1.02rem;font-weight:700;padding:9px 13px;border-radius:9px;color:var(--c);background:var(--cb);border:1px solid var(--c);word-break:normal;white-space:nowrap}
+  .chip span{font-size:.78rem;line-height:1.45;color:var(--sub);text-align:center}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+  .fork{display:grid;gap:10px}
+  .fork .flow{justify-content:flex-start;flex-wrap:nowrap}
+  .node{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 16px;text-align:center;min-width:104px}
+  .node b{display:block;font-size:.95rem;color:var(--ink);font-family:inherit}
+  .node small{display:block;font-size:.78rem;color:var(--sub);line-height:1.5;margin-top:2px}
+  .node small code{font-size:.74rem;background:none;padding:0;white-space:nowrap}
+  .node.hl{border-color:var(--accent);background:rgba(92,207,224,.08)}
+  .node.file{border-style:dashed}
+  .node.warn{border-color:#f2a06d}
+  .arr{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--accent);min-width:34px}
+  .arr small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .arr i{font-style:normal;font-size:1.3rem}
+  .arr.wide small{font-family:inherit;font-weight:600}
+  .rowlab{font-size:.86rem;color:var(--sub);margin-bottom:10px;text-align:center}
+  .stack{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;gap:14px;padding:13px 16px;background:var(--cb);border-left:4px solid var(--c);border-bottom:1px solid var(--line)}
+  .bar:last-child{border-bottom:0}
+  .bar b{flex:none;min-width:104px;color:var(--c);font-size:.95rem}
+  .bar span{font-size:.84rem;color:var(--sub);line-height:1.5}
+  .bar.gap{justify-content:center;border-left:4px solid transparent;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(147,161,176,.07) 8px 16px);padding:20px 16px}
+  .memwrap{display:flex;gap:12px;max-width:600px;margin:0 auto}
+  .memwrap .stack{flex:1;margin:0}
+  .addr{display:flex;flex-direction:column;justify-content:space-between;font-size:.74rem;color:var(--sub);white-space:nowrap;padding:12px 0;border-right:1px dashed var(--line);padding-right:10px}
+  .perm{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pg{border:1px solid var(--c);background:var(--cb);border-radius:12px;padding:12px 14px;text-align:center;min-width:132px}
+  .pg-h{font-size:.84rem;font-weight:700;color:var(--c);margin-bottom:10px}
+  .bits{display:flex;justify-content:center;gap:6px}
+  .bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bit code{font-size:1.05rem;font-weight:700;width:34px;padding:6px 0;text-align:center;background:var(--bg);color:var(--ink)}
+  .bit span{font-size:.78rem;color:var(--sub)}
+  .pg-sum{margin-top:10px;font-size:.84rem;color:var(--sub)}
+  .pg-sum b{font-size:1.25rem;color:var(--c);margin-left:2px}
+  .chip.wide{max-width:100%}
+  .chip.wide code{white-space:normal;word-break:break-all;text-align:center}
+  @media (max-width:520px){.fig{padding:20px 12px 14px}.bar{flex-direction:column;gap:2px}.addr{display:none}.flow,.fork .flow{flex-direction:column;flex-wrap:nowrap}.fork{grid-template-columns:1fr 1fr;align-items:start}.arr{flex-direction:row;gap:6px}.arr i{transform:rotate(90deg)}.node{min-width:150px}.fork .node{min-width:0}}
+
+  .stepn{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--accent);color:#0d1117;font-size:.74rem;font-weight:800;margin-right:6px;text-align:center}
+  .chip span b{color:var(--c);font-family:"JetBrains Mono",Consolas,monospace;font-size:.9rem}
+  .hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .hubs .pg{min-width:0}
+  .hubs .pg p{margin:0;font-size:.8rem;line-height:1.55;color:var(--sub)}
+  .rowlab code{font-size:.84rem}
+  .flow.tight{flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .tight .node{flex:1 1 0;min-width:0;padding:11px 8px}
+  .tight .node b{font-size:.86rem}
+  .tight .node small{font-size:.72rem}
+  .tight .node small code{white-space:normal}
+  .tight .arr{min-width:20px;justify-content:center}
+  .tight .arr small{font-size:.68rem}
+  .tight .stepn{margin-right:4px}
+
+  .arr.back{color:#f2a06d}
+  .node.ghost{opacity:.35}
+  .tight .arr small{white-space:normal;text-align:center;line-height:1.25}
+  .choose{display:grid;grid-template-columns:1fr auto 1.2fr;gap:10px 12px;align-items:center;max-width:640px;margin:0 auto}
+  .choose .q{font-size:.9rem;font-weight:700;color:var(--ink)}
+  .choose .a{font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+  .choose .a.yes::after{content:" →"}
+  .stack.cf{max-width:600px}
+  .stack.cf .bar b{font-family:"JetBrains Mono",Consolas,monospace;font-size:.84rem;min-width:250px}
+  @media (max-width:520px){.choose{grid-template-columns:1fr}.stack.cf .bar b{min-width:0}}
+
+  .hubs .pg p b{color:var(--ink);font-weight:700}
+  .tight .node small code{word-break:keep-all;overflow-wrap:normal}
+
+  .hubs .pg p code{font-size:.92rem;font-weight:700;background:none;color:var(--ink)}
+  .kwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .kwg .pg{min-width:0;text-align:left}
+  .kwg .pg p,.perm .pg p{margin:0;line-height:2}
+  .kwg .pg code,.perm .pg code{display:inline-block;margin:0 2px;font-size:.84rem;padding:1px 7px;border-radius:6px;background:var(--bg);color:var(--c);border:1px solid var(--line);white-space:nowrap}
+  .dots{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .dg{display:flex;gap:6px;padding:8px 10px;border:1px dashed var(--accent);border-radius:10px}
+  .dg i{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+  .dg.rest{border-color:#f2c46d}
+  .dg.rest i{background:#f2c46d}
+
+  .cells{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+  .cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cl small{font-family:"JetBrains Mono",Consolas,monospace;font-size:.72rem;color:var(--sub);line-height:1.2}
+  .cl b{min-width:36px;height:36px;line-height:34px;padding:0 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-family:"JetBrains Mono",Consolas,monospace;font-size:.95rem;font-weight:700}
+  .cells.w .cl b{padding:0 12px;font-family:inherit;font-size:.9rem}
+  .cl.on b{border-color:var(--accent);background:var(--accent);color:#fff}
+  .cl.off b{opacity:.38}
+  .cl.stop b{border-color:#cf222e;color:#cf222e;background:rgba(207,34,46,.07)}
+  .cl.skip b{border-style:dashed;border-color:#b85300;color:#b85300;background:none;text-decoration:line-through}
+  .crow{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;max-width:660px;margin:0 auto}
+  .cr-l code{display:inline-block;font-size:.84rem;font-weight:700;white-space:nowrap;background:var(--card2);color:var(--ink)}
+  .cr-l small{display:block;margin-top:3px;font-size:.76rem;color:var(--sub);line-height:1.4}
+  .crow .cells{justify-content:flex-start}
+  .perm.sm .pg p{font-size:.84rem;color:var(--sub)}
+  .fig figcaption code{white-space:nowrap}
+  .down{text-align:center;font-size:1.3rem;color:var(--accent);margin:8px 0 6px}
+  .rowlab b{color:var(--accent)}
+  .hubs .pg .cells{margin:4px 0 10px}
+  .hubs .pg .cl b{min-width:26px;height:28px;line-height:26px;font-size:.84rem}
+  .hubs .pg-h code,.pg-h code{background:none;padding:0;color:inherit;font-size:.9rem}
+  .pg p u{text-decoration:none;font-weight:700;color:#b85300}
+  .stack.ind .bar b{min-width:230px;white-space:pre}
+  .stack.ind .bar b i{font-style:normal;opacity:.45}
+  @media (max-width:520px){.crow{grid-template-columns:1fr;gap:6px}.cr-r{margin-bottom:10px}.cl b{min-width:26px;height:30px;line-height:28px;font-size:.82rem}.cells.w .cl b{padding:0 8px}.stack.ind .bar b{min-width:0}.cells{gap:3px}.crow .cl b{min-width:24px;padding:0 2px}.crow .cells.w .cl b{padding:0 8px}.hubs .pg .cells{flex-wrap:nowrap}.hubs .pg .cl b{min-width:21px;padding:0}.fork.one{grid-template-columns:1fr}.fork.one .flow{flex-direction:row;gap:6px}.fork.one .arr i{transform:none}.fork.one .node{min-width:0;padding:9px 10px}.fork.one .node b code{font-size:.78rem}}
+  .bar span code{white-space:nowrap}
+
+  .hubs .pg .cells.w .cl b{min-width:0;padding:0 9px;font-size:.8rem;white-space:nowrap}
+  .stack.f8 .bar b{white-space:pre-wrap;min-width:170px}
+  .stack.f8.col .bar{flex-direction:column;gap:2px}
+  .stack.f8.col .bar b{min-width:0}
+  .fork.f8 .arr small{font-family:inherit;font-weight:400;font-size:.72rem}
+  @media (min-width:521px){.fork.f8 .node{min-width:190px}.fork.f8 .arr{min-width:96px;justify-content:center}}
+  @media (max-width:520px){.hubs.f8{grid-template-columns:1fr}.fork.f8 .node b code{white-space:nowrap;font-size:.76rem}.fork.f8:not(.one) .node{width:100%;min-width:0;padding:10px 8px}.fork.f8:not(.one) .node b code{white-space:normal;word-break:keep-all}.fork.f8:not(.one) .node b{font-size:.86rem}.hubs .pg .cells.w{flex-wrap:wrap}.stack.f8 .bar b{min-width:0}.fork.f8 .arr small{display:none}}
+
+  .seg .chip span:empty{display:none}
+  @media (max-width:520px){.fork.f8.one .node b code{white-space:normal;word-break:break-all}}
+
+.fig img.shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:10px;background:#fff}
+.gbar{height:36px;border-radius:9px;border:1px solid var(--line);background:linear-gradient(90deg,#000 0%,#fff 100%)}
+.gbar-l{display:flex;justify-content:space-between;margin-top:6px;font-size:.78rem;color:var(--sub);font-family:"JetBrains Mono",Consolas,monospace}
+/* === 밝은 배경 === */
+:root{--bg:#f5f7fa;--card:#ffffff;--card2:#eef1f5;--line:#d5dbe3;--ink:#1b2129;--body:#2c3540;--sub:#5a6675;--accent:#0b7c8c;--accent2:#3b5bdb;--ok:#1a7f37;--warn:#b85300;--gold:#8a6100;--bad:#cf222e;--dc:#5865f2}
+html{color-scheme:light}
+code{color:#0a6b79}
+pre code{color:var(--ink)}
+.c0{--c:#5a6675;--cb:rgba(90,102,117,.08)} .c1{--c:#0b7c8c;--cb:rgba(11,124,140,.08)} .c2{--c:#3b5bdb;--cb:rgba(59,91,219,.07)}
+.c3{--c:#1a7f37;--cb:rgba(26,127,55,.08)} .c4{--c:#8a6100;--cb:rgba(138,97,0,.09)}
+.node.hl{background:rgba(11,124,140,.07)}
+.node.warn{border-color:#d9772b}
+.arr.back{color:#b85300}
+.stepn{color:#fff}
+.dg.rest{border-color:#c28a00}
+.dg.rest i{background:#d9a514}
+/* === 끝 === */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/class/">← 강의 자료실</a><br>
+    <span class="eyebrow">[비솔] 수업 정리 · 2026.12.08</span>
+    <h1>Pandas 정리 — 표 데이터 다루기 PART 1 ~ 3·1</h1>
+    <p class="who">Series · DataFrame · 불러오기와 확인 · 타입 변환 · 날짜와 피쳐 엔지니어링 · map · apply · lambda · 통계 요약 · groupby · 조건 추출 (슬라이드 1~100쪽)</p>
+    <p class="legend">➕ 슬라이드에 없는 추가 내용 · ✅ pandas 2.2 · 3.1 에서 실행해 확인한 내용</p>
+  </header>
+  <main>
+<blockquote>
+💡 <b>한 줄 요약</b> — 표를 불러오면 먼저 <code>info()</code> 로 <b>타입부터 본다</b>. 숫자가 글자로 들어와 있으면 계산이 안 되니 고치고, 날짜에서 연 · 월 · 요일을 뽑아 새 열을 만들고, <code>groupby</code> 로 묶어 요약한 뒤, 조건으로 필요한 줄만 골라낸다.
+</blockquote>
+
+
+
+<p>NumPy 는 어제 진도를 끝냈고, 오늘은 퀴즈 · 실습 풀이를 복습만 했다. 새로 나간 것은 Pandas 다. 슬라이드 100쪽, PART 3·1 (조건으로 추출)까지 나갔다.다음 시간은 101쪽 PART 3·2 <code>loc</code> 부터다. 데이터는 처음부터 끝까지 <b>서울대공원 입장객 1,086일</b> (2016-01-01 ~ 2019-03-31) 한 장이다. 아래 코드는 모두 맨 위에 <code>import pandas as pd</code> 와 <code>df = pd.read_csv("data/seoul_park.csv")</code> 를 먼저 실행한 뒤에 돌린다.</p>
+
+<h2> 오늘 수업에서 짚은 것</h2>
+<div class="tw"><table>
+  <tr><th>키워드</th><th>정리</th></tr>
+  <tr><td>시리즈 : 1차원</td><td>값이 <b>한 줄</b>로 늘어선 자료. 표의 열 하나가 시리즈다 (→ 1번)</td></tr>
+  <tr><td>데이터프레임 : 2차원, 행렬표</td><td>행과 열이 있는 표. 시리즈 여러 개가 모인 것 (→ 1번)</td></tr>
+  <tr><td><code>/content/data/seoul_park.csv</code></td><td>Colab 에서 데이터 파일이 있는 곳 (→ 3번)</td></tr>
+  <tr><td>정형 데이터(테이블 형식) · 비정형(이미지, 동영상, 음성)</td><td>Pandas 는 정형 데이터를 다룬다 (→ 2번)</td></tr>
+  <tr><td>피쳐 엔지니어링(특성 공학)</td><td>날짜 한 열에서 연 · 월 · 일 · 요일 열을 새로 만든 것 (→ 6번)</td></tr>
+  <tr><td>map · apply · lambda — 인자로 함수를 넘긴다</td><td>내가 만든 규칙(커스텀)을 열 전체에 한 번에 적용한다 (→ 7 · 8번)</td></tr>
+  <tr><td>lambda : <code>return</code> 을 쓰지 않는다</td><td>콜론 오른쪽 식의 값을 그대로 돌려준다 (→ 8번)</td></tr>
+  <tr><td>마지막에 집계함수가 온다</td><td><code>groupby</code> 만으로는 값이 안 나온다. 끝에 <code>.mean()</code> 같은 집계를 붙여야 한다 (→ 10번)</td></tr>
+  <tr><td>loc : 이름(라벨) / iloc : integer location</td><td><code>loc</code> 은 <b>이름</b>으로, <code>iloc</code> 은 <b>0부터 센 위치</b>로 행과 열을 고른다 (→ 12번, 다음 시간)</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h1>PART 1 — 알아보기</h1>
+
+<h2>1. Pandas 와 두 가지 자료 — Series · DataFrame</h2>
+<p>Pandas 는 표 데이터를 조작하고 분석하는 라이브러리다. "엑셀의 파이썬 버전"이라고 보면 된다. 엑셀과 다른 점은 <b>클릭 대신 코드</b>라서 같은 작업을 다음 달 파일에 그대로 다시 돌릴 수 있고, 엑셀의 약 104만 줄 한계 없이 수백만 줄도 다룬다는 것이다.</p>
+<div class="tw"><table>
+  <tr><th></th><th>Series (시리즈)</th><th>DataFrame (데이터프레임)</th></tr>
+  <tr><td>모양</td><td>1차원 — 값이 한 줄</td><td>2차원 — 행과 열이 있는 표</td></tr>
+  <tr><td>구성</td><td>인덱스 + 값</td><td>시리즈(열) 여러 개 + 공통 인덱스</td></tr>
+  <tr><td>표에서</td><td>열 하나</td><td>표 전체</td></tr>
+</table></div>
+<pre><code>score = pd.DataFrame(
+    {"국어": [95, 72, 83, 89, 100],
+     "수학": [88, 72, 93, 80, 95],
+     "영어": [96, 68, 85, 94, 93]},
+    index=["민수", "도윤", "서아", "연우", "하준"])
+
+print(score.shape)                 # (5, 3)      (행 수, 열 수)
+print(type(score["국어"]).__name__)    # Series      대괄호 한 겹 → 시리즈
+print(type(score[["국어"]]).__name__)  # DataFrame   리스트를 넣은 두 겹 → 열이 하나여도 데이터프레임</code></pre>
+<p>➕ 시리즈(series)는 "순서대로 이어진 것"이라는 뜻이다. 이름이 비슷한 <b>직렬화(serialization)</b>는 전혀 다른 말로, 객체를 파일 · 네트워크로 보내려고 바이트 줄로 바꾸는 일(예: <code>to_csv</code>, <code>json.dumps</code>, <code>pickle</code>)을 말한다. 헷갈리지 않도록 시리즈는 "값이 한 줄로 늘어선 것"으로 기억한다.</p>
+
+<h2>2. 정형 데이터와 비정형 데이터 ➕</h2>
+<div class="tw"><table>
+  <tr><th></th><th>정형 데이터</th><th>비정형 데이터</th></tr>
+  <tr><td>모양</td><td>행과 열이 정해진 표</td><td>정해진 칸이 없다</td></tr>
+  <tr><td>예</td><td>CSV · 엑셀 · DB 테이블 (오늘의 입장객 표)</td><td>이미지 · 동영상 · 음성 · 자유 글</td></tr>
+  <tr><td>도구</td><td>Pandas</td><td>NumPy 배열(어제 본 사진 <code>(h, w, c)</code>), OpenCV, 딥러닝</td></tr>
+</table></div>
+<p>➕ 둘 사이에 JSON · XML 처럼 구조는 있지만 표는 아닌 <b>반정형</b> 데이터도 있다. Pandas 로 표처럼 펼쳐서 읽기도 한다 (<code>pd.json_normalize</code>).</p>
+
+<h2>3. 데이터 불러오기 — 파일 경로</h2>
+<pre><code>df = pd.read_csv("data/seoul_park.csv")     # .csv  → read_csv
+# pd.read_excel("파일.xlsx")                 # .xlsx → read_excel</code></pre>
+<div class="tw"><table>
+  <tr><th>어디서</th><th>파일 위치</th><th>쓰는 경로</th></tr>
+  <tr><td>Colab</td><td><code>/content/data/seoul_park.csv</code></td><td><code>"data/seoul_park.csv"</code> 또는 전체 경로 — Colab 의 작업 폴더가 <code>/content</code> 라서 둘 다 된다</td></tr>
+  <tr><td>내 컴퓨터의 주피터</td><td>노트북 파일 옆의 <code>data</code> 폴더</td><td><code>"data/seoul_park.csv"</code> — 노트북 파일이 있는 폴더 기준</td></tr>
+</table></div>
+<p>CSV 는 쉼표로 칸을 나눈 글자 파일이다. 메모장으로 열면 <code>"3,359"</code> 처럼 숫자에 쉼표가 찍혀 있어서 따옴표로 감싸여 있다. 이것이 5번의 원인이다.</p>
+
+<h2>4. 데이터 확인하기 — head · tail · info · 컬럼 추출 · value_counts</h2>
+<div class="tw"><table>
+  <tr><th>코드</th><th>보는 것</th></tr>
+  <tr><td><code>df.head()</code> / <code>df.tail()</code></td><td>앞 / 뒤 5줄. <code>head(3)</code> 처럼 숫자를 넣으면 그만큼</td></tr>
+  <tr><td><code>df.info()</code></td><td>열 이름, 빈 칸이 아닌 값의 수, 타입</td></tr>
+  <tr><td><code>df.shape</code></td><td><code>(1086, 11)</code> — 괄호 없이 쓴다</td></tr>
+  <tr><td><code>df["어른"]</code></td><td>열 하나 → 시리즈</td></tr>
+  <tr><td><code>df[["공휴일", "어른"]]</code></td><td>여러 열 → 데이터프레임 (바깥 대괄호 = 꺼낸다, 안쪽 대괄호 = 리스트)</td></tr>
+  <tr><td><code>df["날씨"].value_counts()</code></td><td>값마다 몇 번 나왔는지, 많은 것부터</td></tr>
+</table></div>
+<p><code>info()</code> 에서 두 가지를 읽었다 ✅.</p>
+<ul>
+  <li><b>날씨 946 · 청소년 1081</b> — 1,086 보다 적다 = 빈 칸이 있다 (날씨 140칸, 청소년 5칸).</li>
+  <li><b>숫자 열도 전부 글자 타입</b> — 쉼표 때문에 숫자로 못 읽었다. 그래서 <code>df["어른"].mean()</code> 이 에러가 난다.</li>
+</ul>
+<pre><code>df["날씨"].value_counts()
+# 구름 많음 277 · 구름 조금 236 · 맑음 222 · 비 101 · 흐림 100 · 눈 6 · 눈/비 4</code></pre>
+
+<!-- ============================================================ -->
+<h1>PART 2 — 변환하고 요약하기</h1>
+
+<h2>5. 타입 변환 — 쉼표 지우기 · astype · to_numeric</h2>
+<p>숫자를 숫자로 바꾸기 전에 <b>쉼표를 지우고, 0명을 뜻하는 <code>-</code> 를 <code>"0"</code> 으로</b> 바꿔야 한다.</p>
+<pre><code>columns = ["유료합계", "어른", "청소년", "어린이", "외국인", "단체", "무료합계", "총계"]
+
+for col in columns:
+    df[col] = df[col].str.replace("-", "0")    # "-"     → "0"
+    df[col] = df[col].str.replace(",", "")     # "3,359" → "3359"
+
+for col in columns:
+    df[col] = pd.to_numeric(df[col])           # 글자 → 숫자 (정수인지 실수인지 알아서)</code></pre>
+<div class="tw"><table>
+  <tr><th></th><th><code>astype(int)</code></th><th><code>pd.to_numeric()</code></th></tr>
+  <tr><td>쓰는 법</td><td><code>df["어른"].astype(int)</code> — 열 뒤에 붙인다</td><td><code>pd.to_numeric(df["어른"])</code> — <code>pd.</code> 으로 시작</td></tr>
+  <tr><td>타입</td><td>내가 정한다 (<code>int</code> · <code>float</code> · <code>str</code>)</td><td>알아서 정한다</td></tr>
+  <tr><td>빈 칸이 있으면</td><td><code>astype(int)</code> 는 에러</td><td>실수(float)가 된다</td></tr>
+</table></div>
+<p>변환 뒤 <code>info()</code> 를 보면 <b>청소년만 float64</b> 다 ✅. 빈 칸(NaN)은 정수로 담을 수 없어서다.</p>
+<p><b>덮어씌워야 바뀐다.</b> Pandas 메서드는 원본을 바꾸지 않고 바뀐 결과를 새로 돌려준다.</p>
+<pre><code>df["어른"].astype(int)               # 결과만 보여 주고 df 는 그대로
+df["어른"] = df["어른"].astype(int)   # 이렇게 다시 넣어야 df 가 바뀐다
+
+s = pd.Series([1, 2, 3])
+s + 10
+print(s.tolist())                   # [1, 2, 3]   ← 확인 퀴즈 4 ✅</code></pre>
+
+<h2>6. 날짜 — to_datetime · dt 로 피쳐 만들기</h2>
+<pre><code>df["날짜"] = pd.to_datetime(df["날짜"])     # "2016-01-01" (글자) → 날짜 타입
+
+df["연"] = df["날짜"].dt.year
+df["월"] = df["날짜"].dt.month
+df["일"] = df["날짜"].dt.day
+df["요일"] = df["날짜"].dt.day_of_week     # 월 ~ 일 : 0 ~ 6</code></pre>
+<p> 이것이 <b>피쳐 엔지니어링(특성 공학)</b>이다. 원래 있는 열(날짜)에서 분석이나 모델에 쓸 새 열(연 · 월 · 요일)을 만들어 내는 일이다. 날짜 하나로는 "주말에 사람이 많은가"를 물을 수 없지만, 요일 열을 만들면 10번처럼 바로 답이 나온다.</p>
+<p>✅ 슬라이드는 <code>dt.dayofweek</code>, 수업 중 시연은 <code>dt.day_of_week</code> 로 썼다. 결과는 같고, pandas 2.2 에서는 둘 다 된다. <b>pandas 3 에서는 <code>dayofweek</code> 를 쓰면 "곧 없어진다"는 경고</b>(Pandas4Warning)가 뜬다. 앞으로는 <code>day_of_week</code> 를 쓴다.</p>
+<figure class="fig"><a href="/class/bisol/pd-1/img/daily.png" target="_blank" rel="noopener"><img class="shot" src="/class/bisol/pd-1/img/daily.png" alt="1,086일의 하루 입장객 수 선 그래프. 2016-05-05 어린이날이 58,688명으로 가장 높고, 2016년 말부터 2017년 3월까지는 기록이 없다" loading="lazy"></a><figcaption>날짜 타입으로 바꾸면 시간 순서로 그릴 수 있다. 가장 많이 온 날은 2016-05-05 어린이날, 빈 구간은 조류독감으로 문을 닫은 기간이다.</figcaption></figure>
+
+<!--/FIG-->
+<p>날짜 타입으로 바꾸면 이렇게 시간 순서로 그릴 수 있다. 가장 많이 온 날은 <b>2016-05-05 (목, 어린이날) 58,688명</b>이다 ✅. 가운데 빈 구간은 조류독감으로 문을 닫은 2016-12-18 ~ 2017-03-27 이다.</p>
+
+<h2>7. 시리즈 연산과 map</h2>
+<p>열은 시리즈라서 <b>열 전체에 한 번에</b> 더하고 곱할 수 있다. 반복문이 필요 없다. 어제 NumPy 의 브로드캐스팅과 같다.</p>
+<pre><code>tmp = df.copy()                       # 연습용 복사본
+tmp["어른"] = tmp["어른"] + 200
+tmp["동물원매출"] = (tmp["어른"] * 200) + (tmp["청소년"] * 3000) + (tmp["어린이"] * 2000)
+tmp[["어른", "청소년", "어린이", "동물원매출"]].head()
+#      어른    청소년  어린이      동물원매출
+# 0  2999  141.0  419  1860800.0
+# 3   802    NaN  235        NaN       ← 청소년이 빈 칸이면 결과도 빈 칸</code></pre>
+<p>⚠️ 슬라이드는 이 연습을 <b>복사본 <code>tmp</code></b> 로 한다. <code>df</code> 에 바로 하면 <code>df["어른"]</code> 이 전부 200씩 늘어난 채로 남아서, 뒤에서 구하는 평균 · 최댓값이 슬라이드와 달라진다. 그때는 <code>read_csv</code> 부터 다시 실행한다. 시험 삼아 바꿔 볼 때는 <code>df.copy()</code> 로 복사본을 만들어 한다.</p>
+<p><code>map</code> 은 <b>딕셔너리로 값을 바꿔 끼운다</b>. 키를 찾아 값으로 바꾼다.</p>
+<pre><code>week = {0: "월", 1: "화", 2: "수", 3: "목", 4: "금", 5: "토", 6: "일"}
+df["요일"] = df["요일"].map(week)      # 4 → "금", 5 → "토", ...</code></pre>
+
+<h2>8. apply 와 lambda</h2>
+<p><code>apply</code> 는 <b>내가 만든 함수를 열의 값마다</b> 적용한다. <code>map</code> · <code>apply</code> 의 인자로 함수를 넘길 수 있어서 규칙을 마음대로(커스텀) 만들 수 있다. (<code>map</code> 은 딕셔너리도 받고, <code>apply</code> 는 함수를 받는다.)</p>
+<pre><code>def weather(e):
+    if e == "눈" or e == "비":
+        return "눈/비"
+    else:
+        return e
+
+df["날씨"] = df["날씨"].apply(weather)
+df["날씨"].value_counts()
+# 구름 많음 277 · 구름 조금 236 · 맑음 222 · 눈/비 111 · 흐림 100   ← 7종류가 5종류로</code></pre>
+<figure class="fig"><a href="/class/bisol/pd-1/img/weather.png" target="_blank" rel="noopener"><img class="shot" src="/class/bisol/pd-1/img/weather.png" alt="날씨 7종류 막대그래프와, 눈 비 눈/비를 합친 5종류 막대그래프" loading="lazy"></a><figcaption><code>apply(weather)</code> 전과 후. 비 101 · 눈 6 · 눈/비 4 가 눈/비 111 로 합쳐졌다.</figcaption></figure>
+
+<!--/FIG-->
+<p>눈 6일 · 눈/비 4일은 따로 두기엔 너무 적다. 비 101일과 합쳐 "눈/비" 111일로 만들었다 (101 + 6 + 4).</p>
+<h3>lambda — return 없이 값을 돌려준다</h3>
+<p>lambda 에는 <code>return</code> 이라는 낱말을 쓰지 않는다. 그래도 <b>값은 돌려준다</b>. 콜론(<code>:</code>) 오른쪽 식의 값이 자동으로 돌려진다 ✅.</p>
+<pre><code>times = lambda y: y * 2       # def times(y): return y * 2 와 같다
+print(times(2))               # 4   ← 돌려준 값이 있다</code></pre>
+<div class="tw"><table>
+  <tr><th></th><th><code>def</code></th><th><code>lambda</code></th></tr>
+  <tr><td>이름</td><td>있다</td><td>없어도 된다 (그 자리에서 바로 쓴다)</td></tr>
+  <tr><td>길이</td><td>여러 줄</td><td>한 줄, 식 하나</td></tr>
+  <tr><td>돌려주기</td><td><code>return 값</code></td><td><code>:</code> 오른쪽 식이 곧 돌려주는 값</td></tr>
+</table></div>
+<p>같은 날씨 정리를 lambda 한 줄로 쓰면 이렇다. <code>A if 조건 else B</code> 는 "조건이 참이면 A, 아니면 B".</p>
+<pre><code>df["날씨"] = df["날씨"].apply(lambda e: "눈/비" if e == "눈" or e == "비" else e)
+
+# 실습 3: 총계 8000 이상이면 "혼잡", 아니면 "원활"
+congestion = df["총계"].apply(lambda e: "혼잡" if e >= 8000 else "원활")
+congestion.value_counts()     # 원활 810 · 혼잡 276 ✅</code></pre>
+<p>⚠️ 결과를 <code>df["총계"]</code> 에 덮어쓰면 숫자 총계가 "혼잡/원활" 글자로 바뀌어서, 10번의 <code>groupby(...)["총계"].mean()</code> 이 안 된다. 실습처럼 <b>새 변수나 새 열</b>(<code>df["혼잡도"]</code>)에 담는다.</p>
+
+<h2>9. 통계로 요약하기 — mean · median · describe</h2>
+<pre><code>print(df["어른"].mean())       # 3568.507...  평균
+print(df["어른"].min())        # 0
+print(df["어른"].max())        # 38511
+print(df["어른"].median())     # 1282.0       중앙값
+
+df.mean(numeric_only=True)     # 숫자 열 전부의 평균 (글자 열은 건너뛴다)
+df.describe()                  # 개수 · 평균 · 표준편차 · 최소 · 25% · 50% · 75% · 최대</code></pre>
+<p><b>평균 3,568 · 중앙값 1,282</b> — 평균이 중앙값의 세 배 가까이 된다 ✅. 사람이 아주 많이 온 며칠(어린이날 · 봄가을 주말)이 평균을 끌어올렸다. 이런 데이터에서는 "보통의 하루"를 말할 때 중앙값이 더 맞다. <code>describe()</code> 의 <b>50% 가 중앙값</b>이다.</p>
+<p>➕ pandas 3 에서는 날짜 열을 날짜 타입으로 바꾼 뒤 <code>describe()</code> 를 하면 날짜 열의 최소 · 평균 · 최대 날짜도 함께 나왔다.</p>
+
+<h2>10. groupby — 나누고, 계산하고, 합친다</h2>
+<pre><code>df.groupby("날씨")["총계"].mean()
+#          ①나누는 기준  ②볼 열  ③집계   ← 마지막에 집계함수가 온다</code></pre>
+<p><code>df.groupby("날씨")</code> 까지만 쓰면 값이 아니라 "묶어 둔 상태"(<code>DataFrameGroupBy</code>)만 나온다. 끝에 <code>mean()</code> · <code>max()</code> · <code>sum()</code> · <code>count()</code> 같은 집계를 붙여야 숫자가 나온다.</p>
+<div class="tw"><table>
+  <tr><th>코드</th><th>결과</th></tr>
+  <tr><td><code>df.groupby("날씨")["총계"].mean()</code></td><td>맑음 7,756 · 구름 조금 7,409 · 구름 많음 6,235 · 흐림 6,056 · 눈/비 3,039 ✅</td></tr>
+  <tr><td><code>df.groupby(["날씨", "공휴일"])["총계"].mean()</code></td><td>기준 두 개. 같은 맑음이어도 공휴일 14,658 · 평일 4,375</td></tr>
+  <tr><td><code>df.groupby("날씨").mean(numeric_only=True)</code></td><td>볼 열을 안 정하면 숫자 열 전부</td></tr>
+  <tr><td><code>df.groupby("요일")["총계"].mean().sort_values(ascending=False)</code></td><td>토 12,244 · 일 12,018 · 금 5,047 · … · 수 4,229</td></tr>
+</table></div>
+<figure class="fig"><a href="/class/bisol/pd-1/img/week.png" target="_blank" rel="noopener"><img class="shot" src="/class/bisol/pd-1/img/week.png" alt="요일별 평균 입장객 막대그래프. 토요일 12,244명과 일요일 12,018명이 평일의 두 배가 넘는다" loading="lazy"></a><figcaption><code>df.groupby("요일")["총계"].mean()</code> — 토 · 일이 평일의 두 배가 넘는다.</figcaption></figure>
+
+<!--/FIG-->
+<figure class="fig"><a href="/class/bisol/pd-1/img/gb2.png" target="_blank" rel="noopener"><img class="shot" src="/class/bisol/pd-1/img/gb2.png" alt="날씨와 공휴일 여부로 묶은 평균 입장객 막대그래프. 모든 날씨에서 공휴일이 평일보다 세 배쯤 많다" loading="lazy"></a><figcaption><code>df.groupby(["날씨", "공휴일"])["총계"].mean()</code> — 어떤 날씨든 공휴일이 평일보다 세 배쯤 많다.</figcaption></figure>
+
+<!--/FIG-->
+<p>날씨보다 <b>쉬는 날인가</b>가 훨씬 크게 작용한다. 맑은 평일(4,375명)보다 눈/비 오는 공휴일(4,239명)과 거의 같다.</p>
+<p>⚠️ 날씨별 평균에 눈 · 비 · 눈/비가 따로 나오면, 데이터를 다시 불러온 뒤 8번의 <code>apply(weather)</code> 를 안 돌린 것이다. <b>데이터를 다시 불러오면 정리 단계도 처음부터 다시 돌려야 한다</b> (Colab: 런타임 → 이전 셀 실행).</p>
+
+<h2>11. 실습 · 추가 실습 A — 미세먼지 데이터</h2>
+<p>입장객 표에서 한 일을 미세먼지 표(<code>mm</code>, 1,186일)에 똑같이 해 봤다.</p>
+<pre><code>mm = pd.read_csv("data/misemunji.csv")                                  # 실습 1
+badair = mm["미세먼지"].max()                                             # 실습 4 → 198
+df.groupby(["요일", "공휴일"])["어른"].max()                               # 실습 4 → 목 · O 줄 = 38511
+
+mm["날짜"] = pd.to_datetime(mm["날짜"])
+mm["월"] = mm["날짜"].dt.month
+mm["등급"] = mm["미세먼지"].apply(lambda e: "나쁨" if e > 80 else "보통")
+grade_count = mm["등급"].value_counts()          # 보통 1099 · 나쁨 87
+month_mean = mm.groupby("월")["미세먼지"].mean()  # 3월 61.3 이 가장 높고 8월 26.0 이 가장 낮다</code></pre>
+<p>목요일 · 공휴일 어른 최댓값 38,511 은 2016-05-05 어린이날이다. 미세먼지는 <b>봄(3 ~ 4월)이 가장 나쁘고 여름(7 ~ 9월)이 가장 좋다</b>.</p>
+
+<!-- ============================================================ -->
+<h1>PART 3·1 — 조건으로 추출하기</h1>
+
+<h2>12. Boolean indexing — 조건에 맞는 줄만</h2>
+<p>추출 방법은 세 가지다. 오늘은 첫 번째까지 했다.</p>
+<div class="tw"><table>
+  <tr><th>방법</th><th>무엇으로 고르나</th><th>예</th></tr>
+  <tr><td>Boolean indexing</td><td>조건 (True / False)</td><td><code>df[df["어른"] > 1000]</code></td></tr>
+  <tr><td><code>loc</code> (다음 시간)</td><td><b>이름(라벨)</b> — 인덱스 이름 · 열 이름</td><td><code>df.loc[456, "총계"]</code></td></tr>
+  <tr><td><code>iloc</code> (다음 시간)</td><td><b>순서(정수 위치)</b> — integer location</td><td><code>df.iloc[42, 5]</code></td></tr>
+</table></div>
+<p><code>loc</code> 과 <code>iloc</code> 은 둘 다 행과 열을 함께 고른다. 차이는 <b>무엇으로 가리키느냐</b>다. <code>loc</code> 은 이름, <code>iloc</code> 은 0부터 센 번호다.</p>
+<pre><code>df["어른"] > 1000          # 줄마다 True / False 가 든 시리즈 (1,086개)
+df[df["어른"] > 1000]      # True 인 줄만 남는다 → 616 rows ✅</code></pre>
+<figure class="fig"><a href="/class/bisol/pd-1/img/bool.png" target="_blank" rel="noopener"><img class="shot" src="/class/bisol/pd-1/img/bool.png" alt="어른과 어린이 입장객 산점도. 두 값이 모두 1000을 넘는 196일만 빨갛게 칠해져 있다" loading="lazy"></a><figcaption>점 하나가 하루다. <code>(df["어른"] &gt; 1000) &amp; (df["어린이"] &gt; 1000)</code> 를 만족하는 196일만 빨갛다.</figcaption></figure>
+
+<!--/FIG-->
+<div class="tw"><table>
+  <tr><th>연산자</th><th>뜻</th><th>예</th></tr>
+  <tr><td><code>&amp;</code></td><td>AND — 둘 다 참</td><td><code>(df["어른"] &gt; 1000) &amp; (df["어린이"] &gt; 1000)</code> → 196일 ✅</td></tr>
+  <tr><td><code>|</code></td><td>OR — 하나라도 참 (Shift + <code>\</code>)</td><td><code>(df["날씨"] == "맑음") | (df["공휴일"] == "O")</code></td></tr>
+  <tr><td><code>~</code></td><td>NOT — 거짓인 줄</td><td><code>len(df[~(df["공휴일"] == "O")])</code> → 731 ✅ (공휴일 355 + 평일 731 = 1,086)</td></tr>
+</table></div>
+<p><b>조건마다 소괄호로 묶는다.</b> <code>&amp;</code> 가 <code>&gt;</code> 보다 먼저 계산돼서, 괄호가 없으면 <code>1000 &amp; df["어린이"]</code> 부터 계산하다 <code>ValueError: The truth value of a Series is ambiguous</code> 가 난다 ✅. 파이썬의 <code>and</code> · <code>or</code> · <code>not</code> 도 시리즈에는 쓸 수 없다. 어제 NumPy 마스킹과 같은 규칙이다.</p>
+<p>✅ 슬라이드 94쪽 설명의 "1,086줄 → 589줄"은 <b>616줄</b>이 맞다. 같은 쪽에 실린 출력 "616 rows" 가 실제 결과다.</p>
+
+<h2>13. 퀴즈 정답 모음</h2>
+<div class="tw"><table>
+  <tr><th>퀴즈</th><th>정답</th><th>한 줄</th></tr>
+  <tr><td>1 Pandas 가 유용한 분야</td><td>2) 대용량 데이터 처리</td><td></td></tr>
+  <tr><td>2 저장 형태</td><td>3) 표 형태의 2차원</td><td>DataFrame</td></tr>
+  <tr><td>3 열 하나를 꺼내면</td><td>1) 시리즈</td><td></td></tr>
+  <tr><td>4 파일 불러오기</td><td>2) <code>read_csv()</code></td><td>저장은 <code>to_csv()</code></td></tr>
+  <tr><td>5 <code>info()</code> 로 보는 것</td><td>1) 저장 형식과 컬럼 개수</td><td></td></tr>
+  <tr><td>6 여러 열 꺼내기</td><td>1) 리스트를 쓴다</td><td><code>df[["a", "b"]]</code></td></tr>
+  <tr><td>7 빈도 세기</td><td>2) <code>value_counts()</code></td><td></td></tr>
+  <tr><td>8 변환의 목적</td><td>3) 분석의 정확성</td><td></td></tr>
+  <tr><td>9 숫자로 변환</td><td>2) <code>to_numeric()</code></td><td><code>errors="coerce"</code> 면 못 바꾸는 값은 NaN</td></tr>
+  <tr><td>10 통계값을 보는 이유</td><td>1) 추세 파악 · 분석 방향 결정</td><td></td></tr>
+  <tr><td>11 추출의 목적</td><td>1) 필요한 데이터를 고르는 것</td><td></td></tr>
+  <tr><td>12 옳지 않은 것</td><td>2) "OR 는 둘 다 거짓일 때 참"</td><td>OR 는 하나라도 참이면 참</td></tr>
+  <tr><td>확인 1 <code>score.shape</code></td><td>2) <code>(5, 3)</code></td><td>(행, 열)</td></tr>
+  <tr><td>확인 2 <code>type</code></td><td>3) Series DataFrame</td><td>한 겹 / 두 겹</td></tr>
+  <tr><td>확인 3 <code>to_numeric(s).sum()</code></td><td>2) 6</td><td>안 바꾸면 "123"</td></tr>
+  <tr><td>확인 4 <code>s + 10</code> 뒤 <code>s</code></td><td>2) <code>[1, 2, 3]</code></td><td>덮어쓰지 않았다</td></tr>
+  <tr><td>확인 5 <code>[10, 20, 30, 40]</code> 의 중앙값</td><td>2) 25.0</td><td>짝수 개면 가운데 둘의 평균</td></tr>
+</table></div>
+
+<h2>14. pandas 3 에서 다르게 보이는 것 ✅</h2>
+<p>슬라이드는 pandas 2.2.2 로 만들었다. 내 컴퓨터에 새로 설치하면 pandas 3 이 깔리는데, 겉모습이 조금 다르다.</p>
+<div class="tw"><table>
+  <tr><th></th><th>슬라이드 (2.2.2)</th><th>pandas 3.1</th></tr>
+  <tr><td>글자 열의 타입</td><td><code>object</code></td><td><code>str</code></td></tr>
+  <tr><td>요일 뽑기</td><td><code>dt.dayofweek</code></td><td><code>dt.day_of_week</code> 권장 — <code>dayofweek</code> 는 경고</td></tr>
+  <tr><td><code>info()</code> 첫 줄</td><td><code>pandas.core.frame.DataFrame</code></td><td><code>pandas.DataFrame</code></td></tr>
+</table></div>
+<p>숫자 결과(평균 · 개수 · groupby 값)는 두 버전이 똑같았다. 이 정도 차이는 그냥 넘어가면 된다.</p>
+
+<h2>15. 🔍 슬라이드 바로잡기</h2>
+
+
+
+
+<p>주요 예제를 pandas 2.2.2 와 3.1.2 에서 다시 실행했습니다. 94쪽 한 곳이 틀렸고, 나머지 출력은 슬라이드와 같았습니다.</p>
+<div class="tw"><table>
+  <tr><th>#</th><th>슬라이드</th><th>바로잡기</th></tr>
+  <tr><td>B-1</td><td>94쪽 "1,086줄 → 589줄"</td><td><b>616줄</b>이다. 같은 쪽 출력 "616 rows × 15 columns" 가 맞다 ✅</td></tr>
+  <tr><td>B-2</td><td>58쪽 <code>dt.dayofweek</code></td><td>틀린 것은 아니다. pandas 3 에서는 경고가 뜨니 <code>dt.day_of_week</code> 를 쓴다 ✅</td></tr>
+  <tr><td>B-3</td><td>25 · 44쪽 <code>object</code></td><td>pandas 2 의 표시다. pandas 3 에서는 글자 열이 <code>str</code> 로 나온다 ✅</td></tr>
+</table></div>
+
+<h2>16. ➕ 더 알아보기 (슬라이드에 없음)</h2>
+<ul>
+  <li><code>df.isnull().sum()</code> — 열마다 빈 칸 수. 오늘 info 에서 본 날씨 140 · 청소년 5 를 한 줄로 확인한다 (PART 4 에서 나온다).</li>
+  <li><code>pd.read_csv("data/seoul_park.csv", thousands=",")</code> — 쉼표 찍힌 숫자를 처음부터 숫자로 읽는다. 다만 <code>-</code> 가 든 청소년 · 외국인 · 단체 열은 여전히 글자로 남는다 ✅. <code>-</code> 는 5번처럼 <code>"0"</code> 으로 바꾸거나, <code>na_values=["-"]</code> 를 같이 줘서 빈 칸으로 읽는다. 단, 빈 칸으로 읽으면 0 이 아니라 NaN 이 되어 개수 · 평균이 달라진다.</li>
+  <li><code>df.groupby("요일")["총계"].agg(["mean", "median", "max"])</code> — 집계 여러 개를 한 번에.</li>
+  <li><code>df.query("어른 &gt; 1000 and 어린이 &gt; 1000")</code> — 조건을 글자로 쓰는 다른 방법. 여기서는 <code>and</code> 를 쓸 수 있다.</li>
+</ul>
+  </main>
+  <div class="nav"><a href="/class/bisol/np-1/">← 이전: NumPy 정리</a><span></span></div>
+  <footer>© AllThatAI · 이석창</footer>
+</div>
+</body>
+</html>
