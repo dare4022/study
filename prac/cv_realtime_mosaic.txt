@@ -6,7 +6,7 @@ import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
 import time
 
-SOURCE = r"C:\Users\user1\cv_lab\cv_lab\video\cctv.avi"       # 웹캠(0)
+SOURCE = "phone"       # 웹캠(0) 22~29행 추가 내용 참고,phone.py파일과 본 파일 동일 위치에 두고 실행해야함
 BLOCK = 12        # 모자이크 칸 수 (작을수록 굵다)
 MODEL = Path("blaze_face_short_range.tflite")
 URL = ("https://storage.googleapis.com/mediapipe-models/face_detector/"
@@ -19,7 +19,15 @@ detector = vision.FaceDetector.create_from_options(
     vision.FaceDetectorOptions(
         base_options=BaseOptions(model_asset_buffer=MODEL.read_bytes())))
 
-cap = cv2.VideoCapture(SOURCE)
+if SOURCE == 0:
+    cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+elif SOURCE == "phone":
+    import sys; sys.path.append(".")
+    from phonecam import PhoneCam
+    cap = PhoneCam()                      # 폰이 접속할 때까지 기다린다
+else:
+    cap = cv2.VideoCapture(SOURCE)
+
 p_time = time.time()
 fps = 0
 
