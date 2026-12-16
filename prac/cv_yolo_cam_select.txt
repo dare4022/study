@@ -1,0 +1,33 @@
+import cv2
+from ultralytics import YOLO
+from phonecam import PhoneCam
+
+
+
+yolo = YOLO("yolo26n.pt")     # 모델 로드
+              # 터미널에 나온 주소를 폰 브라우저로 연다
+SOURCE = "phone"
+
+if SOURCE == 0:
+    cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+elif SOURCE == "phone":
+    import sys; sys.path.append(".")
+    from phonecam import PhoneCam         #phonecam.py 필요
+    cap = PhoneCam()                      # 폰이 접속할 때까지 기다린다
+else:
+    cap = cv2.VideoCapture(SOURCE)
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        print("폰이 접속하지 않았습니다")
+        break
+
+    result = yolo(frame, classes=0, verbose=False)[0]   # 0 = 사람
+
+    cv2.imshow("yolo phone", result.plot())
+    if cv2.waitKey(1) == ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
