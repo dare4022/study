@@ -1,0 +1,62 @@
+import os
+import cv2
+import numpy as np
+
+# img = cv2.imread("img/plate.jpg")  #이미지파일로 진행할때, 8~20행, 33,36행 죽여야함
+# W, H = img.shape[1], img.shape[0]
+
+SOURCE = r"C:\Users\user1\cv_lab\cv_lab\video\cctv.avi"
+
+if SOURCE == 0:
+    cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+elif SOURCE == "phone":
+    import sys; sys.path.append(".")
+    from phonecam import PhoneCam         #phonecam.py 필요
+    cap = PhoneCam()                      # 폰이 접속할 때까지 기다린다
+else:
+    cap = cv2.VideoCapture(SOURCE)
+
+W = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+H = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+
+pts = []                             # 내가 찍은 점들
+
+def on_mouse(event, x, y, flags, param):
+    if event == cv2.EVENT_LBUTTONDOWN and len(pts) < 4:
+        pts.append([x, y])
+
+cv2.namedWindow("scanner")
+cv2.setMouseCallback("scanner", on_mouse)
+os.makedirs("out", exist_ok=True)
+
+ok, img = cap.read()   #순간 캡쳐
+
+while True:
+    # ok, img = cap.read()    #영상 계속 돌아감, 실시간
+    view = img.copy()
+    
+    for i, p in enumerate(pts):      # 찍은 점과 번호를 그린다
+        cv2.circle(view, p, 8, (0, 255, 255), -1)
+        cv2.putText(view, str(i), (p[0] + 10, p[1] - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+    if len(pts) == 4:                # 네 점이 모이면 편다
+        cv2.polylines(view, [np.int32(pts)], True, (0, 255, 255), 2)
+        dst = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+        M = cv2.getPerspectiveTransform(np.float32(pts), dst)
+        flat = cv2.warpPerspective(img, M, (W, H))
+        cv2.imshow("scan", flat)
+    cv2.imshow("scanner", view)
+
+    key = cv2.waitKey(20)
+    if key == ord("q"):
+        break
+    elif key == ord("r"):            # 다시 찍기
+        pts.clear()
+    elif key == ord("s") and len(pts) == 4:
+        cv2.imwrite("out/d5_scan.png", flat)
+        print("저장: out/d5_scan.png")
+    elif key == ord("c"):   #화면 다시 캡쳐, 영상은 꾹 누르고 있으니 프레임 쭉쭉 넘어감
+        ok, img = cap.read()
+
+cv2.destroyAllWindows()
