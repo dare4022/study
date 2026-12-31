@@ -4,7 +4,6 @@
 
 Linux 기초 5 셸 스크립트와 텍스트 처리 · Git 1 내 컴퓨터에서 버전 관리 (33쪽까지)
 
-- 원본: [linux3_and_git.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux3_and_git.html)
 - ➕ 슬라이드에 없는 추가 내용
 - ✅ 원본 강의 노트에서 WSL Ubuntu 실행 확인으로 표시한 내용
 - 원본의 설명, 실습, 확인 문제, 오류 정정과 보충 내용을 유지하고, HTML 도식을 Markdown 표와 흐름으로 변환했다. 혼동하기 쉬운 설명을 일부 보완했다.

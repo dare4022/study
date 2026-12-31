@@ -4,7 +4,6 @@
 
 Git 2 협업 흐름 · Fork · 실무 습관 (33쪽부터) · HTML을 GitHub와 Vercel로 배포
 
-- 원본: [git2_and_vercel.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/git2_and_vercel.html)
 - ➕ 슬라이드에 없는 추가 내용
 - ✅ 원본 강의 노트에서 WSL Ubuntu 실행 확인으로 표시한 내용
 - 원본의 설명, 실습, 확인 문제, 오류 정정과 보충 내용을 유지하고, HTML 도식을 Markdown 표와 흐름으로 변환했다. 혼동하기 쉬운 설명을 일부 보완했다.

@@ -4,7 +4,6 @@
 
 알고 쓰는 리눅스 명령어 · 프로세스와 네트워크
 
-- 원본: [linux2.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux2.html)
 - ➕ 슬라이드에 없는 추가 내용
 - ✅ 원본 노트에서 WSL Ubuntu 실행 확인으로 표시한 내용
 - 원본의 항목, 실습 예시, 오류 정정 및 보충 설명을 유지하고 HTML 도식을 표와 텍스트로 변환했다. 일부 혼동하기 쉬운 명령어 표기를 바로잡았다.
