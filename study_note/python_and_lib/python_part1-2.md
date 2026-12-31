@@ -4,7 +4,6 @@
 
 시작하기 · 값과 변수 (자료형 · 변수 · 예약어 35개 · 형변환 · 연산자 · 불리안 · 주석)
 
-- 원본: [python_part1-2.html](https://github.com/dare4022/study/blob/main/stud/python_and_lib/python_part1-2.html)
 - ➕ 슬라이드에 없는 추가 내용
 - ✅ 원본 강의 노트에서 Python 3.14.4 실행 확인으로 표시한 내용
 - 원본 개념, 실습, 퀴즈 정답, 슬라이드 정정 및 추가 학습 내용을 유지하고 HTML 도식을 Markdown 표와 흐름으로 바꾸었다.

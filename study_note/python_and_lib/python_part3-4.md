@@ -4,7 +4,6 @@
 
 문자열 · 자료 묶음 (슬라이드 52~131쪽, 08~17강)
 
-- 원본: [python_part3-4.html](https://github.com/dare4022/study/blob/main/stud/python_and_lib/python_part3-4.html)
 - ➕ 슬라이드에 없는 추가 내용
 - ✅ 원본 강의 노트에서 Python 3.14.4 실행 확인으로 표시한 내용
 - 원본 개념, 실습, 퀴즈 정답, 슬라이드 정정 및 추가 학습 내용을 유지하고 HTML 도식을 Markdown 표와 흐름으로 바꾸었다.
