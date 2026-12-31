@@ -296,6 +296,5 @@ git branch -vv        # [origin/feat1] 처럼 짝이 대괄호로 나온다. 없
 
 ---
 
-원본 자료: © AllThatAI · 이석창
+참조 자료: © AllThatAI · 이석창
 
-- 이전 노트: [git1_and_2.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/git1_and_2.html)

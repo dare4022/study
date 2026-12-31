@@ -388,7 +388,5 @@ print(tuple(visits))          # (1, 1, 2, 3, 3)
 
 ---
 
-원본 자료: © AllThatAI · 이석창
+참조 자료: © AllThatAI · 이석창
 
-- 이전 노트: [python_part1-2.html](https://github.com/dare4022/study/blob/main/stud/python_and_lib/python_part1-2.html)
-- 다음 노트: [python_part5-7.html](https://github.com/dare4022/study/blob/main/stud/python_and_lib/python_part5-7.html)

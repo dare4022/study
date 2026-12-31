@@ -447,7 +447,4 @@ WSL에서 만든 키는 WSL의 `~/.ssh`에 있다. Windows의 Git Bash나 VS Cod
 
 ---
 
-원본 자료: © AllThatAI · 이석창
-
-- 이전 노트: [linux3_and_git.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux3_and_git.html)
-- 다음 노트: [git2_and_vercel.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/git2_and_vercel.html)
+참조 자료: © AllThatAI · 이석창

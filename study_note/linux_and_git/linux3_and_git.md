@@ -559,7 +559,5 @@ git status -s        # AM README.md
 
 ---
 
-원본 자료: © AllThatAI · 이석창
+참조 자료: © AllThatAI · 이석창
 
-- 이전 노트: [linux2.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux2.html)
-- 다음 노트: [git1_and_2.html](https://github.com/dare4022/study/blob/main/stud/linux_and_git/git1_and_2.html)

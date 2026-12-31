@@ -304,6 +304,5 @@ print(price * count)      # 13500
 
 ---
 
-원본 자료: © AllThatAI · 이석창
+참조 자료: © AllThatAI · 이석창
 
-- 다음 노트: [python_part3-4.html](https://github.com/dare4022/study/blob/main/stud/python_and_lib/python_part3-4.html)

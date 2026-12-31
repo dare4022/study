@@ -434,7 +434,5 @@ grep -A 2 -B 2 'error' app.log # 찾은 줄의 앞뒤 2줄도 같이
 
 ---
 
-원본 자료: © AllThatAI · 이석창
+참조 자료: © AllThatAI · 이석창
 
-- 이전 노트: [Linux 기초 1, 2 정리](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux1.html)
-- 다음 노트: [셸 스크립트 · Git 1 정리](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux3_and_git.html)

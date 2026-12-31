@@ -392,6 +392,4 @@ chmod 755 mydir       # rwxr-xr-x
 
 ---
 
-원본 자료: © AllThatAI · 이석창
-
-다음 노트: [Linux 기초 3, 4 정리](https://github.com/dare4022/study/blob/main/stud/linux_and_git/linux2.html)
+참조 자료: © AllThatAI · 이석창
